@@ -394,7 +394,7 @@ V3 改造后 (3P5D共8卡,11.8r/s): (0.05, 0.36)
 
 一边是细粒度混合专家（MoE）大模型，从 `DeepSeek-V3 (671B)`、`Kimi K2 (1T)` 迈向 `Kimi K3 (2.8T)`[[7]](https://arxiv.org/abs/2607.24653)[[22]](https://arxiv.org/abs/2507.20534)。装权重按万亿总参买显存，前向算力却按百亿激活参计费。一旦高并发解码打散路由，跨几十卡的每层两次 `All-to-All` 通信极易成为机房瓶颈。
 
-另一边是直达 <b>`1,000,000` 词元</b>的超长上下文与三级存储卸载，缓存按 GPU 显存、CPU 主存、外部存储三级分层下沉[[20]](https://arxiv.org/abs/2606.19348)[[23]](https://docs.sglang.io/docs/advanced_features/hicache)。双参数账本、广域专家并行与百万长窗卸载怎样重塑推理经济学？我们交棒 L5 压轴篇 [ZTL-24｜系统｜长上下文与混合专家怎样改变账单](./24-long-context-moe.md)。
+另一边是直达 <b>`1,000,000` 词元</b>的超长上下文与三级存储卸载，缓存按 GPU 显存、CPU 主存、外部存储三级分层下沉[[20]](https://arxiv.org/abs/2606.19348)[[23]](https://docs.sglang.io/docs/advanced_features/hicache)。2026 年 12 月开源的 **MFlashKV** 更进一步绕开 CPU 与文件系统，让 GPU warp 或昇腾 AIV 通过两阶段流式 API 直接读写 4 KiB 对齐的 NVMe SSD 裸块（每 GB KV 存储成本降约 99.4%）；同时 MiniMax-M4 报告在推理服务层引入 **EPD + AFD（EP16）** 分离与 **TDP 功耗墙能耗调优**（持续 prefill 下通过减少片外访存降低延迟约 6%，并采用 ABBA 交替基准消除热漂移）[[24]](https://arxiv.org/abs/2612.11484)。双参数账本、广域专家并行与百万长窗卸载怎样重塑推理经济学？我们交棒 L5 压轴篇 [ZTL-24｜系统｜长上下文与混合专家怎样改变账单](./24-long-context-moe.md)。
 
 ### 5.4 诚实清单与修订记录
 
@@ -407,6 +407,7 @@ V3 改造后 (3P5D共8卡,11.8r/s): (0.05, 0.36)
 | **日期** | **改了什么** |
 |---|---|
 | 2026-11-19 | 按全系列规范修订：删除未核实的模型规格；清理各参考文献的规格字段，仅保留”作者. 标题. 出处”格式；抽提三处诚实清单与修订记录；修正 s02 与 s04 的代码输出块格式，将注释与输出分离；减少 Qwen3.8 出现次数至上限以内。 |
+| 2026-12-12 | 在 5.3 节补充 MiniMax-M4 / MFlashKV（arXiv:2612.11484）的加速器直驱 NVMe SSD KV、AFD 与 TDP 功耗墙能耗调优指针。 |
 
 > 🔑 <b>本章要点：回到主线，</b>生产推理服务用 80% 拐点双红线 `Goodput` 定容，靠三探针、断连回收与 `429` 限流守住高可用。再借亲和路由配间隔检查点拉回八成缓存，用键值压缩支撑 Mooncake 式 PD 分离将单价压进盈利区。下一篇 [ZTL-24｜系统｜长上下文与混合专家怎样改变账单](./24-long-context-moe.md) 将进入万亿 MoE 与百万上下文场景。
 
@@ -459,6 +460,8 @@ V3 改造后 (3P5D共8卡,11.8r/s): (0.05, 0.36)
 [22] Kimi Team. Kimi K2: Open Agentic Intelligence. arXiv:2507.20534 (2025). [arxiv.org/abs/2507.20534](https://arxiv.org/abs/2507.20534)
 
 [23] SGLang Project. Hierarchical KV Caching (HiCache). SGLang Documentation. [docs.sglang.io/docs/advanced_features/hicache](https://docs.sglang.io/docs/advanced_features/hicache)
+
+[24] MiniMax Team. MiniMax-M4: Scaling Model Intelligence Under Compute Constraints. arXiv:2612.11484 (2026). [arxiv.org/abs/2612.11484](https://arxiv.org/abs/2612.11484)
 
 ---
 

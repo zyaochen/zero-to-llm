@@ -394,6 +394,8 @@ API单会话成本: 开启缓存=$0.0750 vs 头部塞动态时间戳全Miss=$0.4
 
 因此在调用大模型生成任何字符之前，系统必须先配备一套高精度的证据检索管线。从下一篇 [ZTL-25｜工程｜先把相关材料找出来](./25-retrieval.md) 开始，我们正式跨入 **L6 应用与 Agent 工程层**，先用锁定标准分母的离线标尺定位漏召回根因，再搭建三级高召回混合检索漏斗精准找出核心证据。
 
+> 💡 **2026-12 前沿补充（MiniMax-M4 的 MSA2 与模态分离 MoE）**：2.74T 总参 / 66B 激活的 MiniMax-M4 在长上下文与 MoE 两条主线上再推进一步[[21]](https://arxiv.org/abs/2612.11484)：① 注意力 **MSA2** 采用 128:1 共享 KV 与 192 维无旋转 Value（避开 VO-RoPE 低精度逆旋转舍入误差），68 层 FP8 每词元仅占 **17.0 KiB**（$`68\times 256\text{ B}`$），且 16-token 稀疏块恰好等于 **4 KiB** NVMe 物理页（1:1 零读放大），配合 2 层前瞻与开源 **MFlashKV** 直接从 SSD 读取 128 块（每步 2,048 token）；② 多模态 MoE 把 384 路由专家的负载均衡按模态拆分——文本保持因果偏置路由加有界计数，视觉 token 改用块级 **Expert-Choice**（$`c_B = \min(\lceil k|B|/E\rceil, |B|)`$），消除图像空间热点且不污染文本统计。截至 2026-12-12 仅开源报告与 MSA/MFlashKV 代码，权重待发布。
+
 ### 5.4 诚实清单与修订记录
 
 **未核实与有时效的说法**：
@@ -411,6 +413,7 @@ API单会话成本: 开启缓存=$0.0750 vs 头部塞动态时间戳全Miss=$0.4
 | **日期** | **改了什么** |
 |---|---|
 | 2026-11-18 | 按试点规范精修：缩短标题、补零基础解释、删除戏剧化用词；主编核对后删除无法核实的规格（如每词 890 B、2.4T 参数量、四级连乘归因、未公开价格），Kimi K3 与 DeepSeek-V4.1-Flash 改按官方配置复算；两段代码改为贴真实运行输出；修正玩具 MoE 在 B = 8 时的覆盖率（90.0%）；新增诚实清单。 |
+| 2026-12-12 | 补充 MiniMax-M4（arXiv:2612.11484）的 MSA2（17.0 KiB/tok、4 KiB 块与 MFlashKV）及多模态分离 MoE（视觉块级 Expert-Choice）前沿说明。 |
 
 > 🔑 **本章要点**：回到主线，MoE 与百万上下文的账要拆成四本分开算：总参数定显存底盘，激活参数定单步算力，并发度定每步读多少权重，上下文长度定缓存。本篇的数字说明，中低并发时固定 27 GB 底盘的稠密模型最省，日流量过约 25,600 会话后万亿 MoE 自建才低于 API。装不进任何上下文窗口的企业资料，交给下一篇 [ZTL-25｜工程｜先把相关材料找出来](./25-retrieval.md) 先检索再生成。
 
@@ -457,6 +460,8 @@ API单会话成本: 开启缓存=$0.0750 vs 头部塞动态时间戳全Miss=$0.4
 [19] Kimi Team. Kimi Linear: An Expressive, Efficient Attention Architecture. arXiv:2510.26692 (2025). [arxiv.org/abs/2510.26692](https://arxiv.org/abs/2510.26692)
 
 [20] DeepSeek-AI. DeepSeek-V4.1-Flash model configuration (config.json), Hugging Face, accessed 2026-11-18. [huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/main/config.json](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/main/config.json)
+
+[21] MiniMax Team. MiniMax-M4: Scaling Model Intelligence Under Compute Constraints. arXiv:2612.11484 (2026). [arxiv.org/abs/2612.11484](https://arxiv.org/abs/2612.11484)
 
 ---
 

@@ -497,6 +497,8 @@ Max abs err: 0.0
 - <b>自测 4 解析。</b>数值 `2.0` 落在 $`2^1`$ 指数档位，相邻离散间距为 $`2^1 \times 2^{-7} = 0.015625`$。依据最近偶数舍入规则，单步增量绝对值必须严格大于半个间距（即大于 <b>`0.0078125`</b>），否则加法结果将退回 `2.0`。
 - <b>自测 5 解析。</b>首步得 `m_1 = 0, l_1 = 1, O_1 = 4`。次步新上界刷为 `m_2 = ln(3)`，换底因子为 `1/3`，更新得 `l_2 = 4/3` 与 `O_2 = 4/3`。终态相除输出 <b>`1.0`</b>，与标准概率 `[1/4, 3/4]` 加权结果完全相等。
 
+> 💡 **2026-12 前沿延伸（MiniMax-M4）**：在 2.74T 原生多模态 MoE（MiniMax-M4）上，报告指出 TF32 下的常规 10 步 Polar Express 迭代仍会让部分极早/极晚层的 Muon 更新 RMS 跌破 `0.2`；通过定制 10 步五次多项式 Newton-Schulz 系数将低至 $`10^{-5}`$ 的归一化奇异值拉近 `1`（QKV 按头切分、FC1 拆 gate/up，ViT/embed/lm_head 保留 AdamW），配合零中心 RMSNorm、带权重衰减的 QK-Norm，并从 1M 中训起贯通 1D 块缩放 FP4 QAT（无 Hadamard 旋转，路由专家 FP4 / 注意力与共享专家 FP8 / 反向反量化 BF16），在 FP4 RL 阶段调大 LM-Head 的 AdamW $`\varepsilon`$ 阻尼未采样词表 softmax 残差漂移[[22]](https://arxiv.org/abs/2612.11484)。
+
 ### 5.3 诚实清单、修订记录与接下来的问题
 
 **诚实清单**：
@@ -511,6 +513,7 @@ Max abs err: 0.0
 | 日期 | 改了什么 |
 |---|---|
 | 2026-11-19 | 按全系列试点规范重写，降低前沿模型密度（特别是开篇），章节标题缩短，删除未核实说法并补齐诚实清单与修订记录 |
+| 2026-12-12 | 补充 MiniMax-M4（arXiv:2612.11484）的 10 步 Newton-Schulz Muon、1D 块 FP4 QAT 与 LM-Head AdamW ε 阻尼前沿说明 |
 
 **接下来的问题在哪**：
 
@@ -567,6 +570,8 @@ Max abs err: 0.0
 [20] Micikevicius et al. Mixed Precision Training. ICLR / arXiv:1710.03740 (2018). [arxiv.org/abs/1710.03740](https://arxiv.org/abs/1710.03740)
 
 [21] Micikevicius et al. FP8 Formats for Deep Learning. arXiv:2209.05433 (2022). [arxiv.org/abs/2209.05433](https://arxiv.org/abs/2209.05433)
+
+[22] MiniMax Team. MiniMax-M4: Scaling Model Intelligence Under Compute Constraints. arXiv:2612.11484 (2026). [arxiv.org/abs/2612.11484](https://arxiv.org/abs/2612.11484)
 
 ---
 

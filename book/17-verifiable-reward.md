@@ -431,6 +431,8 @@ V2 加固沙箱+DAPO+Clip0.28    | 训练:0.710 | 留出:66.4%±1.5% | 有效组
 4. <b>混合缓存解码显存释放账。</b>单组 `TP = 4` 并发解码 `64` 条 `16,384` 词长链[[4]](https://huggingface.co/Qwen/Qwen3.8-27B)[[15]](https://resources.nvidia.com/en-us-tensor-core)[[18]](https://arxiv.org/abs/2505.09388)。对比 `Qwen3-32B`（权重 `65.52 GB`，`256 KiB/tok`）与案例模型（权重 `54.00 GB`，`64 KiB/tok` 加定长态 `0.151 GB/序列`）的总占用。**参考解析**：`Qwen3-32B` 合占 <b>`340.40 GB`</b> 逼近上限。案例模型合计仅 <b>`132.38 GB`</b>，立省逾 `208 GB` 显存。
 5. <b>DAPO 补采倍率与波形判案。</b>题库中 40% 全对、25% 全错、35% 有效，凑满 `64` 道有效组期望需解码几题？若训练分飙至 `0.97`、均长骤缩至 `80` 词且熵跌至 `0.03`，漏洞在哪？**参考解析**：有效率 `0.35`，期望需解码 $`64 / 0.35 \approx 182.9`$ 题。分飙高而长度骤缩是典型的**代码沙箱早退（`os._exit(0)`）或断言篡改逃逸**。
 
+> 💡 **2026-12 前沿延伸（MiniMax-M4 先扩后收 RL 与 MOPD）**：当可验证 Agent RL 扩到 7 大以上领域且跨多集群运行时，MiniMax-M4 展示了一套「先扩后收」范式：先用 MSynth + Mill 的 Harbor `(Query, World, Verifier)` 三元组与隔离的 Author→Solver→Reviewer 闭环压低环境假阳性/假阴性，再用 CISPO 与**联合分位数相对推理 token + 轮次惩罚**（总 token 少约 20% 且通过率更高，覆盖 5 档推理预算）并行训练 28 个领域 RL 专家；最后通过 **MOPD（多教师在线策略蒸馏）** 收束回单模型——只对学生轨迹做教师批处理 prefill 计算采样 token 对数概率差、把 Muon 动量从 $`\beta=0.95`$ 降到 $`0.80`$（100 步噪声漂移降至 $`0.464\times`$），再配合**阶段式视野扩张**（前缀 10%–15% 预算收窄 ≥80% 差距，40% 预算即追平或超过专家，对比全长蒸馏需 >2.5× 算力）；原报告也坦承不同教师行为冲突导致合并模型并非在全部领域都追平单领域最强专家[[20]](https://arxiv.org/abs/2612.11484)。
+
 ### 5.4 诚实清单、修订记录与接下来的问题
 
 **诚实清单：未核实与有时效的说法**
@@ -444,6 +446,7 @@ V2 加固沙箱+DAPO+Clip0.28    | 训练:0.710 | 留出:66.4%±1.5% | 有效组
 **修订记录**
 
 - 2026-11-19. 按全系列规范修订。缩短标题（五章 h1 ≤22 汉字，h2 ≤18），删禁用词与无口径形容词，删图中全角「！」，压缩模型名频率（Qwen3.8≤20、Kimi≤10、DeepSeek≤12），代码块输出抽到独立 &lt;pre>，新增诚实清单 5 条。
+- 2026-12-12. 补充 MiniMax-M4（arXiv:2612.11484）的 MSynth/Mill 可验证环境闭环、分位数 token+轮次惩罚、28 专家并行 RL 与 MOPD（Muon β=0.80 + 阶段式视野扩张）前沿延伸。
 
 经无后门 `RLVR` 沙箱与 `DAPO` 动态防崩数千步训练后，模型自发学会了在 `<think>` 槽里写数千词反思、代入验算与回溯，奥赛数学与 `SWE-bench Pro` 解决率迅速提升[[4]](https://huggingface.co/Qwen/Qwen3.8-27B)[[6]](https://arxiv.org/abs/2501.12948)[[14]](https://huggingface.co/moonshotai/Kimi-K3)。但当这颗推理模型部署上线、每天处理百万次真实请求时，一张高昂的推理服务账单摆在了面前。
 
@@ -494,6 +497,8 @@ V2 加固沙箱+DAPO+Clip0.28    | 训练:0.710 | 留出:66.4%±1.5% | 有效组
 [18] Qwen Team. Qwen3 Technical Report. arxiv:2505.09388 (2025) [arxiv.org/abs/2505.09388](https://arxiv.org/abs/2505.09388)
 
 [19] Hugging Face. grpo_trainer and Verifiable Reward Functions. trl documentation (2026) [huggingface.co/docs/trl/grpo_trainer](https://huggingface.co/docs/trl/grpo_trainer)
+
+[20] MiniMax Team. MiniMax-M4: Scaling Model Intelligence Under Compute Constraints. arXiv:2612.11484 (2026) [arxiv.org/abs/2612.11484](https://arxiv.org/abs/2612.11484)
 
 ---
 
