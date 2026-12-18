@@ -1,0 +1,24 @@
+{
+  "title": "从零掌握大模型",
+  "repo": "zero-to-llm",
+  "github_user": "zyaochen",
+  "author": "陈子瑶",
+  "description": "从矩阵乘法讲到推理服务、RAG、Agent 和工程交付，每个技术决策都落到效果、显存、时延、成本四笔账上。",
+  "prefix": "ZTL",
+  "index_stage": "总览",
+  "index_assets": "00-overview",
+  "stages": [
+    "数学",
+    "模型",
+    "训练",
+    "后训练",
+    "系统",
+    "工程",
+    "交付"
+  ],
+  "min_cjk": 5000,
+  "banned_phrases": [
+    "回到主线"
+  ],
+  "require_colab": true
+}

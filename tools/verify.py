@@ -98,6 +98,7 @@ def run(script):
         try:
             r = subprocess.run(
                 [sys.executable, script],
+                check=False,
                 cwd=tmp,
                 capture_output=True,
                 text=True,

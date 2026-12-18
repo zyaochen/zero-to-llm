@@ -52,7 +52,7 @@ P_{\text{fail}} = 1 - (1 - \epsilon)^L = 1 - (1 - 2.2 \times 10^{-4})^{195} \app
 
 ### 2.1 下推自动机硬掩码与性能
 
-**受限解码（Constrained Decoding）**通过 `Outlines` / `XGrammar` 将目标 JSON Schema 编译为**下推自动机（PDA）**，在每步 `softmax` 前对违规词元施加 $`-\infty`$ 硬掩码[[4]](https://arxiv.org/abs/2307.09702)[[5]](https://arxiv.org/abs/2411.15100)[[6]](https://json-schema.org/draft/2020-12/json-schema-validation)[[18]](https://platform.openai.com/docs/guides/structured-outputs)：
+**受限解码**（Constrained Decoding）通过 `Outlines` / `XGrammar` 将目标 JSON Schema 编译为**下推自动机**（PDA），在每步 `softmax` 前对违规词元施加 $`-\infty`$ 硬掩码[[4]](https://arxiv.org/abs/2307.09702)[[5]](https://arxiv.org/abs/2411.15100)[[6]](https://json-schema.org/draft/2020-12/json-schema-validation)[[18]](https://platform.openai.com/docs/guides/structured-outputs)：
 
 ```math
 \tilde{z}_v = z_v + m_s(v), \quad m_s(v) \in \{0, -\infty\}
@@ -247,7 +247,7 @@ for label, digs in (("异常值轨迹(-200)", ["-", "2", "0", "0"]), ("合法值
 
 ### 3.1 两维路由矩阵设计
 
-建立**“模型体量 × 思考努力档位”两维三级路由矩阵**，让算力匹配真实难度：
+建立“模型体量 × 思考努力档位”**两维三级路由矩阵**，让算力匹配真实难度：
 
 - **Tier-1 高频直答档（`70%`）**：单卡 `Qwen3.8-27B` 设 `enable_thinking=False` 直出 JSON（`TTFT 68 ms`、P95 `0.42 s`、千次 `$0.16`）[[9]](https://huggingface.co/Qwen/Qwen3.8-27B/blob/main/config.json)[[17]](https://arxiv.org/abs/2505.09388)。
 - **Tier-2 轻量思考档（`22%`）**：零跨池搬运复用同套权重与 `1,600` 词热前缀，切换 `enable_thinking=True, reasoning_effort="low"`（限 `512` 词，P95 `1.85 s`、千次 `$0.50`）[[9]](https://huggingface.co/Qwen/Qwen3.8-27B/blob/main/config.json)。
@@ -263,7 +263,7 @@ for label, digs in (("异常值轨迹(-200)", ["-", "2", "0", "0"]), ("合法值
 
 双阈值怎么标定才不掉点？团队在离线验证集上扫描阈值网格，令 `Tier-1` 承接胜率差小于 `1%` 的简单单，令 `Tier-2` 承接局部百词思考即可拉平旗舰的单跳单。只有跨系统多跳依赖才越过 $`\tau_2`$ 直通 `Tier-3`。
 
-为防前置打分偶发漏判暗藏跨库陷阱的短工单，我们结合 `FrugalGPT` 增设单跳<b>级联置信度回退（Cascade Fallback）</b>[[8]](https://arxiv.org/abs/2305.05176)。输出 Schema 内置布尔自评位 `need_escalation`。一旦本地模型置位求助、首词概率边际过低或触发值域告警，网关便将该单重发至 `Tier-3` 重算。
+为防前置打分偶发漏判暗藏跨库陷阱的短工单，我们结合 `FrugalGPT` 增设单跳**级联置信度回退**（Cascade Fallback）[[8]](https://arxiv.org/abs/2305.05176)。输出 Schema 内置布尔自评位 `need_escalation`。一旦本地模型置位求助、首词概率边际过低或触发值域告警，网关便将该单重发至 `Tier-3` 重算。
 
 注意级联回退单已先消耗了一轮本地推理开销，还要额外叠加一轮云端旗舰计费与耗时。记全局回退占比为 $`\beta_{\text{fb}}`$，各档均耗为 $`T_i`$，含单跳回退惩罚的总期望成本与延迟方程为：
 
@@ -271,7 +271,7 @@ for label, digs in (("异常值轨迹(-200)", ["-", "2", "0", "0"]), ("合法值
 \mathbb{E}[C_{\text{total}}] = c_{\text{router}} + \sum_{i=1}^{3} p_i C_i + \beta_{\text{fb}} C_3, \qquad \mathbb{E}[T_{\text{total}}] = t_{\text{router}} + \sum_{i=1}^{3} p_i T_i + \beta_{\text{fb}} T_3
 ```
 
-按假设读数，回退率取 $`\beta_{\text{fb}} = 2.0\%`$。将路由器千次开销 `$0.014` 与三档单价逐项代入，总期望千次成本精确落定为：
+按本章建模设定，回退率取 $`\beta_{\text{fb}} = 2.0\%`$。将路由器千次开销 `$0.014` 与三档单价逐项代入，总期望千次成本精确落定为：
 
 ```math
 \mathbb{E}[C_{\text{total}}] = 0.014 + 0.70 \times 0.16 + 0.22 \times 0.50 + 0.08 \times 3.40 + 0.02 \times 3.40 = \mathbf{0.576}\text{ USD}
@@ -310,7 +310,7 @@ K_{\text{idem}} = \mathrm{SHA256}\!\left(\mathrm{sid} \;\|\; \mathrm{slot} \;\|\
 
 调用下游前，网关先凭幂等键在缓存执行原子占锁。首笔请求执行期写入运行态以拦截并发竞态，落盘成功后再覆写为结果快照。后续超时重发一旦命中同键记录，网关直接回传首次缓存结果，使线上 `1.4%` 重复写毛刺当场归零。
 
-针对误执行即酿成雪崩的 <b>`W2 高危不可逆写操作门`</b>（如修改核心商户限流白名单），网关强制触发**人在回路挂起状态机**[[12]](https://genai.owasp.org/llm-top-10/)[[13]](https://modelcontextprotocol.io/specification)。系统当场中断执行，反查线上旧值生成变更前后 `diff` 卡片推送值班台。审批签名令牌与幂等键密码学绑定，唯有主管验签确认后才准落库。完整代码如下：
+针对误执行即酿成雪崩的 **`W2 高危不可逆写操作门`**（如修改核心商户限流白名单），网关强制触发**人在回路挂起状态机**[[12]](https://genai.owasp.org/llm-top-10/)[[13]](https://modelcontextprotocol.io/specification)。系统当场中断执行，反查线上旧值生成变更前后 `diff` 卡片推送值班台。审批签名令牌与幂等键密码学绑定，唯有主管验签确认后才准落库。完整代码如下：
 
 *MCP 工具安全执行网关：身份覆写、参数越界拦截、W1 幂等去重与 W2 diff 审批状态机*
 

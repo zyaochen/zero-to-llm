@@ -222,9 +222,9 @@ S_t = (I - \beta_t k_t k_t^\top)\mathrm{Diag}(\alpha_t)S_{t-1} + \beta_t k_t v_t
 
 ### 4.1 价目表里的硬件账
 
-- **为何 Output 贵 3～8 倍？**预填并行算完几十毫秒即释放，输出逐词串行重扫数百 GB 权重并占 HBM 槽位十余秒（含 `<think>` 思考词）[[11]](https://github.com/QwenLM/Qwen3.8-Flash-Next/blob/main/tech_report.pdf)[[12]](https://resources.nvidia.com/en-us-tensor-core/nvidia-tensor-core-gpu-datasheet)。
-- **为何 Prefix Cache Hit 仅 1～2 折？**命中 L2/L3 池直接省去二次方预填，仅余 DDR5/NVMe 折旧与毫秒级拉取带宽[[9]](https://github.com/sgl-project/sglang/blob/main/docs/docs/advanced_features/hicache_design.mdx)[[10]](https://arxiv.org/abs/2407.00079)。
-- **为何超 `128K` 阶梯加价？**输入过 `60K` 平方增长，输出长缓存又压低并发，总权重由更少请求分摊[[15]](https://arxiv.org/abs/2310.01889)。
+- **为何 Output 贵 3～8 倍**？预填并行算完几十毫秒即释放，输出逐词串行重扫数百 GB 权重并占 HBM 槽位十余秒（含 `<think>` 思考词）[[11]](https://github.com/QwenLM/Qwen3.8-Flash-Next/blob/main/tech_report.pdf)[[12]](https://resources.nvidia.com/en-us-tensor-core/nvidia-tensor-core-gpu-datasheet)。
+- **为何 Prefix Cache Hit 仅 1～2 折**？命中 L2/L3 池直接省去二次方预填，仅余 DDR5/NVMe 折旧与毫秒级拉取带宽[[9]](https://github.com/sgl-project/sglang/blob/main/docs/docs/advanced_features/hicache_design.mdx)[[10]](https://arxiv.org/abs/2407.00079)。
+- **为何超 `128K` 阶梯加价**？输入过 `60K` 平方增长，输出长缓存又压低并发，总权重由更少请求分摊[[15]](https://arxiv.org/abs/2310.01889)。
 
 三年输出单价下降约 `140` 倍（从 2023-03 `GPT-4` 的 `$60/1M` 到 2026-08 `Qwen3.8-Flash` 的 `3 元/1M ≈ $0.43`，注：两端不在同一能力档），在单卡小时折旧与供电成本基本持平的前提下，来自稀疏激活、低比特量化、分离式缓存与硬件代际叠加（公开资料无可靠拆分，本篇不做定量归因）[[2]](https://arxiv.org/abs/2412.19437)[[11]](https://github.com/QwenLM/Qwen3.8-Flash-Next/blob/main/tech_report.pdf)。
 

@@ -31,7 +31,7 @@
 - **首词延迟红线（`P99 TTFT`）**。涵盖排队等待与输入预填，多轮代码 Agent 通常要求 `P99 TTFT ≤ 500 ms`，行内补全收紧至 `250 ms` 以内[[1]](https://arxiv.org/abs/2401.09670)[[13]](https://arxiv.org/abs/2311.18677)。
 - **逐词间隔红线（`P99 TPOT`）**。解码阶段相邻输出词的平均间隔，设定 `P99 TPOT ≤ 25～30 ms`（单流不低于 `33～40 tok/s`）以保证流式体验[[14]](https://arxiv.org/abs/2403.02310)。
 
-超出任一红线或中途截断、JSON 损坏的请求消耗的卡时皆属无效开销，现代推理系统据此把**有效吞吐（Goodput）**定为唯一合法的容量标尺[[1]](https://arxiv.org/abs/2401.09670)：
+超出任一红线或中途截断、JSON 损坏的请求消耗的卡时皆属无效开销，现代推理系统据此把**有效吞吐**（Goodput）定为唯一合法的容量标尺[[1]](https://arxiv.org/abs/2401.09670)：
 
 ```math
 \mathrm{Goodput} = \frac{1}{T_{\mathrm{win}}} \sum_{i=1}^{N_{\mathrm{req}}} \mathbb{I}\!\left(\mathrm{TTFT}_i \le \tau_{\mathrm{ttft}} \land \mathrm{TPOT}_i \le \tau_{\mathrm{tpot}} \land \mathrm{Valid}_i = 1\right)
@@ -41,7 +41,7 @@
 
 ### 1.2 排队放大与定容基线
 
-先由**利特尔法则**（Little's Law）$L = \lambda \cdot W$ 核算驻留并发数[[15]](https://arxiv.org/abs/2309.06180)：设单副本到达率 `5.0 req/s`、首词 `0.35 s`、输出 500 词每词 `0.020 s`，在途时长 `10.35 s`，引擎时刻挂着约 `52` 路活跃序列。纯 GQA 基线 `Qwen3-32B`（`256 KiB/tok`）跑 `16.5K` 窗口 52 路仅 KV 就要占 `219.6 GiB`[[16]](https://arxiv.org/abs/2505.09388)；换成 `Qwen3.8-27B`（48 层 GDN 定长态 `144 MiB`，16 层全局 GQA 仅 `64 KiB/tok`），单路 `16.5K` 仅占 `1.03 GiB` KV 加 `0.14 GiB` 状态，单张 80 GiB H100 装下 BF16 权重（`54 GB`）或 FP8 权重（`27 GB`）后可独立承载数十路长窗并发，小团队用单张 32 GiB `RTX 5090` 装 FP8 也能跑通低并发闭环[[6]](https://huggingface.co/Qwen/Qwen3.8-27B/blob/main/config.json)[[12]](https://resources.nvidia.com/en-us-tensor-core/nvidia-tensor-core-gpu-datasheet)。
+先由**利特尔法则**（Little's Law）$`L = \lambda \cdot W`$ 核算驻留并发数[[15]](https://arxiv.org/abs/2309.06180)：设单副本到达率 `5.0 req/s`、首词 `0.35 s`、输出 500 词每词 `0.020 s`，在途时长 `10.35 s`，引擎时刻挂着约 `52` 路活跃序列。纯 GQA 基线 `Qwen3-32B`（`256 KiB/tok`）跑 `16.5K` 窗口 52 路仅 KV 就要占 `219.6 GiB`[[16]](https://arxiv.org/abs/2505.09388)；换成 `Qwen3.8-27B`（48 层 GDN 定长态 `144 MiB`，16 层全局 GQA 仅 `64 KiB/tok`），单路 `16.5K` 仅占 `1.03 GiB` KV 加 `0.14 GiB` 状态，单张 80 GiB H100 装下 BF16 权重（`54 GB`）或 FP8 权重（`27 GB`）后可独立承载数十路长窗并发，小团队用单张 32 GiB `RTX 5090` 装 FP8 也能跑通低并发闭环[[6]](https://huggingface.co/Qwen/Qwen3.8-27B/blob/main/config.json)[[12]](https://resources.nvidia.com/en-us-tensor-core/nvidia-tensor-core-gpu-datasheet)。
 
 显存装得下不代表算力队列能打满。设利用率为 $`\rho \in (0, 1)`$ 、服务均值为 $`\bar{s}`$ 、到达与服务变异系数平方为 $`c_a^2`$ 与 $`c_s^2`$ ，由 M/G/1 排队论 Kingman 近似式可得期望排队等待：
 
