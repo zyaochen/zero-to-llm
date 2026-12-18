@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 610" width="1200" height="610" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif'>
+<rect x="0" y="0" width="1200" height="610" rx="16" fill="#FAFBFD" stroke="#DEE0E3"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold">四笔账证据卡严分纸面理论虚报与 35 QPS 满载实测水位</text>
+<text x="40" y="92" font-size="14" fill="#646A73">对比初审纸面包 rc1 与终审压测包 rc2 各自怎样核算四条门禁（教学案例，定性对照）</text>
+<rect x="40" y="146" width="1120" height="41" rx="0" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="52" y="171" font-size="13" fill="#1F2329" font-weight="bold">四笔账门禁红线</text>
+<text x="352" y="171" font-size="13" fill="#1F2329" font-weight="bold">rc1 初审（纸面混写）</text>
+<text x="752" y="171" font-size="13" fill="#1F2329" font-weight="bold">rc2 终审（600 题全分母 + 35 QPS）</text>
+<rect x="40" y="187" width="1120" height="37" rx="0" fill="#F0FBEF" stroke="#DEE0E3" stroke-width="1"/>
+<text x="52" y="210" font-size="13" fill="#1F2329" font-weight="bold">未解决率 ≤ 18.0%</text>
+<text x="352" y="210" font-size="13" fill="#1F2329">删掉超时题，分母变小，错误率被低估</text>
+<text x="752" y="210" font-size="13" fill="#1F2329">超时与触顶计入分母</text>
+<rect x="40" y="224" width="1120" height="37" rx="0" fill="#F5F6F7" stroke="#DEE0E3" stroke-width="1"/>
+<text x="52" y="247" font-size="13" fill="#1F2329" font-weight="bold">单卡显存峰值 ≤ 73.02 GB</text>
+<text x="352" y="247" font-size="13" fill="#1F2329">只算空载单并发</text>
+<text x="752" y="247" font-size="13" fill="#1F2329">按 64 槽双态池满载核算</text>
+<rect x="40" y="261" width="1120" height="37" rx="0" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1"/>
+<text x="52" y="284" font-size="13" fill="#1F2329" font-weight="bold">首字时延 P99 ≤ 800 ms</text>
+<text x="352" y="284" font-size="13" fill="#1F2329">单并发读数冒充线上水位</text>
+<text x="752" y="284" font-size="13" fill="#1F2329">35 QPS 稳态读数，未测洪峰另列</text>
+<rect x="40" y="298" width="1120" height="37" rx="0" fill="#F5F6F7" stroke="#DEE0E3" stroke-width="1"/>
+<text x="52" y="321" font-size="13" fill="#1F2329" font-weight="bold">单工单均摊费不超预算</text>
+<text x="352" y="321" font-size="13" fill="#1F2329">漏算云端兜底调用</text>
+<text x="752" y="321" font-size="13" fill="#1F2329">含 8% 云端兜底</text>
+<rect x="40" y="361" width="359" height="122" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="56" y="391" font-size="16" fill="#1F2329" font-weight="bold">第 1 栏：理论物理上限（算上限）</text>
+<text x="56" y="419" font-size="13" fill="#646A73">由 ZTL-06 / 24 硬件带宽与容量公式手算</text>
+<text x="56" y="441" font-size="13" fill="#646A73">双卡 H100 峰值带宽上限与 73.02 GB 红线</text>
+<text x="56" y="463" font-size="13" fill="#646A73">只作天花板标尺，严禁冒充系统实测政绩</text>
+<rect x="421" y="361" width="359" height="122" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="437" y="391" font-size="16" fill="#1F2329" font-weight="bold">第 2 栏：当前环境实测值（测实际）</text>
+<text x="437" y="419" font-size="13" fill="#646A73">必带 N=600±SE、2×H100 TP=2 与 35 QPS</text>
+<text x="437" y="441" font-size="13" fill="#646A73">解决率 84.5%±1.5%，单卡峰值 54.82 GB</text>
+<text x="437" y="463" font-size="13" fill="#646A73">TTFT P99=640 ms，混合均摊 $0.018/单</text>
+<rect x="801" y="361" width="359" height="122" rx="12" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1"/>
+<text x="817" y="391" font-size="16" fill="#1F2329" font-weight="bold">第 3 栏：未测边界与限流护栏</text>
+<text x="817" y="419" font-size="13" fill="#646A73">跨机房断网切流与 120 QPS 洪峰标未实测</text>
+<text x="817" y="441" font-size="13" fill="#646A73">写明受限于预发单机房双卡配额的客观原因</text>
+<text x="817" y="463" font-size="13" fill="#646A73">上线首周网关挂 30 QPS 令牌桶硬限流兜底</text>
+<rect x="40" y="502" width="1120" height="49" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="56" y="531" font-size="15" fill="#1F2329">信用铁律：实测数字比纸面推演难看并不可怕，坦诚划清未测盲区并配齐 30 QPS 限流护栏，才是通过 SRE 终审的最硬背书。</text>
+<text x="40" y="586" font-size="12" fill="#646A73">来源：第 2 章 PaymentGateway-Oncall v2.0（2×H100 Qwen3.8-27B-FP8 + 8% 云端兜底）四笔账证据卡</text>
+</svg>

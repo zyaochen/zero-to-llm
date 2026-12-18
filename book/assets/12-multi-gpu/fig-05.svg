@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 590" width="1200" height="590" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif'>
+<rect x="0" y="0" width="1200" height="590" rx="16" fill="#FAFBFD" stroke="#DEE0E3"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold">五元组状态包配三阶段原子改名，守住断电续训逐比特零误差底线</text>
+<text x="40" y="92" font-size="14" fill="#646A73">上方拆解确定性续训五元组契约；中部图解 PyTorch DCP 三阶段原子落盘；下方对照第 10 步重启实测曲线</text>
+<rect x="40" y="134" width="360" height="122" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="56" y="164" font-size="16" fill="#1F2329" font-weight="bold">① 权重与优化器状态 (14Ψ)</text>
+<text x="56" y="192" font-size="13" fill="#646A73">BF16 工作权重 + FP32 主权重分片</text>
+<text x="56" y="214" font-size="13" fill="#646A73">AdamW 一阶矩 m、二阶矩 v 与步数 t</text>
+<text x="56" y="236" font-size="13" fill="#646A73">漏存后果：首步退化为 ±η_t 符号跳刺</text>
+<rect x="420" y="134" width="360" height="122" rx="12" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1"/>
+<text x="436" y="164" font-size="16" fill="#1F2329" font-weight="bold">② 调度相位与精确数据游标</text>
+<text x="436" y="192" font-size="13" fill="#646A73">Cosine / WSD 学习率调度器全局步数</text>
+<text x="436" y="214" font-size="13" fill="#646A73">Stateful DataLoader 分片号与样本偏移</text>
+<text x="436" y="236" font-size="13" fill="#646A73">漏存后果：重读熟语料先假跌再反弹</text>
+<rect x="800" y="134" width="360" height="122" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="816" y="164" font-size="16" fill="#1F2329" font-weight="bold">③ 各 Rank 独立随机数状态</text>
+<text x="816" y="192" font-size="13" fill="#646A73">Python / NumPy / CPU 随机种子内部态</text>
+<text x="816" y="214" font-size="13" fill="#646A73">每张 GPU 独立的 CUDA RNG 偏移态</text>
+<text x="816" y="236" font-size="13" fill="#646A73">漏存后果：掩码与采样分叉，不可复现</text>
+<text x="40" y="284" font-size="15" fill="#1F2329" font-weight="bold">PyTorch DCP 分布式分片直写与三阶段原子提交协议（彻底消灭断电半截坏档）</text>
+<rect x="40" y="302" width="355" height="100" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<circle cx="69" cy="325" r="13" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1.5"/>
+<text x="69" y="330" font-size="13" fill="#245BDB" font-weight="bold" text-anchor="middle">1</text>
+<text x="88" y="331" font-size="16" fill="#1F2329" font-weight="bold">阶段1 并行写临时目录</text>
+<text x="56" y="359" font-size="13" fill="#646A73">各 Rank 异步拷锁页内存并直写 ckpt_N.step_tmp/，</text>
+<text x="56" y="381" font-size="13" fill="#646A73">调 fsync 刷盘</text>
+<polyline points="401,351 417,351" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="407,345 417,351 407,357" fill="#8F959E"/>
+<rect x="423" y="302" width="355" height="100" rx="12" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1"/>
+<circle cx="452" cy="325" r="13" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1.5"/>
+<text x="452" y="330" font-size="13" fill="#D46B08" font-weight="bold" text-anchor="middle">2</text>
+<text x="471" y="331" font-size="16" fill="#1F2329" font-weight="bold">阶段2 全局同步屏障</text>
+<text x="439" y="359" font-size="13" fill="#646A73">调 dist.barrier() 确认全员刷盘完毕；若中途掉卡</text>
+<text x="439" y="381" font-size="13" fill="#646A73">则保留旧档不污染</text>
+<polyline points="783,351 799,351" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="789,345 799,351 789,357" fill="#8F959E"/>
+<rect x="805" y="302" width="355" height="100" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<circle cx="834" cy="325" r="13" fill="#E4FAE1" stroke="#8EE085" stroke-width="1.5"/>
+<text x="834" y="330" font-size="13" fill="#2EA121" font-weight="bold" text-anchor="middle">3</text>
+<text x="853" y="331" font-size="16" fill="#1F2329" font-weight="bold">阶段3 主卡原子转正</text>
+<text x="821" y="359" font-size="13" fill="#646A73">仅 Rank 0 调 os.replace 瞬间改名为正式目录（对</text>
+<text x="821" y="381" font-size="13" fill="#646A73">象存储写 _SUCCESS）</text>
+<rect x="40" y="425" width="548" height="100" rx="12" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1"/>
+<text x="56" y="455" font-size="16" fill="#1F2329" font-weight="bold">反例：仅存 model.state_dict() 续跑第 11..20 步</text>
+<text x="56" y="483" font-size="13" fill="#646A73">重读旧批使第 12 步 Loss 假跌至 1.2991，随后动量清零激起震荡，第 20 步猛刺至</text>
+<text x="56" y="505" font-size="13" fill="#646A73">3.6723</text>
+<rect x="612" y="425" width="548" height="100" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="628" y="455" font-size="16" fill="#1F2329" font-weight="bold">正例：跳过 .step_tmp 残片加载五元组续跑</text>
+<text x="628" y="483" font-size="13" fill="#646A73">第 11..20 步序列 [2.9547, 2.4547, ..., 2.511] 与不断电真值达成 max_diff</text>
+<text x="628" y="505" font-size="13" fill="#646A73">== 0.0 零误差</text>
+<text x="40" y="566" font-size="12" fill="#646A73">来源：PyTorch DCP 官方文档；Python os.replace POSIX 标准；本篇第 4 章 20 步断电续跑验证脚本</text>
+</svg>

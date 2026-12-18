@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 710" width="1200" height="710" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif'>
+<rect x="0" y="0" width="1200" height="710" rx="16" fill="#FAFBFD" stroke="#DEE0E3"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold">激活百倍尖峰锁死固定通道，平滑迁移与显著保护化解崩盘</text>
+<text x="40" y="92" font-size="14" fill="#646A73">上方展示 SmoothQuant (α=0.5) 匀平通道极值与降噪实测；下方对比三大单内核抗离群算法的作用机理</text>
+<text x="40" y="140" font-size="16" fill="#1F2329" font-weight="bold">通道极值迁移与矩阵乘相对误差对比（越低越优）</text>
+<rect x="230" y="147" width="14" height="14" rx="3" fill="#FF8800" stroke="#FF8800" stroke-width="1"/>
+<text x="250" y="158" font-size="13" fill="#646A73">朴素直转（无平滑/无保护）</text>
+<rect x="438" y="147" width="14" height="14" rx="3" fill="#34C724" stroke="#34C724" stroke-width="1"/>
+<text x="458" y="158" font-size="13" fill="#646A73">等价缩放后（SmoothQuant / AWQ）</text>
+<text x="218" y="208" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">离群通道激活峰值</text>
+<rect x="230" y="182" width="888" height="18" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="230" y="182" width="888" height="18" rx="4" fill="#FF8800" stroke="#FF8800" stroke-width="1"/>
+<text x="1126" y="196" font-size="13" fill="#646A73">48</text>
+<rect x="230" y="206" width="888" height="18" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="230" y="206" width="111" height="18" rx="4" fill="#34C724" stroke="#34C724" stroke-width="1"/>
+<text x="349" y="220" font-size="13" fill="#646A73">6</text>
+<text x="218" y="268" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">对应通道权重峰值</text>
+<rect x="230" y="242" width="888" height="18" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="230" y="242" width="14" height="18" rx="4" fill="#FF8800" stroke="#FF8800" stroke-width="1"/>
+<text x="252" y="256" font-size="13" fill="#646A73">0.75</text>
+<rect x="230" y="266" width="888" height="18" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="230" y="266" width="111" height="18" rx="4" fill="#34C724" stroke="#34C724" stroke-width="1"/>
+<text x="349" y="280" font-size="13" fill="#646A73">6</text>
+<text x="218" y="328" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">W8A8 相对误差(%)</text>
+<rect x="230" y="302" width="888" height="18" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="230" y="302" width="56" height="18" rx="4" fill="#FF8800" stroke="#FF8800" stroke-width="1"/>
+<text x="294" y="316" font-size="13" fill="#646A73">3.01</text>
+<rect x="230" y="326" width="888" height="18" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="230" y="326" width="12" height="18" rx="4" fill="#34C724" stroke="#34C724" stroke-width="1"/>
+<text x="250" y="340" font-size="13" fill="#646A73">0.65</text>
+<text x="218" y="388" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">W4A16 相对误差(%)</text>
+<rect x="230" y="362" width="888" height="18" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="230" y="362" width="202" height="18" rx="4" fill="#FF8800" stroke="#FF8800" stroke-width="1"/>
+<text x="440" y="376" font-size="13" fill="#646A73">10.9</text>
+<rect x="230" y="386" width="888" height="18" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="230" y="386" width="95" height="18" rx="4" fill="#34C724" stroke="#34C724" stroke-width="1"/>
+<text x="333" y="400" font-size="13" fill="#646A73">5.14</text>
+<rect x="40" y="432" width="357" height="144" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="56" y="462" font-size="16" fill="#1F2329" font-weight="bold">SmoothQuant（攻克 W8A8）</text>
+<text x="56" y="490" font-size="13" fill="#646A73">恒等变换：(X·diag(s)^−1)·(diag(s)·W)</text>
+<text x="56" y="512" font-size="13" fill="#646A73">缩放因子 s_j = max|X_j|^α / max|W_j|^(1−α)</text>
+<text x="56" y="534" font-size="13" fill="#646A73">把激活 48.0 尖峰与权重 0.75 拉平至 6.0</text>
+<text x="56" y="556" font-size="13" fill="#646A73">逆因子融进前序 RMSNorm，线上零额外开销</text>
+<rect x="421" y="432" width="357" height="144" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="437" y="462" font-size="16" fill="#1F2329" font-weight="bold">GPTQ（W4A16 二阶补偿）</text>
+<text x="437" y="490" font-size="13" fill="#646A73">求解逐层重构：min ||WX − W_hat X||_2^2</text>
+<text x="437" y="512" font-size="13" fill="#646A73">利用校准激活海森逆矩阵 H^−1 = (2XX^T)^−1</text>
+<text x="437" y="534" font-size="13" fill="#646A73">每量化第 q 列，将舍入误差摊给右侧未量化列</text>
+<text x="437" y="556" font-size="13" fill="#646A73">按 128 列 Cholesky 分块更新，但怕校准集偏科</text>
+<rect x="803" y="432" width="357" height="144" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="819" y="462" font-size="16" fill="#1F2329" font-weight="bold">AWQ（W4A16 护航 1% 显著通道）</text>
+<text x="819" y="490" font-size="13" fill="#646A73">洞察：乘在大激活通道上的 1% 权重最怕舍入</text>
+<text x="819" y="512" font-size="13" fill="#646A73">不拆混合精度，量化前将该 1% 通道乘 s_j ＞ 1</text>
+<text x="819" y="534" font-size="13" fill="#646A73">大幅压低显著通道相对量化噪声，硬件全统一</text>
+<text x="819" y="556" font-size="13" fill="#646A73">无需拟合校准残差，多语种与代码泛化最稳健</text>
+<rect x="40" y="596" width="1120" height="48" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="56" y="623" font-size="14" fill="#1F2329">架构协同：Qwen3.8-27B 借 qk_norm 与注意力输出门控从源头抑制汇聚点尖峰，再配 AWQ / 细粒度 FP8 达成无损级压缩。</text>
+<text x="40" y="686" font-size="12" fill="#646A73">来源：Dettmers LLM.int8() (2022)、Xiao SmoothQuant (2023)、Frantar GPTQ (2023) 与 Lin AWQ (2024)</text>
+</svg>

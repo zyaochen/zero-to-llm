@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif'>
+<rect x="0" y="0" width="1200" height="420" rx="16" fill="#FAFBFD" stroke="#DEE0E3"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold">准确率随思考对数饱和，Agent 盲砍低档反致报错返工更慢</text>
+<text x="40" y="92" font-size="14" fill="#646A73">上方为第 4 章 L3 假设读数（零思考与 xhigh 早停）；下方 Agent 排障时间线为示意，段长只表先后</text>
+<text x="40" y="136" font-size="15" fill="#1F2329" font-weight="bold">剪刀差规律：准确率随思考预算对数饱和，账单随思考词数线性上涨</text>
+<text x="253" y="179" font-size="14" fill="#1F2329" text-anchor="end">enable=False (0词直答)</text>
+<rect x="265" y="162" width="520" height="24" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="265" y="162" width="268" height="24" rx="4" fill="#8F959E" stroke="#8F959E" stroke-width="1"/>
+<text x="541" y="179" font-size="13" fill="#646A73">51.5%  低成本选项</text>
+<text x="253" y="217" font-size="14" fill="#1F2329" text-anchor="end">effort=xhigh (~5200词)</text>
+<rect x="265" y="200" width="520" height="24" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="265" y="200" width="458" height="24" rx="4" fill="#34C724" stroke="#34C724" stroke-width="1"/>
+<text x="731" y="217" font-size="13" fill="#646A73">88.1%  深度档位｜硬核代码排障甜点（饱和拐点）</text>
+<text x="40" y="258" font-size="15" fill="#1F2329" font-weight="bold">长程 Agent 排障反直觉实证：盲目压成 low 触发 3 轮工具报错重试，总完工耗时反超 medium+preserve_thinking</text>
+<text x="193" y="298" font-size="14" fill="#1F2329" text-anchor="end">盲切 effort=low</text>
+<rect x="205" y="276" width="955" height="34" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="205" y="279" width="72" height="28" rx="4" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<rect x="277" y="279" width="167" height="28" rx="4" fill="#FEF1F1" stroke="#F98E8B" stroke-width="1"/>
+<text x="360" y="298" font-size="12" fill="#D83931" text-anchor="middle">浅层误判报错#1</text>
+<rect x="444" y="279" width="96" height="28" rx="4" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<rect x="539" y="279" width="191" height="28" rx="4" fill="#FEF1F1" stroke="#F98E8B" stroke-width="1"/>
+<text x="635" y="298" font-size="12" fill="#D83931" text-anchor="middle">漏查依赖报错#2</text>
+<rect x="730" y="279" width="119" height="28" rx="4" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<rect x="850" y="279" width="191" height="28" rx="4" fill="#FEF1F1" stroke="#F98E8B" stroke-width="1"/>
+<text x="945" y="298" font-size="12" fill="#D83931" text-anchor="middle">回滚重跑#3</text>
+<rect x="1041" y="279" width="72" height="28" rx="4" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="193" y="346" font-size="14" fill="#1F2329" text-anchor="end">medium+跨轮保留</text>
+<rect x="205" y="324" width="955" height="34" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="205" y="327" width="239" height="28" rx="4" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="324" y="346" font-size="12" fill="#245BDB" text-anchor="middle">首轮深推演锁定根因</text>
+<rect x="444" y="327" width="96" height="28" rx="4" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="492" y="346" font-size="12" fill="#2EA121" text-anchor="middle">单测过</text>
+<rect x="539" y="327" width="167" height="28" rx="4" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="623" y="346" font-size="12" fill="#2EA121" text-anchor="middle">跨轮保留收尾</text>
+<text x="40" y="396" font-size="12" fill="#646A73">来源：Snell et al. (2024)、Muennighoff s1 (2025)；准确率为本篇假设读数，时间线为示意</text>
+</svg>

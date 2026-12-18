@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 580" width="1200" height="580" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif'>
+<rect x="0" y="0" width="1200" height="580" rx="16" fill="#FAFBFD" stroke="#DEE0E3"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold">逆着前向轨迹从栈顶退货到第 1 层，一镜拆透百亿模型梯度账</text>
+<text x="40" y="92" font-size="14" fill="#646A73">空间倒推顺序即章节主线：标量 Loss 穿越 248K 大词表头、双倍算力线性块与 64/93 层残差主干</text>
+<rect x="40" y="132" width="357" height="122" rx="12" fill="#FFFFFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="56" y="162" font-size="16" fill="#1F2329" font-weight="bold">稠密 27B（64 层混合）</text>
+<text x="56" y="190" font-size="13" fill="#646A73">64 层主干，hidden=5120，d_ff=17408</text>
+<text x="56" y="212" font-size="13" fill="#646A73">词表 V=248,320，N=32K 时栈顶缓冲 65.1GB</text>
+<text x="56" y="234" font-size="13" fill="#646A73">分块融合交叉熵压至 0.51GB 免爆显存</text>
+<rect x="421" y="132" width="357" height="122" rx="12" fill="#FFFFFF" stroke="#FFBA6B" stroke-width="1"/>
+<text x="437" y="162" font-size="16" fill="#1F2329" font-weight="bold">稀疏 671B（MoE）</text>
+<text x="437" y="190" font-size="13" fill="#646A73">61 层专家混合（37B 激活），词表 V=129,280</text>
+<text x="437" y="212" font-size="13" fill="#646A73">前向 JVP 需跑 6710 亿遍，反向 VJP 仅 1 遍</text>
+<text x="437" y="234" font-size="13" fill="#646A73">每层线性块 1 次前向配 2 次反向定格 6PD</text>
+<rect x="803" y="132" width="357" height="122" rx="12" fill="#FFFFFF" stroke="#8EE085" stroke-width="1"/>
+<text x="819" y="162" font-size="16" fill="#1F2329" font-weight="bold">超深 93 层（混合）</text>
+<text x="819" y="190" font-size="13" fill="#646A73">93 层 = 线性注意力 + 门控混合</text>
+<text x="819" y="212" font-size="13" fill="#646A73">传统等权残差经 93 层累加冲淡底层</text>
+<text x="819" y="234" font-size="13" fill="#646A73">深度注意力残差旋转 90° 开辟直达通道</text>
+<polyline points="219,258 219,278" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="213,268 219,278 225,268" fill="#8F959E"/>
+<polyline points="600,258 600,278" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="594,268 600,278 606,268" fill="#8F959E"/>
+<polyline points="981,258 981,278" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="975,268 981,278 987,268" fill="#8F959E"/>
+<rect x="40" y="284" width="262" height="122" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<circle cx="69" cy="307" r="13" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1.5"/>
+<text x="69" y="312" font-size="13" fill="#245BDB" font-weight="bold" text-anchor="middle">1</text>
+<text x="88" y="313" font-size="16" fill="#1F2329" font-weight="bold">第1章 反向VJP定局</text>
+<text x="56" y="341" font-size="13" fill="#646A73">1次逆向遍历集齐百亿梯度，代价是前向</text>
+<text x="56" y="363" font-size="13" fill="#646A73">激活常驻HBM｜悬念：栈顶百亿雅可比</text>
+<polyline points="308,344 320,344" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="310,338 320,344 310,350" fill="#8F959E"/>
+<rect x="326" y="284" width="262" height="122" rx="12" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1"/>
+<circle cx="355" cy="307" r="13" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1.5"/>
+<text x="355" y="312" font-size="13" fill="#D46B08" font-weight="bold" text-anchor="middle">2</text>
+<text x="374" y="313" font-size="16" fill="#1F2329" font-weight="bold">第2章 栈顶输出头</text>
+<text x="342" y="341" font-size="13" fill="#646A73">立目标/算上限/找瓶颈/做取舍：p−y融</text>
+<text x="342" y="363" font-size="13" fill="#646A73">合与分块破65GB尖峰｜悬念：线性块</text>
+<text x="342" y="385" font-size="13" fill="#646A73">转置</text>
+<polyline points="594,344 606,344" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="596,338 606,344 596,350" fill="#8F959E"/>
+<rect x="612" y="284" width="262" height="122" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<circle cx="641" cy="307" r="13" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1.5"/>
+<text x="641" y="312" font-size="13" fill="#245BDB" font-weight="bold" text-anchor="middle">3</text>
+<text x="660" y="313" font-size="16" fill="#1F2329" font-weight="bold">第3章 层内线性块</text>
+<text x="628" y="341" font-size="13" fill="#646A73">凭形状锁死GW与G^TX两笔GEMM，解释</text>
+<text x="628" y="363" font-size="13" fill="#646A73">反向2倍算力与LoRA破缺｜悬念：百层</text>
+<text x="628" y="385" font-size="13" fill="#646A73">衰减</text>
+<polyline points="880,344 892,344" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="882,338 892,344 882,350" fill="#8F959E"/>
+<rect x="898" y="284" width="262" height="122" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<circle cx="927" cy="307" r="13" fill="#E4FAE1" stroke="#8EE085" stroke-width="1.5"/>
+<text x="927" y="312" font-size="13" fill="#2EA121" font-weight="bold" text-anchor="middle">4</text>
+<text x="946" y="313" font-size="16" fill="#1F2329" font-weight="bold">第4章 百层深主干</text>
+<text x="914" y="341" font-size="13" fill="#646A73">测实际：从单位阵高速路到深度注意力</text>
+<text x="914" y="363" font-size="13" fill="#646A73">残差跨层自适应梯度路由</text>
+<polyline points="600,409 600,429" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="594,419 600,429 606,419" fill="#8F959E"/>
+<rect x="40" y="435" width="1120" height="82" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<circle cx="69" cy="460" r="13" fill="#E4FAE1" stroke="#8EE085" stroke-width="1.5"/>
+<text x="69" y="465" font-size="13" fill="#2EA121" font-weight="bold" text-anchor="middle">5</text>
+<text x="88" y="466" font-size="18" fill="#1F2329" font-weight="bold">第 5 章 全栈梯度总账收口与留证据：四站算力显存对账表、反向排障速查、8 项门禁清单与 5 道定量自测</text>
+<text x="56" y="496" font-size="14" fill="#646A73">收齐百亿参数精确梯度 g_t 后，为何直接走 SGD 会震荡崩盘？末尾将 AdamW、MuonClip 与 RMSNorm 交棒 ZTL-05</text>
+<text x="40" y="556" font-size="12" fill="#646A73">来源：本篇双层主线设计；核对三大案例模型官方架构参数</text>
+</svg>

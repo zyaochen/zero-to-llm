@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif'>
+<rect x="0" y="0" width="1200" height="630" rx="16" fill="#FAFBFD" stroke="#DEE0E3"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold">从单机 27B 到百机万亿稀疏，按显存与跨机带宽悬崖分档定案</text>
+<text x="40" y="92" font-size="14" fill="#646A73">L3 预训练收官决策总账：覆盖 Qwen3.8-27B、Qwen3-32B、DeepSeek-V3 与 Kimi K3 的推荐拓扑与容错门禁</text>
+<rect x="40" y="136" width="1120" height="41" rx="0" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="52" y="161" font-size="13" fill="#1F2329" font-weight="bold">训练场景与代表模型</text>
+<text x="272" y="161" font-size="13" fill="#1F2329" font-weight="bold">集群规模与主要瓶颈</text>
+<text x="482" y="161" font-size="13" fill="#1F2329" font-weight="bold">推荐正交并行组合</text>
+<text x="737" y="161" font-size="13" fill="#1F2329" font-weight="bold">单卡显存与跨机通信账</text>
+<text x="992" y="161" font-size="13" fill="#1F2329" font-weight="bold">容错与验收硬门禁</text>
+<rect x="40" y="177" width="1120" height="58" rx="0" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1"/>
+<text x="52" y="200" font-size="13" fill="#1F2329" font-weight="bold">单机常规窗全参微调</text>
+<text x="52" y="221" font-size="13" fill="#1F2329" font-weight="bold">Qwen3.8-27B (S=8K)</text>
+<text x="272" y="200" font-size="13" fill="#1F2329">1 机 8×H100
+静态 432 GB</text>
+<text x="272" y="221" font-size="13" fill="#1F2329">爆单卡</text>
+<text x="482" y="200" font-size="13" fill="#1F2329">机内 FSDP2 (ZeRO-3)
++ 选择性激活</text>
+<text x="482" y="221" font-size="13" fill="#1F2329">重算</text>
+<text x="737" y="200" font-size="13" fill="#1F2329">常驻静态 54.0 GB；141.8 GB 走</text>
+<text x="737" y="221" font-size="13" fill="#1F2329">360 GB/s NVLink (0.39s)</text>
+<text x="992" y="200" font-size="13" fill="#1F2329">异步 DCP 写盘
+峰值 ＜</text>
+<text x="992" y="221" font-size="13" fill="#1F2329">78 GB</text>
+<rect x="40" y="235" width="1120" height="58" rx="0" fill="#F0F4FF" stroke="#DEE0E3" stroke-width="1"/>
+<text x="52" y="258" font-size="13" fill="#1F2329" font-weight="bold">双机至八机继续预训练</text>
+<text x="52" y="279" font-size="13" fill="#1F2329" font-weight="bold">Qwen3.8-27B (S=32K)</text>
+<text x="272" y="258" font-size="13" fill="#1F2329">2~8 机 (16~64 卡)
+扁平</text>
+<text x="272" y="279" font-size="13" fill="#1F2329">FSDP 卡慢网</text>
+<text x="482" y="258" font-size="13" fill="#1F2329">分层 HSDP (8 机内切
+× k 路跨机梯</text>
+<text x="482" y="279" font-size="13" fill="#1F2329">度同步)</text>
+<text x="737" y="258" font-size="13" fill="#1F2329">机内锁住 6Ψ 权重聚合；双机跨网仅传</text>
+<text x="737" y="279" font-size="13" fill="#1F2329">6.75 GB 梯度片</text>
+<text x="992" y="258" font-size="13" fill="#1F2329">busbw ≥ 350/40
+MFU ≥</text>
+<text x="992" y="279" font-size="13" fill="#1F2329">50%</text>
+<rect x="40" y="293" width="1120" height="58" rx="0" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1"/>
+<text x="52" y="316" font-size="13" fill="#1F2329" font-weight="bold">超长上下文扩展预训练</text>
+<text x="52" y="337" font-size="13" fill="#1F2329" font-weight="bold">Qwen3.8-27B (S=256K)</text>
+<text x="272" y="316" font-size="13" fill="#1F2329">4~16 机
+单层长窗激活撑爆</text>
+<text x="272" y="337" font-size="13" fill="#1F2329">显存</text>
+<text x="482" y="316" font-size="13" fill="#1F2329">机内 TP=4+SP (对齐4KV
+与GDN头) ×</text>
+<text x="482" y="337" font-size="13" fill="#1F2329">跨机 ZeRO-1/CP</text>
+<text x="737" y="316" font-size="13" fill="#1F2329">SP 砍残差激活至 1/4；48 层 GDN 状</text>
+<text x="737" y="337" font-size="13" fill="#1F2329">态矩阵跨卡零通信</text>
+<text x="992" y="316" font-size="13" fill="#1F2329">全局有效词归一
+防短批梯</text>
+<text x="992" y="337" font-size="13" fill="#1F2329">度偏置</text>
+<rect x="40" y="351" width="1120" height="58" rx="0" fill="#FFF5EB" stroke="#DEE0E3" stroke-width="1"/>
+<text x="52" y="374" font-size="13" fill="#1F2329" font-weight="bold">百机超细粒度稀疏预训练</text>
+<text x="52" y="395" font-size="13" fill="#1F2329" font-weight="bold">DeepSeek-V3 (671B/37B)</text>
+<text x="272" y="374" font-size="13" fill="#1F2329">数十至数百机
+10.7TB 底盘+跨</text>
+<text x="272" y="395" font-size="13" fill="#1F2329">机 A2A</text>
+<text x="482" y="374" font-size="13" fill="#1F2329">DualPipe 双向流水 +
+EP=64 +</text>
+<text x="482" y="395" font-size="13" fill="#1F2329">ZeRO-1 (忌专家大TP)</text>
+<text x="737" y="374" font-size="13" fill="#1F2329">FP8 Dispatch 省半流量；20 通信</text>
+<text x="737" y="395" font-size="13" fill="#1F2329">SM 完全掩盖跨机 A2A</text>
+<text x="992" y="374" font-size="13" fill="#1F2329">.step_tmp 原子改名
+掉</text>
+<text x="992" y="395" font-size="13" fill="#1F2329">卡零气泡恢复</text>
+<rect x="40" y="409" width="1120" height="58" rx="0" fill="#F0FBEF" stroke="#DEE0E3" stroke-width="1"/>
+<text x="52" y="432" font-size="13" fill="#1F2329" font-weight="bold">千卡万亿超深混合预训练
+Kimi</text>
+<text x="52" y="453" font-size="13" fill="#1F2329" font-weight="bold">K3 (2.8T / 93 层 1M)</text>
+<text x="272" y="432" font-size="13" fill="#1F2329">百机以上
+93 层超深+万亿参</text>
+<text x="272" y="453" font-size="13" fill="#1F2329">数墙</text>
+<text x="482" y="432" font-size="13" fill="#1F2329">机内 TP+SP (96头KDA)
++ 跨机</text>
+<text x="482" y="453" font-size="13" fill="#1F2329">PP/EP + ZeRO-1</text>
+<text x="737" y="432" font-size="13" fill="#1F2329">69 层 KDA 头并行零状态同步；大微批</text>
+<text x="737" y="453" font-size="13" fill="#1F2329">m≫p 压扁流水气泡</text>
+<text x="992" y="432" font-size="13" fill="#1F2329">五元组杀进程演练</text>
+<text x="992" y="453" font-size="13" fill="#1F2329">max_diff == 0.0</text>
+<rect x="40" y="489" width="1120" height="82" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="56" y="520" font-size="18" fill="#1F2329" font-weight="bold">L3 收官铁律</text>
+<text x="56" y="550" font-size="15" fill="#646A73">总账口诀：静态爆卡先切 ZeRO/HSDP，长窗爆激活机内开 TP+SP，超深跨机上 1F1B/DualPipe，百专家配 EP，落盘必守五元组加 .step_tmp。</text>
+<text x="40" y="606" font-size="12" fill="#646A73">来源：综合本篇第 1～4 章公式与 Qwen3.8-27B、DeepSeek-V3、Kimi K3 生产训练配置（H100 80 GiB 集群口径）</text>
+</svg>

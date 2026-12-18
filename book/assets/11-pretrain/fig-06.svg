@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" width="1200" height="620" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif'>
+<rect x="0" y="0" width="1200" height="620" rx="16" fill="#FAFBFD" stroke="#DEE0E3"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold">双隔离打包配编译融合把真 MFU 翻倍至 51.2%，卡时省过半</text>
+<text x="40" y="92" font-size="14" fill="#646A73">8×H100 单机 0.5B 模型 × 10B 有效词元，吞吐为假设值、按 6PD 推算；横轴为单卡有效算力（剔除填充位）</text>
+<text x="283" y="174" font-size="14" fill="#1F2329" text-anchor="end">1. 朴素基线：FP32 + 补 PAD</text>
+<rect x="295" y="156" width="330" height="26" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="295" y="156" width="18" height="26" rx="4" fill="#8F959E" stroke="#8F959E" stroke-width="1"/>
+<text x="321" y="174" font-size="13" fill="#646A73">54.4 TF  MFU 5.5%｜154.2 卡时（8 卡 19.28h，462.7 美元）</text>
+<text x="283" y="216" font-size="14" fill="#1F2329" text-anchor="end">2. 半精度基线：BF16 + 补 PAD</text>
+<rect x="295" y="198" width="330" height="26" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="295" y="198" width="83" height="26" rx="4" fill="#3370FF" stroke="#3370FF" stroke-width="1"/>
+<text x="386" y="216" font-size="13" fill="#646A73">248.2 TF  MFU 25.1%｜33.6 卡时（8 卡 4.20h，100.8 美元，示意 BPB 0.89）</text>
+<text x="283" y="258" font-size="14" fill="#1F2329" text-anchor="end">3. 双隔离打包：BF16 + Packing</text>
+<rect x="295" y="240" width="330" height="26" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="295" y="240" width="143" height="26" rx="4" fill="#3370FF" stroke="#3370FF" stroke-width="1"/>
+<text x="446" y="258" font-size="13" fill="#646A73">428.2 TF  MFU 43.3%｜19.5 卡时（8 卡 2.43h，58.4 美元，零填充串味）</text>
+<text x="283" y="300" font-size="14" fill="#1F2329" text-anchor="end">4. 终态闭环：Packing + 编译 + WSD</text>
+<rect x="295" y="282" width="330" height="26" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="295" y="282" width="169" height="26" rx="4" fill="#34C724" stroke="#34C724" stroke-width="1"/>
+<text x="472" y="300" font-size="13" fill="#646A73">506.4 TF  MFU 51.2%｜仅 16.5 卡时（8 卡 2.06h，49.4 美元，示意 BPB 0.84）</text>
+<line x1="625" y1="148" x2="625" y2="316" stroke="#F98E8B" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="625" y="142" font-size="12" fill="#D83931" text-anchor="middle">H100 稠密峰值 989</text>
+<rect x="40" y="346" width="544" height="122" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="56" y="376" font-size="16" fill="#1F2329" font-weight="bold">优化前痛点拆解（BF16 + 补 PAD 方案）</text>
+<text x="56" y="404" font-size="13" fill="#646A73">吞吐与成本账：41.9% 槽位空算 PAD，真 MFU 仅 25.1%，烧掉 100.8 美元</text>
+<text x="56" y="426" font-size="13" fill="#646A73">显存账：未融合 RMSNorm / SwiGLU 激活驻留大，单卡峰值占 34.2 GB</text>
+<text x="56" y="448" font-size="13" fill="#646A73">效果账：全程静态配比 + 锁死 Cosine，验证集收敛停在 BPB 0.89</text>
+<rect x="616" y="346" width="544" height="122" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="632" y="376" font-size="16" fill="#1F2329" font-weight="bold">优化后四笔账全胜（双隔离 Packing + 编译 + WSD）</text>
+<text x="632" y="404" font-size="13" fill="#646A73">吞吐与成本账：100% 满载 + 核融合推至 51.2% MFU，8 卡 2.06h 仅花 49.4 美元</text>
+<text x="632" y="426" font-size="13" fill="#646A73">显存账：静态 16Ψ = 8.0 GB，核融合压低瞬时激活，单卡峰值降至 29.8 GB</text>
+<text x="632" y="448" font-size="13" fill="#646A73">效果账：8.5B 留存续训快照，末 1.5B 高密数理代码退火将 BPB 压至 0.84</text>
+<rect x="40" y="488" width="1120" height="73" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="56" y="516" font-size="15" fill="#1F2329">迈向下一篇 ZTL-12：0.5B 静态底盘仅 8 GB 可装进单卡；一旦换上 Qwen3.8-27B（静态 432 GB）或千卡训万亿 MoE，分布式切分与掉卡原子续训便是生死</text>
+<text x="56" y="540" font-size="15" fill="#1F2329">关。</text>
+<text x="40" y="596" font-size="12" fill="#646A73">来源：NVIDIA H100 SXM5（BF16 稠密峰值 989 TFLOPS）与本篇第 5 章推算脚本（吞吐为假设值，非实测）</text>
+</svg>

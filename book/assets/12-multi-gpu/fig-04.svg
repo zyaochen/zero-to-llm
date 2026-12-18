@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif'>
+<rect x="0" y="0" width="1200" height="630" rx="16" fill="#FAFBFD" stroke="#DEE0E3"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold">1F1B 封顶在途激活，DualPipe 双向重叠把跨机全互换藏入计算内</text>
+<text x="40" y="92" font-size="14" fill="#646A73">上方对比传统流水线气泡与暴露通信；下方拆解 DeepSeek-V3 双向计算 SM 与通信 SM 并行泳道</text>
+<rect x="40" y="127" width="14" height="14" rx="3" fill="#3370FF" stroke="#3370FF" stroke-width="1"/>
+<text x="60" y="138" font-size="13" fill="#646A73">前向计算 / 矩阵乘 (112 SM)</text>
+<rect x="265" y="127" width="14" height="14" rx="3" fill="#34C724" stroke="#34C724" stroke-width="1"/>
+<text x="285" y="138" font-size="13" fill="#646A73">反向求导 B_x / B_w</text>
+<rect x="437" y="127" width="14" height="14" rx="3" fill="#FF8800" stroke="#FF8800" stroke-width="1"/>
+<text x="457" y="138" font-size="13" fill="#646A73">流水气泡或跨机暴露 All-to-All</text>
+<text x="223" y="181" font-size="14" fill="#1F2329" text-anchor="end">传统 1F1B (Stage 0)</text>
+<rect x="235" y="158" width="925" height="36" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="235" y="161" width="154" height="30" rx="4" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="312" y="181" font-size="12" fill="#245BDB" text-anchor="middle">F1..F4 注入</text>
+<rect x="389" y="161" width="193" height="30" rx="4" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1"/>
+<text x="486" y="181" font-size="12" fill="#D46B08" text-anchor="middle">启动气泡等待</text>
+<rect x="582" y="161" width="154" height="30" rx="4" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="659" y="181" font-size="12" fill="#2EA121" text-anchor="middle">B1..B2</text>
+<rect x="736" y="161" width="116" height="30" rx="4" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1"/>
+<text x="794" y="181" font-size="12" fill="#D46B08" text-anchor="middle">暴露 A2A</text>
+<rect x="852" y="161" width="154" height="30" rx="4" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="929" y="181" font-size="12" fill="#245BDB" text-anchor="middle">F5..F6</text>
+<rect x="1006" y="161" width="154" height="30" rx="4" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="1083" y="181" font-size="12" fill="#2EA121" text-anchor="middle">B3..B4</text>
+<text x="223" y="230" font-size="14" fill="#1F2329" text-anchor="end">传统 1F1B (Stage 3)</text>
+<rect x="235" y="207" width="925" height="36" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="235" y="210" width="116" height="30" rx="4" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1"/>
+<text x="293" y="230" font-size="12" fill="#D46B08" text-anchor="middle">空等</text>
+<rect x="351" y="210" width="116" height="30" rx="4" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="408" y="230" font-size="12" fill="#245BDB" text-anchor="middle">F1..F2</text>
+<rect x="466" y="210" width="154" height="30" rx="4" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="543" y="230" font-size="12" fill="#2EA121" text-anchor="middle">B1..B2</text>
+<rect x="620" y="210" width="116" height="30" rx="4" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1"/>
+<text x="678" y="230" font-size="12" fill="#D46B08" text-anchor="middle">暴露 A2A</text>
+<rect x="736" y="210" width="116" height="30" rx="4" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="794" y="230" font-size="12" fill="#245BDB" text-anchor="middle">F3..F4</text>
+<rect x="852" y="210" width="193" height="30" rx="4" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="948" y="230" font-size="12" fill="#2EA121" text-anchor="middle">B3..B5</text>
+<rect x="1044" y="210" width="116" height="30" rx="4" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1"/>
+<text x="1102" y="230" font-size="12" fill="#D46B08" text-anchor="middle">排空气泡</text>
+<text x="223" y="279" font-size="14" fill="#1F2329" text-anchor="end">DualPipe 计算流 (112 SM)</text>
+<rect x="235" y="256" width="925" height="36" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="235" y="259" width="77" height="30" rx="4" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1"/>
+<text x="274" y="279" font-size="12" fill="#D46B08" text-anchor="middle">半气泡</text>
+<rect x="312" y="259" width="193" height="30" rx="4" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="408" y="279" font-size="12" fill="#245BDB" text-anchor="middle">正向微批 F_A (MLA+专家)</text>
+<rect x="505" y="259" width="193" height="30" rx="4" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="601" y="279" font-size="12" fill="#2EA121" text-anchor="middle">反向相向 B_x (输入导数)</text>
+<rect x="698" y="259" width="193" height="30" rx="4" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="794" y="279" font-size="12" fill="#245BDB" text-anchor="middle">相向微批 F_B (MLA+专家)</text>
+<rect x="890" y="259" width="231" height="30" rx="4" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="1006" y="279" font-size="12" fill="#2EA121" text-anchor="middle">本地求导 B_w (零通信权重导数)</text>
+<rect x="1121" y="259" width="39" height="30" rx="4" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1"/>
+<text x="223" y="328" font-size="14" fill="#1F2329" text-anchor="end">DualPipe 通信流 (20 SM)</text>
+<rect x="235" y="305" width="925" height="36" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="235" y="308" width="77" height="30" rx="4" fill="#F2F3F5" stroke="#DEE0E3" stroke-width="1"/>
+<rect x="312" y="308" width="193" height="30" rx="4" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="408" y="328" font-size="12" fill="#2EA121" text-anchor="middle">重叠跑反向 Combine A2A</text>
+<rect x="505" y="308" width="193" height="30" rx="4" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="601" y="328" font-size="12" fill="#245BDB" text-anchor="middle">重叠跑正向 FP8 Dispatch A2A</text>
+<rect x="698" y="308" width="193" height="30" rx="4" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="794" y="328" font-size="12" fill="#2EA121" text-anchor="middle">重叠跑反向 Dispatch A2A</text>
+<rect x="890" y="308" width="231" height="30" rx="4" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="1006" y="328" font-size="12" fill="#245BDB" text-anchor="middle">重叠跑下一批 Combine + PP 点对点</text>
+<rect x="1121" y="308" width="39" height="30" rx="4" fill="#F2F3F5" stroke="#DEE0E3" stroke-width="1"/>
+<rect x="40" y="363" width="360" height="100" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="56" y="393" font-size="16" fill="#1F2329" font-weight="bold">机内轴：TP + SP + 头并行</text>
+<text x="56" y="421" font-size="13" fill="#646A73">锁死单机 NVLink (t≤8)，SP 零增量砍残差激活</text>
+<text x="56" y="443" font-size="13" fill="#646A73">Qwen3.8 GDN 与 Kimi K3 KDA 按头独立更新状态</text>
+<rect x="420" y="363" width="360" height="100" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="436" y="393" font-size="16" fill="#1F2329" font-weight="bold">跨机轴：1F1B 流水线 (PP)</text>
+<text x="436" y="421" font-size="13" fill="#646A73">级间仅点对点传 2bsh 边界激活，峰值封顶 p 份</text>
+<text x="436" y="443" font-size="13" fill="#646A73">气泡比 (p−1)/m，靠大微批 m≥4p 或交错式压扁</text>
+<rect x="800" y="363" width="360" height="100" rx="12" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1"/>
+<text x="816" y="393" font-size="16" fill="#1F2329" font-weight="bold">万亿稀疏轴：EP + DualPipe</text>
+<text x="816" y="421" font-size="13" fill="#646A73">完整专家跨 64 卡放置保矩阵乘厚度，忌用大 TP</text>
+<text x="816" y="443" font-size="13" fill="#646A73">20 个通信 SM 后台并发，彻底隐藏跨机 All-to-All</text>
+<rect x="40" y="482" width="1120" height="82" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="56" y="514" font-size="18" fill="#1F2329" font-weight="bold">四维协同</text>
+<text x="56" y="544" font-size="15" fill="#646A73">正交分工定式：高频层内同步不出机箱（NVLink），超深层间切流水（PP），百专家走跨节点 EP 并靠双向流水重叠掩盖慢网。</text>
+<text x="40" y="606" font-size="12" fill="#646A73">来源：Narayanan et al. (2021)；DeepSeek-V3 Technical Report (arXiv:2412.19437, DualPipe &amp; EP64)</text>
+</svg>

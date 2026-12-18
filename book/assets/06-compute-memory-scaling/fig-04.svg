@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 670" width="1200" height="670" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif'>
+<rect x="0" y="0" width="1200" height="670" rx="16" fill="#FAFBFD" stroke="#DEE0E3"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold">混合架构将缓存改写为两栏账，单张 H100 稳装案例模型满窗 256K</text>
+<text x="40" y="92" font-size="14" fill="#646A73">通用方程 M_cache(B,S) = B·S·m_linear + B·M_fixed-state 横向精算四代标杆（BF16 口径）</text>
+<rect x="40" y="132" width="548" height="122" rx="12" fill="#FFFFFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="56" y="162" font-size="16" fill="#1F2329" font-weight="bold">第一栏：随长度线性膨胀项 B · S · m_linear</text>
+<text x="56" y="190" font-size="13" fill="#646A73">纯 GQA 对照：256 KiB/tok → 1M 词达 244.1 GiB</text>
+<text x="56" y="212" font-size="13" fill="#646A73">混合稠密：64 KiB/tok（直砍 75%）</text>
+<text x="56" y="234" font-size="13" fill="#646A73">万亿 MoE：27 KiB/tok（24 层 MLA × 576 × 2 B）</text>
+<rect x="612" y="132" width="548" height="122" rx="12" fill="#FFFFFF" stroke="#8EE085" stroke-width="1"/>
+<text x="628" y="162" font-size="16" fill="#1F2329" font-weight="bold">第二栏：与序列长度无关的定长状态池 B · M_fixed-state</text>
+<text x="628" y="190" font-size="13" fill="#646A73">混合稠密：48×48×128²×4B = 144 MiB/req</text>
+<text x="628" y="212" font-size="13" fill="#646A73">万亿 MoE：69×96×128²×2B = 207 MiB/req</text>
+<text x="628" y="234" font-size="13" fill="#646A73">新规律：短窗高并发下定长池先于 KV 触顶</text>
+<text x="40" y="286" font-size="15" fill="#1F2329" font-weight="bold">单序列（B = 1）在 256K（262,144 词）与 1M（10^6 词）下的两栏总缓存体积（GiB）</text>
+<rect x="295" y="302" width="14" height="14" rx="3" fill="#3370FF" stroke="#3370FF" stroke-width="1"/>
+<text x="315" y="314" font-size="13" fill="#646A73">256K 满窗总缓存（GiB）</text>
+<rect x="490" y="302" width="14" height="14" rx="3" fill="#FF8800" stroke="#FF8800" stroke-width="1"/>
+<text x="510" y="314" font-size="13" fill="#646A73">1M 超长窗总缓存（GiB）</text>
+<text x="283" y="362" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">纯 GQA 对照</text>
+<rect x="295" y="338" width="778" height="17" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="295" y="338" width="204" height="17" rx="4" fill="#3370FF" stroke="#3370FF" stroke-width="1"/>
+<text x="507" y="350" font-size="13" fill="#646A73">64.00 GiB</text>
+<rect x="295" y="360" width="778" height="17" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="295" y="360" width="778" height="17" rx="4" fill="#FF8800" stroke="#FF8800" stroke-width="1"/>
+<text x="1081" y="372" font-size="13" fill="#646A73">244.14 GiB</text>
+<text x="283" y="416" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">稀疏 MoE</text>
+<rect x="295" y="392" width="778" height="17" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="295" y="392" width="55" height="17" rx="4" fill="#3370FF" stroke="#3370FF" stroke-width="1"/>
+<text x="358" y="404" font-size="13" fill="#646A73">17.16 GiB</text>
+<rect x="295" y="414" width="778" height="17" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="295" y="414" width="208" height="17" rx="4" fill="#FF8800" stroke="#FF8800" stroke-width="1"/>
+<text x="511" y="426" font-size="13" fill="#646A73">65.45 GiB</text>
+<text x="283" y="470" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">混合稠密</text>
+<rect x="295" y="446" width="778" height="17" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="295" y="446" width="51" height="17" rx="4" fill="#3370FF" stroke="#3370FF" stroke-width="1"/>
+<text x="354" y="458" font-size="13" fill="#646A73">16.14 GiB</text>
+<rect x="295" y="468" width="778" height="17" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="295" y="468" width="195" height="17" rx="4" fill="#FF8800" stroke="#FF8800" stroke-width="1"/>
+<text x="498" y="480" font-size="13" fill="#646A73">61.18 GiB</text>
+<text x="283" y="524" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">万亿 MoE</text>
+<rect x="295" y="500" width="778" height="17" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="295" y="500" width="22" height="17" rx="4" fill="#3370FF" stroke="#3370FF" stroke-width="1"/>
+<text x="325" y="512" font-size="13" fill="#646A73">6.95 GiB</text>
+<rect x="295" y="522" width="778" height="17" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="295" y="522" width="83" height="17" rx="4" fill="#FF8800" stroke="#FF8800" stroke-width="1"/>
+<text x="386" y="534" font-size="13" fill="#646A73">25.95 GiB</text>
+<rect x="40" y="558" width="1120" height="49" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="56" y="587" font-size="15" fill="#1F2329">单卡甜点验证：案例模型在 256K 下缓存仅 16.14 GiB，加权重与缓冲稳塞进单张 80 GiB H100</text>
+<text x="40" y="646" font-size="12" fill="#646A73">来源：本篇第 3 章两栏记账方程；核对四大架构标杆的缓存规格</text>
+</svg>

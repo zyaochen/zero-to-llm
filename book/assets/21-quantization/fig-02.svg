@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 610" width="1200" height="610" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif'>
+<rect x="0" y="0" width="1200" height="610" rx="16" fill="#FAFBFD" stroke="#DEE0E3"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold">分组刻度与高精词表推高真实体积，漏算元数据必爆单卡显存</text>
+<text x="40" y="92" font-size="14" fill="#646A73">上方对比全局单刻度坍缩与分组隔离机理；下方核算 Qwen3.8-27B 在不同格式下的真实显存（相对 24 GiB 硬顶）</text>
+<rect x="40" y="130" width="546" height="122" rx="12" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1"/>
+<text x="56" y="160" font-size="16" fill="#1F2329" font-weight="bold">反例：Per-Tensor 整张矩阵共用单刻度 s</text>
+<text x="56" y="188" font-size="13" fill="#646A73">512 个常规高斯权重混入单个离群极值 3.60</text>
+<text x="56" y="210" font-size="13" fill="#646A73">对称 INT4 步长被撑宽至单个极值的倍数级</text>
+<text x="56" y="232" font-size="13" fill="#646A73">99.4% 的常规小权重取整后全部归零，模型当场吐乱码</text>
+<rect x="614" y="130" width="546" height="122" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="630" y="160" font-size="16" fill="#1F2329" font-weight="bold">正解：Group-wise 分组量化与微块共享指数</text>
+<text x="630" y="188" font-size="13" fill="#646A73">AWQ INT4 (g=128)：每组配 FP16 scale + INT4 zp -＞ 4.156 bits</text>
+<text x="630" y="210" font-size="13" fill="#646A73">OCP MXFP4 (g=32)：每 32 元素共享 E8M0 指数 -＞ 4.250 bits</text>
+<text x="630" y="232" font-size="13" fill="#646A73">Blackwell NVFP4 (g=16)：每 16 元素配 E4M3 刻度 -＞ 4.500 bits</text>
+<text x="40" y="286" font-size="16" fill="#1F2329" font-weight="bold">Qwen3.8-27B（27.0B 参数，含 248K 非绑定头尾词表）静态权重占用对比（单位：GiB）</text>
+<text x="258" y="334" font-size="14" fill="#1F2329" text-anchor="end">全模型 BF16 基线 (16b)</text>
+<rect x="270" y="316" width="542" height="26" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="270" y="316" width="504" height="26" rx="4" fill="#FF8800" stroke="#FF8800" stroke-width="1"/>
+<text x="782" y="334" font-size="13" fill="#646A73">50.29 GiB  54.00 GB，消费卡直接 OOM</text>
+<text x="258" y="376" font-size="14" fill="#1F2329" text-anchor="end">细粒度原生 FP8 (8.002b)</text>
+<rect x="270" y="358" width="542" height="26" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="270" y="358" width="252" height="26" rx="4" fill="#3370FF" stroke="#3370FF" stroke-width="1"/>
+<text x="530" y="376" font-size="13" fill="#646A73">25.15 GiB  27.01 GB，塞进 32 GiB RTX 5090</text>
+<text x="258" y="418" font-size="14" fill="#1F2329" text-anchor="end">Blackwell NVFP4 (4.50b)</text>
+<rect x="270" y="400" width="542" height="26" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="270" y="400" width="151" height="26" rx="4" fill="#3370FF" stroke="#3370FF" stroke-width="1"/>
+<text x="429" y="418" font-size="13" fill="#646A73">15.10 GiB  主干 4.5b + 高精头尾</text>
+<text x="258" y="460" font-size="14" fill="#1F2329" text-anchor="end">AWQ 真实拆账 (g=128)</text>
+<rect x="270" y="442" width="542" height="26" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="270" y="442" width="144" height="26" rx="4" fill="#3370FF" stroke="#3370FF" stroke-width="1"/>
+<text x="422" y="460" font-size="13" fill="#646A73">14.37 GiB  15.43 GB，4090 扣缓冲剩 7.29 GiB KV</text>
+<line x1="511" y1="308" x2="511" y2="476" stroke="#F98E8B" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="511" y="302" font-size="12" fill="#D83931" text-anchor="middle">RTX 4090 物理上限 24.00 GiB</text>
+<rect x="40" y="498" width="1120" height="48" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="56" y="525" font-size="14" fill="#1F2329">算账铁律：248,320 大词表非绑定头尾占大量参数。保留 FP8 叠加 g=128 刻度使权重从 13.50 GB 涨至 15.43 GB (14.37 GiB)。</text>
+<text x="40" y="586" font-size="12" fill="#646A73">来源：Jacob et al. (2018)、Lin et al. AWQ (2024)、Rouhani et al. MXFP4 (2023) 与 Qwen3.8-27B 实算</text>
+</svg>

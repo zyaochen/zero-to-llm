@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" width="1200" height="640" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif'>
+<rect x="0" y="0" width="1200" height="640" rx="16" fill="#FAFBFD" stroke="#DEE0E3"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold">两阶段原子断言与轻量 NLI 闸门，40 ms 戳穿“真角标配假推论”</text>
+<text x="40" y="92" font-size="14" fill="#646A73">上方还原角标洗白翻车现场，中部展示 CPU 确定性硬筛加 0.5B MiniCheck 语义蕴含流水线，下方给出降级闭环</text>
+<rect x="40" y="134" width="1120" height="78" rx="12" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1"/>
+<text x="56" y="164" font-size="16" fill="#1F2329" font-weight="bold">角标洗白现场：＜doc id="1"＞ 写“建议连接池上限 max_pool_size=200”，模型却输出“建议将重试上限设为 200 [1]”</text>
+<text x="56" y="192" font-size="13" fill="#646A73">传统正则盲区：检查器见 [1] 落在合法集合 {1..5} 内便判 100% 合格，把“连接池上限”偷换为“重试上限”的高危幻觉直接放行上线。</text>
+<polyline points="217,218 217,242" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="211,232 217,242 223,232" fill="#8F959E"/>
+<rect x="40" y="248" width="355" height="122" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="56" y="277" font-size="16" fill="#1F2329" font-weight="bold">前置：原子断言拆解 C(y)</text>
+<text x="56" y="305" font-size="13" fill="#646A73">按句号分号与并列连词拆最小事实</text>
+<text x="56" y="327" font-size="13" fill="#646A73">每条断言 c 绑定挂载角标集 cite(c)</text>
+<text x="56" y="349" font-size="13" fill="#646A73">工单均拆 2.4 条断言，拆解小粒度</text>
+<polyline points="399,308 419,308" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="409,302 419,308 409,314" fill="#8F959E"/>
+<polyline points="600,218 600,242" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="594,232 600,242 606,232" fill="#8F959E"/>
+<rect x="423" y="248" width="355" height="122" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="439" y="277" font-size="16" fill="#1F2329" font-weight="bold">阶段一：确定性硬校验 (＜2 ms)</text>
+<text x="439" y="305" font-size="13" fill="#646A73">查 cite(c) 越界死链与 sha256 一致性</text>
+<text x="439" y="327" font-size="13" fill="#646A73">提取断言内错误码/数值/配置键核对原文</text>
+<text x="439" y="349" font-size="13" fill="#646A73">零 GPU 开销快拦悬空角标与凭空造数</text>
+<polyline points="781,308 801,308" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="791,302 801,308 791,314" fill="#8F959E"/>
+<polyline points="983,218 983,242" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="977,232 983,242 989,232" fill="#8F959E"/>
+<rect x="805" y="248" width="355" height="122" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="821" y="277" font-size="16" fill="#1F2329" font-weight="bold">阶段二：0.5B NLI 蕴含判别 (38 ms)</text>
+<text x="821" y="305" font-size="13" fill="#646A73">MiniCheck 批算 P_entail(d_j =＞ c)</text>
+<text x="821" y="327" font-size="13" fill="#646A73">偷换主语”重试上限 200”仅得 0.04 分</text>
+<text x="821" y="349" font-size="13" fill="#646A73">低于门限 γ=0.75 立即判定角标洗白。</text>
+<polyline points="929,375 422,401" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="432,395 422,401 432,407" fill="#8F959E"/>
+<polyline points="1036,375 805,401" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="815,395 805,401 815,407" fill="#8F959E"/>
+<rect x="40" y="407" width="546" height="100" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="56" y="437" font-size="16" fill="#1F2329" font-weight="bold">达标分支（S_faith = 1.0）：留一法裁剪后放行</text>
+<text x="56" y="465" font-size="13" fill="#646A73">全部原子断言满足 max P_entail ≥ 0.75，剔除凑数冗余角标后返回前端，附精确字</text>
+<text x="56" y="487" font-size="13" fill="#646A73">节高亮区间</text>
+<rect x="614" y="407" width="546" height="100" rx="12" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1"/>
+<text x="630" y="437" font-size="16" fill="#1F2329" font-weight="bold">失守分支（S_faith ＜ 1.0）：自动剥离或回退原文摘录</text>
+<text x="630" y="465" font-size="13" fill="#646A73">精准剔除未过线幻觉子句；若核心结论失守则直接回退展示 ＜doc＞ 原文句子并标“请人</text>
+<text x="630" y="487" font-size="13" fill="#646A73">工核对配置”</text>
+<rect x="40" y="526" width="1120" height="49" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="56" y="555" font-size="15" fill="#1F2329">异构解耦铁律：严禁让生成模型自己审自己（同源盲区漏检超 35%）；0.5B 专用判别器仅占 1.0 GB 显存，38 ms 把网关忠实度锁死在 96.8%。</text>
+<text x="40" y="616" font-size="12" fill="#646A73">来源：Min et al. FActScore (2023)、Tang et al. MiniCheck (2024) 与第 4 章网关问答两阶段核验假设读数（教学案例，非实测）</text>
+</svg>

@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="1200" height="560" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif'>
+<rect x="0" y="0" width="1200" height="560" rx="16" fill="#FAFBFD" stroke="#DEE0E3"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold">从栈顶 248K 词表到第 1 层词嵌入，反向传播全栈算力与显存总账</text>
+<text x="40" y="92" font-size="14" fill="#646A73">顺着误差退货空间路径，一表锁死各站闭式梯度、双倍算力来源、显存雷区与 2026 前沿解法</text>
+<rect x="40" y="132" width="1120" height="41" rx="0" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="52" y="157" font-size="13" fill="#1F2329" font-weight="bold">逆向追责站点</text>
+<text x="217" y="157" font-size="13" fill="#1F2329" font-weight="bold">局部闭式梯度公式</text>
+<text x="432" y="157" font-size="13" fill="#1F2329" font-weight="bold">算力账与显存账特征</text>
+<text x="672" y="157" font-size="13" fill="#1F2329" font-weight="bold">经典朴素实现痛点</text>
+<text x="907" y="157" font-size="13" fill="#1F2329" font-weight="bold">2026 前沿架构标准解法</text>
+<rect x="40" y="173" width="1120" height="58" rx="0" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1"/>
+<text x="52" y="196" font-size="13" fill="#1F2329" font-weight="bold">全局调度
+（自动微分引</text>
+<text x="52" y="217" font-size="13" fill="#1F2329" font-weight="bold">擎）</text>
+<text x="217" y="196" font-size="13" fill="#1F2329">v_{k-1}^T = v_k^T J_k
+（</text>
+<text x="217" y="217" font-size="13" fill="#1F2329">顶层种子 v = 1）</text>
+<text x="432" y="196" font-size="13" fill="#1F2329">1 次反向集齐全部 P 维梯度；激活</text>
+<text x="432" y="217" font-size="13" fill="#1F2329">显存 O(L·N·d)</text>
+<text x="672" y="196" font-size="13" fill="#1F2329">前向 JVP 需跑 P 遍；漏关计算图</text>
+<text x="672" y="217" font-size="13" fill="#1F2329">致评测 OOM</text>
+<text x="907" y="196" font-size="13" fill="#1F2329">反向 VJP + 分段激活重计算；推理强制</text>
+<text x="907" y="217" font-size="13" fill="#1F2329">包裹 inference_mode()</text>
+<rect x="40" y="231" width="1120" height="58" rx="0" fill="#FFF5EB" stroke="#DEE0E3" stroke-width="1"/>
+<text x="52" y="254" font-size="13" fill="#1F2329" font-weight="bold">逆向第一站
+（栈顶大词</text>
+<text x="52" y="275" font-size="13" fill="#1F2329" font-weight="bold">表头）</text>
+<text x="217" y="254" font-size="13" fill="#1F2329">∂L/∂z = (p − y) / N_valid</text>
+<text x="217" y="275" font-size="13" fill="#1F2329">（单样本分量和恒为 0）</text>
+<text x="432" y="254" font-size="13" fill="#1F2329">省去 V×V 雅可比；但全量 FP32 词</text>
+<text x="432" y="275" font-size="13" fill="#1F2329">表缓冲达 O(N·V)</text>
+<text x="672" y="254" font-size="13" fill="#1F2329">Qwen3.8 (V=248K, N=32K) 双缓</text>
+<text x="672" y="275" font-size="13" fill="#1F2329">冲吞 65.10 GB 爆卡</text>
+<text x="907" y="254" font-size="13" fill="#1F2329">分块融合线性交叉熵（C=512）：即算即</text>
+<text x="907" y="275" font-size="13" fill="#1F2329">覆写，尖峰压至 0.51 GB</text>
+<rect x="40" y="289" width="1120" height="58" rx="0" fill="#F0F4FF" stroke="#DEE0E3" stroke-width="1"/>
+<text x="52" y="312" font-size="13" fill="#1F2329" font-weight="bold">逆向第二站
+（线性层与</text>
+<text x="52" y="333" font-size="13" fill="#1F2329" font-weight="bold">LoRA）</text>
+<text x="217" y="312" font-size="13" fill="#1F2329">dX = G W，dW = G^T X
+dB =</text>
+<text x="217" y="333" font-size="13" fill="#1F2329">G^T(XA^T)，dA = (GB)^TX</text>
+<text x="432" y="312" font-size="13" fill="#1F2329">前向 1 次 2MNK，反向 2 次 2MNK，</text>
+<text x="432" y="333" font-size="13" fill="#1F2329">奠定训练 6PD 铁律</text>
+<text x="672" y="312" font-size="13" fill="#1F2329">转置写反报错；LoRA 双零初始化致</text>
+<text x="672" y="333" font-size="13" fill="#1F2329">首步梯度乘零死锁</text>
+<text x="907" y="312" font-size="13" fill="#1F2329">按同形尺寸锁死转置；LoRA 令 A 随机、</text>
+<text x="907" y="333" font-size="13" fill="#1F2329">B=0 首步破对称</text>
+<rect x="40" y="347" width="1120" height="79" rx="0" fill="#F0FBEF" stroke="#DEE0E3" stroke-width="1"/>
+<text x="52" y="370" font-size="13" fill="#1F2329" font-weight="bold">逆向终点站
+（64～93</text>
+<text x="52" y="391" font-size="13" fill="#1F2329" font-weight="bold">层主干）</text>
+<text x="217" y="370" font-size="13" fill="#1F2329">Pre-Norm：I + ∂f_l/∂x_l</text>
+<text x="217" y="391" font-size="13" fill="#1F2329">AttnRes：Σ α_{i→l} v_i</text>
+<text x="432" y="370" font-size="13" fill="#1F2329">Pre-Norm 零额外参数；Block</text>
+<text x="432" y="391" font-size="13" fill="#1F2329">AttnRes 增参约 0.000095%（自测</text>
+<text x="432" y="412" font-size="13" fill="#1F2329">5）</text>
+<text x="672" y="370" font-size="13" fill="#1F2329">纯串行 93 层梯度衰减至</text>
+<text x="672" y="391" font-size="13" fill="#1F2329">3.57e-07；等权累加冲淡底层信号</text>
+<text x="907" y="370" font-size="13" fill="#1F2329">64 层模型 Pre-Norm + 缩放；93 层模</text>
+<text x="907" y="391" font-size="13" fill="#1F2329">型 Block AttnRes（论文报告约 1.25</text>
+<text x="907" y="412" font-size="13" fill="#1F2329">倍算力等效）</text>
+<rect x="40" y="448" width="1120" height="49" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="56" y="477" font-size="15" fill="#1F2329">总账交棒：全网百亿梯度 g_t 已精确算齐；下一步如何用 AdamW / MuonClip 与 RMSNorm 防震荡更新，交棒 ZTL-05。</text>
+<text x="40" y="536" font-size="12" fill="#646A73">来源：本篇第 1～4 章推导与模拟汇总；核对 Qwen3.8-27B、DeepSeek-V3 与 Kimi K3 规格</text>
+</svg>

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 590" width="1200" height="590" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif'>
+<rect x="0" y="0" width="1200" height="590" rx="16" fill="#FAFBFD" stroke="#DEE0E3"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold">花 35 ms 交叉精排砍掉九成陪跑词元，总首字延迟反降 70%</text>
+<text x="40" y="92" font-size="14" fill="#646A73">上方为网关百万切片两阶段精排瘦身漏斗，下方对比“硬塞 Top-50”与“V3 精排留 Top-5”的 H100 时间线</text>
+<rect x="40" y="138" width="262" height="100" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1"/>
+<text x="56" y="168" font-size="16" fill="#1F2329" font-weight="bold">全库池：约百万篇</text>
+<text x="56" y="196" font-size="13" fill="#646A73">双路索引常驻 4.08 GB 内存</text>
+<text x="56" y="218" font-size="13" fill="#646A73">严禁全库跑全注意力交互模型</text>
+<polyline points="306,188 322,188" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="312,182 322,188 312,194" fill="#8F959E"/>
+<rect x="326" y="138" width="262" height="100" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="342" y="168" font-size="16" fill="#1F2329" font-weight="bold">双路召回：各 Top-50</text>
+<text x="342" y="196" font-size="13" fill="#646A73">BM25 倒排（8 ms）得 50 篇</text>
+<text x="342" y="218" font-size="13" fill="#646A73">HNSW 图搜索（11 ms）得 50 篇</text>
+<polyline points="592,188 608,188" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="598,182 608,188 598,194" fill="#8F959E"/>
+<rect x="612" y="138" width="262" height="100" rx="12" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1"/>
+<text x="628" y="168" font-size="16" fill="#1F2329" font-weight="bold">RRF 合流：去重 76 篇</text>
+<text x="628" y="196" font-size="13" fill="#646A73">CPU 倒数秩归并耗时 ＜ 1 ms</text>
+<text x="628" y="218" font-size="13" fill="#646A73">Top-50 覆盖 95.6% 标准证据</text>
+<polyline points="878,188 894,188" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="884,182 894,188 884,194" fill="#8F959E"/>
+<rect x="898" y="138" width="262" height="100" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="914" y="168" font-size="16" fill="#1F2329" font-weight="bold">交叉精排：精选 Top-5</text>
+<text x="914" y="196" font-size="13" fill="#646A73">[CLS] q [SEP] d 全词交互 35 ms</text>
+<text x="914" y="218" font-size="13" fill="#646A73">阈值 τ=0.15 拦 86.7% 库外题</text>
+<text x="40" y="272" font-size="15" fill="#1F2329" font-weight="bold">取舍实测：省掉精排硬塞粗召回 Top-50（22K 词元） vs V3 精排瘦身送 Top-5（3K 词元）</text>
+<text x="203" y="310" font-size="14" fill="#1F2329" text-anchor="end">对照：直塞 Top-50</text>
+<rect x="215" y="290" width="945" height="32" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="215" y="292" width="16" height="26" rx="4" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<rect x="231" y="292" width="861" height="26" rx="4" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1"/>
+<text x="662" y="310" font-size="12" fill="#D46B08" text-anchor="middle">Qwen3-32B 预填充 22,000 词元（638 ms，中间迷失拖累准确率至 69.2%）</text>
+<text x="203" y="354" font-size="14" fill="#1F2329" text-anchor="end">V3：双路并发 + RRF</text>
+<rect x="215" y="334" width="945" height="32" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="215" y="336" width="16" height="26" rx="4" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="203" y="398" font-size="14" fill="#1F2329" text-anchor="end">V3：BGE 交叉精排</text>
+<rect x="215" y="378" width="945" height="32" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="231" y="380" width="47" height="26" rx="4" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="203" y="442" font-size="14" fill="#1F2329" text-anchor="end">V3：精选 Top-5 生成</text>
+<rect x="215" y="422" width="945" height="32" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="278" y="424" width="196" height="26" rx="4" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="376" y="442" font-size="12" fill="#245BDB" text-anchor="middle">预填充 3K 词元（145 ms）</text>
+<rect x="40" y="476" width="1120" height="49" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="56" y="504" font-size="15" fill="#1F2329">取舍逆转：0.56B 精排仅占 1.12 GB 显存、花 35 ms，却砍掉 86% 预填充算力；V3 Recall@5 跃至 89.0%，总 TTFT 从 650 ms 骤降至 192 ms。</text>
+<text x="40" y="566" font-size="12" fill="#646A73">来源：Nogueira &amp; Cho (2019)、Liu et al. Lost in the Middle (2024) 与第 4 章 H100 节点压测账单</text>
+</svg>

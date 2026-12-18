@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="1200" height="600" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif'>
+<rect x="0" y="0" width="1200" height="600" rx="16" fill="#FAFBFD" stroke="#DEE0E3"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold">漏把回合结束符纳入监督，模型上线就会自问自答撞满上限</text>
+<text x="40" y="92" font-size="14" fill="#646A73">上排对比预训练续写本能与 SFT 后的角色状态机；下排复盘排障轨迹 τ_0 漏训结束符的线上事故链</text>
+<rect x="40" y="140" width="518" height="150" rx="12" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1"/>
+<text x="56" y="171" font-size="18" fill="#1F2329" font-weight="bold">预训练基座：无角色边界的续写机器</text>
+<text x="56" y="201" font-size="14" fill="#646A73">输入裸报错日志：“HTTP 504 pay-core 超时怎么查？”</text>
+<text x="56" y="224" font-size="14" fill="#646A73">预训练语料高频模式是工单列表与论坛连环追问</text>
+<text x="56" y="247" font-size="14" fill="#646A73">最高概率续写：“请问 Redis 慢查询怎么查？请问……”</text>
+<text x="56" y="270" font-size="14" fill="#646A73">无停机契约：既不知何时切入排障，也不知何时停笔</text>
+<rect x="642" y="140" width="518" height="150" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="658" y="171" font-size="18" fill="#1F2329" font-weight="bold">SFT 智能体：原子特殊词元驱动的状态机</text>
+<text x="658" y="201" font-size="14" fill="#646A73">角色封装：im_start(248045) 隔离 system/user/tool</text>
+<text x="658" y="224" font-size="14" fill="#646A73">生成引导头：服务端末尾硬拼 im_start + assistant + \n</text>
+<text x="658" y="247" font-size="14" fill="#646A73">受控输出：生成 ＜think＞、tool_call 或结论后吐出 248046</text>
+<text x="658" y="270" font-size="14" fill="#646A73">引擎停机：vLLM 命中 stop_token_ids 立即截断返回</text>
+<polyline points="568,215 632,215" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="622,209 632,215 622,221" fill="#8F959E"/>
+<text x="600" y="207" font-size="12" fill="#646A73" text-anchor="middle">立规矩</text>
+<text x="40" y="324" font-size="15" fill="#1F2329" font-weight="bold">线上 P0 事故现场：切片少包最后一格 im_end（或 pad=eos 误抹 -100）引发的连锁失控</text>
+<rect x="40" y="342" width="344" height="128" rx="12" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1"/>
+<text x="56" y="374" font-size="18" fill="#1F2329" font-weight="bold">1. 切片少算末位结束符</text>
+<text x="56" y="404" font-size="14" fill="#646A73">50 词排障结论填真实 ID 正常反传</text>
+<text x="56" y="427" font-size="14" fill="#646A73">紧随的 im_end(248046) 误填 -100</text>
+<text x="56" y="450" font-size="14" fill="#646A73">分类头第 248046 维零正样本拉力</text>
+<rect x="428" y="342" width="344" height="128" rx="12" fill="#FEF1F1" stroke="#F98E8B" stroke-width="1"/>
+<text x="444" y="374" font-size="18" fill="#1F2329" font-weight="bold">2. 句末停机概率坍塌</text>
+<text x="444" y="404" font-size="14" fill="#646A73">正文位置分母持续压低 248046 对数几率</text>
+<text x="444" y="427" font-size="14" fill="#646A73">答完句号后 P(im_end) 跌破 1e-5</text>
+<text x="444" y="450" font-size="14" fill="#646A73">普通换行符抢走最高概率继续滑行</text>
+<rect x="816" y="342" width="344" height="128" rx="12" fill="#FEF1F1" stroke="#F98E8B" stroke-width="1"/>
+<text x="832" y="374" font-size="18" fill="#1F2329" font-weight="bold">3. 一人分饰两角撞满窗口</text>
+<text x="832" y="404" font-size="14" fill="#646A73">自编“User: 那下一个问题呢……”并自答</text>
+<text x="832" y="427" font-size="14" fill="#646A73">无限续写直至撞满 max_tokens=8192</text>
+<text x="832" y="450" font-size="14" fill="#646A73">KV 缓存与解码尾时延暴涨逾 10 倍</text>
+<polyline points="390,406 422,406" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="412,400 422,406 412,412" fill="#8F959E"/>
+<polyline points="778,406 810,406" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="800,400 810,406 800,412" fill="#8F959E"/>
+<rect x="40" y="492" width="1120" height="49" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="56" y="521" font-size="15" fill="#1F2329">镜像铁律：引导头 ＜|im_start|＞assistant\n 由推理引擎硬拼故填 -100；回合末尾 ＜|im_end|＞ 靠模型自发采样故必留真实 ID</text>
+<text x="40" y="576" font-size="12" fill="#646A73">来源：Qwen3.8-27B tokenizer_config（endoftext=248044 作填充，im_start=248045，im_end=248046 作停止符）与 vLLM 停机检测规范</text>
+</svg>

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 570" width="1200" height="570" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif'>
+<rect x="0" y="0" width="1200" height="570" rx="16" fill="#FAFBFD" stroke="#DEE0E3"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold">调换 p 与 q 次序性格反转：前向 KL 保全峰蒸馏，反向 KL 锁主峰对齐</text>
+<text x="40" y="92" font-size="14" fill="#646A73">双峰目标 p = [0.500, 0.005, 0.495] 实算对比，外加 Schulman k3 非负估计器方差压降 12 倍</text>
+<rect x="40" y="132" width="548" height="122" rx="12" fill="#FFFFFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="56" y="162" font-size="16" fill="#1F2329" font-weight="bold">前向 KL D_KL(p_teacher || q_theta)：零避免与全峰覆盖</text>
+<text x="56" y="190" font-size="13" fill="#646A73">求和权重是教师 p_i：凡 p_i ＞ 0 处若学生给极低概率，-ln q_i 立即重罚</text>
+<text x="56" y="212" font-size="13" fill="#646A73">行为特征：宁可在两峰间铺平过渡，也绝不漏掉任一合法解法峰值</text>
+<text x="56" y="234" font-size="13" fill="#646A73">前沿落点：教师模型软标签蒸馏向 Qwen3.8-27B，保护知识全覆盖</text>
+<rect x="612" y="132" width="548" height="122" rx="12" fill="#FFFFFF" stroke="#8EE085" stroke-width="1"/>
+<text x="628" y="162" font-size="16" fill="#1F2329" font-weight="bold">反向 KL D_KL(pi_theta || pi_ref)：零强制与主峰锁定</text>
+<text x="628" y="190" font-size="13" fill="#646A73">求和权重换成策略自身 pi_theta：严禁在 pi_ref ≈ 0 的中间死区分配概率</text>
+<text x="628" y="212" font-size="13" fill="#646A73">行为特征：果断放弃次峰、死锁高置信主峰，杜绝生成两峰折中的胡言乱语</text>
+<text x="628" y="234" font-size="13" fill="#646A73">前沿落点：DeepSeek-R1 GRPO 与 Kimi K2/K3 强化学习，配 k3 非负控方差</text>
+<rect x="40" y="282" width="1120" height="41" rx="0" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="52" y="306" font-size="13" fill="#1F2329" font-weight="bold">对比项</text>
+<text x="395" y="306" font-size="13" fill="#1F2329" font-weight="bold">错配方案受罚</text>
+<text x="783" y="306" font-size="13" fill="#1F2329" font-weight="bold">匹配方案胜出</text>
+<rect x="40" y="322" width="1120" height="37" rx="0" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1"/>
+<text x="52" y="346" font-size="13" fill="#1F2329" font-weight="bold">前向 KL D(p||q)（nats）</text>
+<text x="395" y="346" font-size="13" fill="#1F2329">锁峰 q_seek：1.5915</text>
+<text x="783" y="346" font-size="13" fill="#1F2329">铺平 q_cov：0.3294</text>
+<rect x="40" y="360" width="1120" height="37" rx="0" fill="#F5F6F7" stroke="#DEE0E3" stroke-width="1"/>
+<text x="52" y="383" font-size="13" fill="#1F2329" font-weight="bold">反向 KL D(q||p)（nats）</text>
+<text x="395" y="383" font-size="13" fill="#1F2329">铺平 q_cov：0.9821</text>
+<text x="783" y="383" font-size="13" fill="#1F2329">锁峰 q_seek：0.6274</text>
+<rect x="40" y="396" width="1120" height="37" rx="0" fill="#F0F4FF" stroke="#DEE0E3" stroke-width="1"/>
+<text x="52" y="420" font-size="13" fill="#1F2329" font-weight="bold">在线估计的标准差</text>
+<text x="395" y="420" font-size="13" fill="#1F2329">k1 = -ln r：0.1148，含负值</text>
+<text x="783" y="420" font-size="13" fill="#1F2329">k3：0.0065，最小值 0</text>
+<rect x="40" y="456" width="1120" height="49" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="56" y="484" font-size="15" fill="#1F2329">对齐铁律：蒸馏用前向 KL 保广度；RL 用反向 KL 锁精度并采纳 k3 = (r - 1) - ln r；调 F.kl_div 必设 batchmean。</text>
+<text x="40" y="546" font-size="12" fill="#646A73">来源：Hinton et al. (2015)；Schulman (2020) 与 DeepSeek-R1 (2025)；本篇第 4 章 PyTorch 实测</text>
+</svg>

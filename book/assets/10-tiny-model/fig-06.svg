@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 590" width="1200" height="590" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif'>
+<rect x="0" y="0" width="1200" height="590" rx="16" fill="#FAFBFD" stroke="#DEE0E3"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold">L2 模型结构四篇全栈合龙：从原始字节流到百亿混合主干与右移梯度闭环</text>
+<text x="40" y="92" font-size="14" fill="#646A73">串联 ZTL-07～ZTL-10 四大核心算子与张量形状契约，一站对齐 2026 三大前沿开源架构落点</text>
+<rect x="40" y="132" width="262" height="100" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<circle cx="69" cy="156" r="13" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1.5"/>
+<text x="69" y="161" font-size="13" fill="#245BDB" font-weight="bold" text-anchor="middle">1</text>
+<text x="88" y="162" font-size="16" fill="#1F2329" font-weight="bold">ZTL-07 字节分词</text>
+<text x="56" y="190" font-size="13" fill="#646A73">UTF-8 文本 → ids (B,S) 查表升维</text>
+<text x="56" y="212" font-size="13" fill="#646A73">h_0 (B,S,d)</text>
+<polyline points="308,182 320,182" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="310,176 320,182 310,188" fill="#8F959E"/>
+<rect x="326" y="132" width="262" height="100" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<circle cx="355" cy="156" r="13" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1.5"/>
+<text x="355" y="161" font-size="13" fill="#245BDB" font-weight="bold" text-anchor="middle">2</text>
+<text x="374" y="162" font-size="16" fill="#1F2329" font-weight="bold">ZTL-08 序列混合</text>
+<text x="342" y="190" font-size="13" fill="#646A73">Pre-RMSNorm → 3:1 GDN 线性态 +</text>
+<text x="342" y="212" font-size="13" fill="#646A73">GQA / MLA</text>
+<polyline points="594,182 606,182" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="596,176 606,182 596,188" fill="#8F959E"/>
+<rect x="612" y="132" width="262" height="100" rx="12" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1"/>
+<circle cx="641" cy="156" r="13" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1.5"/>
+<text x="641" y="161" font-size="13" fill="#D46B08" font-weight="bold" text-anchor="middle">3</text>
+<text x="660" y="162" font-size="16" fill="#1F2329" font-weight="bold">ZTL-09 旋转定序</text>
+<text x="628" y="190" font-size="13" fill="#646A73">Partial RoPE(25%) 或 64 维解耦</text>
+<text x="628" y="212" font-size="13" fill="#646A73">旋转键注相对距离</text>
+<polyline points="880,182 892,182" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="882,176 892,182 882,188" fill="#8F959E"/>
+<rect x="898" y="132" width="262" height="100" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<circle cx="927" cy="156" r="13" fill="#E4FAE1" stroke="#8EE085" stroke-width="1.5"/>
+<text x="927" y="161" font-size="13" fill="#2EA121" font-weight="bold" text-anchor="middle">4</text>
+<text x="946" y="162" font-size="16" fill="#1F2329" font-weight="bold">ZTL-10 总装验车</text>
+<text x="914" y="190" font-size="13" fill="#646A73">SwiGLU/MoE + final_norm + 右移</text>
+<text x="914" y="212" font-size="13" fill="#646A73">CE + 50 步冒烟</text>
+<rect x="40" y="256" width="1120" height="41" rx="0" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="52" y="280" font-size="13" fill="#1F2329" font-weight="bold">L2 篇章与插槽</text>
+<text x="207" y="280" font-size="13" fill="#1F2329" font-weight="bold">张量形状契约</text>
+<text x="382" y="280" font-size="13" fill="#1F2329" font-weight="bold">案例模型（混合稠密）</text>
+<text x="642" y="280" font-size="13" fill="#1F2329" font-weight="bold">某 MLA 模型 &amp; 某万亿 MoE</text>
+<text x="927" y="280" font-size="13" fill="#1F2329" font-weight="bold">ZTL-10 冒烟必检防线</text>
+<rect x="40" y="296" width="1120" height="58" rx="0" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1"/>
+<text x="52" y="320" font-size="13" fill="#1F2329" font-weight="bold">07 分词与首尾词表</text>
+<text x="207" y="320" font-size="13" fill="#1F2329">(B, S) → (B, S, d)；</text>
+<text x="207" y="341" font-size="13" fill="#1F2329">出口 → (B, S, V)</text>
+<text x="382" y="320" font-size="13" fill="#1F2329">V=248,320，d=5120；tie=false 首</text>
+<text x="382" y="341" font-size="13" fill="#1F2329">尾共 2.54B</text>
+<text x="642" y="320" font-size="13" fill="#1F2329">某 MLA 模型采用优化词表，压缩多语种与代</text>
+<text x="642" y="341" font-size="13" fill="#1F2329">码序列长度</text>
+<text x="927" y="320" font-size="13" fill="#1F2329">核验 L0 ≈ ln V（248,320 为</text>
+<text x="927" y="341" font-size="13" fill="#1F2329">12.4225）；栈底禁乘 √d</text>
+<rect x="40" y="354" width="1120" height="58" rx="0" fill="#F5F6F7" stroke="#DEE0E3" stroke-width="1"/>
+<text x="52" y="378" font-size="13" fill="#1F2329" font-weight="bold">08 跨位置序列混合</text>
+<text x="207" y="378" font-size="13" fill="#1F2329">进出锁死 (B, S, d)；</text>
+<text x="207" y="399" font-size="13" fill="#1F2329">内部因果严格屏蔽未来</text>
+<text x="382" y="378" font-size="13" fill="#1F2329">48层 GDN 定长态 + 16层 Gated GQA</text>
+<text x="382" y="399" font-size="13" fill="#1F2329">（64 KiB/tok）</text>
+<text x="642" y="378" font-size="13" fill="#1F2329">某 MLA 模型 68.6 KiB；某万亿 MoE 69</text>
+<text x="642" y="399" font-size="13" fill="#1F2329">KDA + 24 MLA 混合</text>
+<text x="927" y="378" font-size="13" fill="#1F2329">掩码 diagonal=1；GDN 短卷积截前</text>
+<text x="927" y="399" font-size="13" fill="#1F2329">S 步；键值 repeat_interleave</text>
+<rect x="40" y="412" width="1120" height="58" rx="0" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1"/>
+<text x="52" y="436" font-size="13" fill="#1F2329" font-weight="bold">09 相对位置编码</text>
+<text x="207" y="436" font-size="13" fill="#1F2329">作用于注意力 Q, K；严</text>
+<text x="207" y="457" font-size="13" fill="#1F2329">格保内积相对位移</text>
+<text x="382" y="436" font-size="13" fill="#1F2329">全局层 25% Partial RoPE，旋转 64</text>
+<text x="382" y="457" font-size="13" fill="#1F2329">维，θ=10^7</text>
+<text x="642" y="436" font-size="13" fill="#1F2329">MLA 拆出独立 64 维解耦旋转键，拼接 512</text>
+<text x="642" y="457" font-size="13" fill="#1F2329">维免旋转潜向量</text>
+<text x="927" y="436" font-size="13" fill="#1F2329">register_buffer 免存盘；多头合</text>
+<text x="927" y="457" font-size="13" fill="#1F2329">并必先 transpose 再 view</text>
+<rect x="40" y="470" width="1120" height="58" rx="0" fill="#F0FBEF" stroke="#DEE0E3" stroke-width="1"/>
+<text x="52" y="494" font-size="13" fill="#1F2329" font-weight="bold">10 前馈、残差与监督</text>
+<text x="207" y="494" font-size="13" fill="#1F2329">d → d_ff → d；错位切</text>
+<text x="207" y="515" font-size="13" fill="#1F2329">片 (B(S-1), V)</text>
+<text x="382" y="494" font-size="13" fill="#1F2329">64层 SwiGLU（d_ff=17408）占主干</text>
+<text x="382" y="515" font-size="13" fill="#1F2329">70.27% + 1层原生 MTP</text>
+<text x="642" y="494" font-size="13" fill="#1F2329">细粒度 MoE 占总参 95%+；某万亿 MoE 93</text>
+<text x="642" y="515" font-size="13" fill="#1F2329">层配 Block AttnRes</text>
+<text x="927" y="494" font-size="13" fill="#1F2329">wo/w_down 乘 1/√2L；右移一位防</text>
+<text x="927" y="515" font-size="13" fill="#1F2329">自泄漏；50步破 0.05 交棒 ZTL-11</text>
+<text x="40" y="566" font-size="12" fill="#646A73">来源：本篇 L2 模型结构层毕业总账；核对案例模型、某 MLA 模型与某万亿 MoE 真实规格</text>
+</svg>

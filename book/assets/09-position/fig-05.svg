@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif'>
+<rect x="0" y="0" width="1200" height="630" rx="16" fill="#FAFBFD" stroke="#DEE0E3"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold">同冲 1M 窗口：DeepSeek-V4 靠 16 倍强锐化，Qwen3.8 靠千万基频扩 4 倍</text>
+<text x="40" y="92" font-size="14" fill="#646A73">按 32 对旋转平面（64 维）分频统计与 1M 满窗单序列 KV 显存对账，量化算法与硬件双线取舍</text>
+<rect x="275" y="123" width="14" height="14" rx="3" fill="#3370FF" stroke="#3370FF" stroke-width="1"/>
+<text x="295" y="134" font-size="13" fill="#646A73">高频原频对数 (γ=1)</text>
+<rect x="442" y="123" width="14" height="14" rx="3" fill="#34C724" stroke="#34C724" stroke-width="1"/>
+<text x="462" y="134" font-size="13" fill="#646A73">中频斜坡对数 (0＜γ＜1)</text>
+<rect x="635" y="123" width="14" height="14" rx="3" fill="#FF8800" stroke="#FF8800" stroke-width="1"/>
+<text x="655" y="134" font-size="13" fill="#646A73">低频内插对数 (γ=0)</text>
+<text x="263" y="196" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">DeepSeek-V4 (64K→1M, s=16)</text>
+<rect x="275" y="158" width="837" height="18" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="275" y="158" width="733" height="18" rx="4" fill="#3370FF" stroke="#3370FF" stroke-width="1"/>
+<text x="1016" y="172" font-size="13" fill="#646A73">21 对</text>
+<rect x="275" y="182" width="837" height="18" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="275" y="182" width="384" height="18" rx="4" fill="#34C724" stroke="#34C724" stroke-width="1"/>
+<text x="667" y="196" font-size="13" fill="#646A73">11 对</text>
+<rect x="275" y="206" width="837" height="18" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="275" y="206" width="3" height="18" rx="4" fill="#FF8800" stroke="#FF8800" stroke-width="1"/>
+<text x="286" y="220" font-size="13" fill="#646A73">0 对</text>
+<text x="263" y="282" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">Qwen3.8-27B (262K→1M, s=4)</text>
+<rect x="275" y="244" width="837" height="18" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="275" y="244" width="523" height="18" rx="4" fill="#3370FF" stroke="#3370FF" stroke-width="1"/>
+<text x="806" y="258" font-size="13" fill="#646A73">15 对</text>
+<rect x="275" y="268" width="837" height="18" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="275" y="268" width="244" height="18" rx="4" fill="#34C724" stroke="#34C724" stroke-width="1"/>
+<text x="527" y="282" font-size="13" fill="#646A73">7 对</text>
+<rect x="275" y="292" width="837" height="18" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="275" y="292" width="349" height="18" rx="4" fill="#FF8800" stroke="#FF8800" stroke-width="1"/>
+<text x="632" y="306" font-size="13" fill="#646A73">10 对</text>
+<text x="263" y="368" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">Qwen3-32B (32K→128K, s=4)</text>
+<rect x="275" y="330" width="837" height="18" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="275" y="330" width="837" height="18" rx="4" fill="#3370FF" stroke="#3370FF" stroke-width="1"/>
+<text x="1120" y="344" font-size="13" fill="#646A73">24 对</text>
+<rect x="275" y="354" width="837" height="18" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="275" y="354" width="558" height="18" rx="4" fill="#34C724" stroke="#34C724" stroke-width="1"/>
+<text x="841" y="368" font-size="13" fill="#646A73">16 对</text>
+<rect x="275" y="378" width="837" height="18" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="275" y="378" width="837" height="18" rx="4" fill="#FF8800" stroke="#FF8800" stroke-width="1"/>
+<text x="1120" y="392" font-size="13" fill="#646A73">24 对</text>
+<rect x="40" y="422" width="548" height="122" rx="12" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1"/>
+<text x="56" y="452" font-size="16" fill="#1F2329" font-weight="bold">DeepSeek-V4（base=10^4, 64K→1M, factor=16）</text>
+<text x="56" y="480" font-size="13" fill="#646A73">32 对平面：21 对保高频 + 11 对斜坡（γ_31=0.0126），最慢波长拉至 634K</text>
+<text x="56" y="502" font-size="13" fill="#646A73">温度补偿偏强：mscale=1.2773（打分放大 1.6314×），压制 1M 熵稀释</text>
+<text x="56" y="524" font-size="13" fill="#646A73">配合 CSA/HCA 块压缩（compress_rope_theta=160K）与 128 滑窗稳住百万召回</text>
+<rect x="612" y="422" width="548" height="144" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="628" y="452" font-size="16" fill="#1F2329" font-weight="bold">Qwen3.8-27B（base=10^7, 262K→1M, factor=4）</text>
+<text x="628" y="480" font-size="13" fill="#646A73">32 对平面：15 对保高频 + 7 对斜坡 + 10 对内插，最慢波长达 1.52 亿词</text>
+<text x="628" y="502" font-size="13" fill="#646A73">温度补偿温和：mscale=1.1386（打分 ×1.2965），短文本回归近乎零损</text>
+<text x="628" y="524" font-size="13" fill="#646A73">1M 满窗 KV：BF16 为 64.0 GiB（较 Qwen3-32B 256 GiB 省 75%），FP8 仅</text>
+<text x="628" y="546" font-size="13" fill="#646A73">32.0 GiB</text>
+<text x="40" y="606" font-size="12" fill="#646A73">来源：本篇第 4.1 节 1M 扩窗对账脚本实测输出；核对 DeepSeek-V4、Qwen3.8-27B 与 Qwen3-32B 配置</text>
+</svg>

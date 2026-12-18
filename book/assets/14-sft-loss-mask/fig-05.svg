@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 690" width="1200" height="690" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif'>
+<rect x="0" y="0" width="1200" height="690" rx="16" fill="#FAFBFD" stroke="#DEE0E3"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold">打包省掉七成填充，全局归约消除梯度畸变</text>
+<text x="40" y="92" font-size="14" fill="#646A73">上排对比 8192 窗口补 PAD 与双隔离打包；下排解剖微批 mean 引发的 1000 倍权重畸变</text>
+<text x="40" y="140" font-size="15" fill="#1F2329" font-weight="bold">右补 PAD 到 8192：71.4% 算力花在填充上</text>
+<rect x="40" y="152" width="57" height="34" rx="4" fill="#34C724" stroke="#FFFFFF" stroke-width="2"/>
+<rect x="97" y="152" width="262" height="34" rx="4" fill="#3370FF" stroke="#FFFFFF" stroke-width="2"/>
+<rect x="360" y="152" width="800" height="34" rx="4" fill="#F54A45" stroke="#FFFFFF" stroke-width="2"/>
+<line x1="69" y1="188" x2="69" y2="198" stroke="#8EE085" stroke-width="1"/>
+<text x="40" y="212" font-size="13" fill="#2EA121">有效监督词 m=1 420 词</text>
+<text x="40" y="230" font-size="12" fill="#646A73">5%</text>
+<line x1="229" y1="188" x2="229" y2="242" stroke="#82A7FC" stroke-width="1"/>
+<text x="139" y="256" font-size="13" fill="#245BDB">提示与工具背景 m=0 1920 词</text>
+<text x="139" y="274" font-size="12" fill="#646A73">23%</text>
+<line x1="760" y1="188" x2="760" y2="198" stroke="#F98E8B" stroke-width="1"/>
+<text x="666" y="212" font-size="13" fill="#D83931">右侧补 PAD 空烧算力 5852 词</text>
+<text x="666" y="230" font-size="12" fill="#646A73">71%</text>
+<text x="40" y="312" font-size="15" fill="#1F2329" font-weight="bold">双隔离变长打包：有效率 98.6%</text>
+<rect x="40" y="324" width="216" height="34" rx="4" fill="#34C724" stroke="#FFFFFF" stroke-width="2"/>
+<rect x="256" y="324" width="888" height="34" rx="4" fill="#3370FF" stroke="#FFFFFF" stroke-width="2"/>
+<rect x="1144" y="324" width="16" height="34" rx="4" fill="#8F959E" stroke="#FFFFFF" stroke-width="2"/>
+<line x1="148" y1="360" x2="148" y2="370" stroke="#8EE085" stroke-width="1"/>
+<text x="65" y="384" font-size="13" fill="#2EA121">多轨迹监督词 m=1 1580 词</text>
+<text x="65" y="402" font-size="12" fill="#646A73">19%</text>
+<line x1="700" y1="360" x2="700" y2="370" stroke="#82A7FC" stroke-width="1"/>
+<text x="535" y="384" font-size="13" fill="#245BDB">多轨迹背景 m=0 (cu_seqlens + GDN 重置) 6496 词</text>
+<text x="535" y="402" font-size="12" fill="#646A73">79%</text>
+<line x1="1152" y1="360" x2="1152" y2="370" stroke="#DEE0E3" stroke-width="1"/>
+<text x="1057" y="384" font-size="13" fill="#646A73">桶尾余量 116 词</text>
+<text x="1057" y="402" font-size="12" fill="#646A73">1%</text>
+<rect x="40" y="432" width="528" height="128" rx="12" fill="#FEF1F1" stroke="#F98E8B" stroke-width="1"/>
+<text x="56" y="463" font-size="18" fill="#1F2329" font-weight="bold">微批陷阱：各自 reduction="mean" 再除 K=2</text>
+<text x="56" y="493" font-size="14" fill="#646A73">微批 1 仅含 Yes+EOS（M1 = 2）：每词梯度乘 1/(2×2) = 0.2500</text>
+<text x="56" y="516" font-size="14" fill="#646A73">微批 2 含长排障轨迹（M2 = 2000）：每词梯度乘 1/(2×2000) = 0.00025</text>
+<text x="56" y="539" font-size="14" fill="#646A73">畸变：短回答每词权重是长轨迹的 1000 倍，梯度方向余弦仅 0.8232</text>
+<rect x="632" y="432" width="528" height="128" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="648" y="463" font-size="18" fill="#1F2329" font-weight="bold">全局正解：微批内算 sum，统一除全局 ∑m_t = 2002</text>
+<text x="648" y="493" font-size="14" fill="#646A73">跨微批与跨 DP 卡做 all_reduce 汇总总监督词数 N_valid = 2002</text>
+<text x="648" y="516" font-size="14" fill="#646A73">无论微批长短，每个监督词严格平权乘以 1 / 2002 ≈ 0.0004995</text>
+<text x="648" y="539" font-size="14" fill="#646A73">收益：与全批梯度一致，最大绝对误差 1.8e-17（机器精度）</text>
+<polyline points="576,496 624,496" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="614,490 624,496 614,502" fill="#8F959E"/>
+<text x="600" y="488" font-size="12" fill="#646A73" text-anchor="middle">改全局分母</text>
+<rect x="40" y="580" width="1120" height="49" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="56" y="608" font-size="15" fill="#1F2329">截断规则：超 8K 的样本整条丢弃或折叠早期工具日志，不右截断，避免切掉末尾 ＜|im_end|＞ 留下残句。</text>
+<text x="40" y="666" font-size="12" fill="#646A73">来源：FlashAttention-2 cu_seqlens、Gated DeltaNet 状态重置与 Unsloth / TRL 全局词数归约规范</text>
+</svg>

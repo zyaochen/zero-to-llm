@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 580" width="1200" height="580" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif'>
+<rect x="0" y="0" width="1200" height="580" rx="16" fill="#FAFBFD" stroke="#DEE0E3"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold">每层点积前做复平面正交旋转，绝对下标旋转自动抵消为纯相对距离</text>
+<text x="40" y="92" font-size="14" fill="#646A73">上方对比三代位置注入切面，下方实算 d=4 向量整体平移 5 步后模长与内积丝毫不变</text>
+<rect x="40" y="132" width="357" height="122" rx="12" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1"/>
+<text x="56" y="162" font-size="16" fill="#1F2329" font-weight="bold">路线一：栈底输入相加 x_m + p_m</text>
+<text x="56" y="190" font-size="13" fill="#646A73">注入位：仅第 0 层词嵌入出口加一次绝对坐标</text>
+<text x="56" y="212" font-size="13" fill="#646A73">痛点：交叉项污染纯语义；超 L_max 直接越界报错</text>
+<text x="56" y="234" font-size="13" fill="#646A73">缓存兼容：兼容静态 KV，但深层难剥离纯 m - n</text>
+<rect x="421" y="132" width="357" height="122" rx="12" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1"/>
+<text x="437" y="162" font-size="16" fill="#1F2329" font-weight="bold">路线二：点积后线性扣分 ALiBi</text>
+<text x="437" y="190" font-size="13" fill="#646A73">注入位：每层打分减去硬惩罚 m_h · |m - n|</text>
+<text x="437" y="212" font-size="13" fill="#646A73">痛点：单调滑窗压死数万词外的大海捞针召回</text>
+<text x="437" y="234" font-size="13" fill="#646A73">缓存兼容：零参数且兼容 KV，但远距精确检索弱</text>
+<rect x="803" y="132" width="357" height="122" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="819" y="162" font-size="16" fill="#1F2329" font-weight="bold">路线三：每层点积前正交旋转 RoPE</text>
+<text x="819" y="190" font-size="13" fill="#646A73">注入位：每层 Q、K 点积前乘 R_m、R_n（绝不碰 V）</text>
+<text x="819" y="212" font-size="13" fill="#646A73">优势：共轭相乘抵消绝对基准，严格保模长与缓存</text>
+<text x="819" y="234" font-size="13" fill="#646A73">缓存兼容：历史键存盘转一次下标 n，后续零重算</text>
+<polyline points="401,195 417,195" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="407,189 417,195 407,201" fill="#8F959E"/>
+<polyline points="783,195 799,195" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="789,189 799,195 789,201" fill="#8F959E"/>
+<polyline points="981,258 981,276" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="975,266 981,276 987,266" fill="#8F959E"/>
+<rect x="40" y="282" width="548" height="144" rx="12" fill="#FFFFFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="56" y="311" font-size="16" fill="#1F2329" font-weight="bold">场景 A：绝对坐标 (m=5, n=2)，步数差 m - n = 3</text>
+<text x="56" y="339" font-size="13" fill="#646A73">输入 q=[2,0,1,1], k=[1,1,2,0]，初始模长平方均为 6.0000</text>
+<text x="56" y="361" font-size="13" fill="#646A73">转后 q_5=[0.5673, -1.9178, 0.9488, 1.0487]（模长平方 6.0000）</text>
+<text x="56" y="383" font-size="13" fill="#646A73">转后 k_2=[-1.3254, 0.4932, 1.9996, 0.0400]（模长平方 6.0000）</text>
+<text x="56" y="405" font-size="13" fill="#646A73">分平面点积：平面0(-1.6977) + 平面1(+1.9391) = +0.2414</text>
+<rect x="612" y="282" width="548" height="166" rx="12" fill="#FFFFFF" stroke="#8EE085" stroke-width="1"/>
+<text x="628" y="311" font-size="16" fill="#1F2329" font-weight="bold">场景 B：整体后移至 (m=10, n=7)，步数差仍为 3</text>
+<text x="628" y="339" font-size="13" fill="#646A73">绝对坐标全变：q_10=[-1.6781, -1.0880, 0.8952, 1.0948]</text>
+<text x="628" y="361" font-size="13" fill="#646A73">键缓存只按各自固定下标 n=7 旋转一次：k_7=[0.0969, 1.4109, 1.9951, 0.1399</text>
+<text x="628" y="383" font-size="13" fill="#646A73">]</text>
+<text x="628" y="405" font-size="13" fill="#646A73">四条旋转向量模长平方恒锁 6.0000，零幅值扭曲</text>
+<text x="628" y="427" font-size="13" fill="#646A73">分平面点积：(-1.6977) + (+1.9391) = +0.2414（丝毫不差.）</text>
+<rect x="40" y="469" width="1120" height="49" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="56" y="498" font-size="15" fill="#1F2329">几何铁律：＜R_m q, R_n k＞ = Re Σ z_q z_k* exp(i(m-n)θ_j)；存盘按绝对坐标 n 算一次，点积按相对位移 m-n 对齐。</text>
+<text x="40" y="556" font-size="12" fill="#646A73">来源：Su et al. RoFormer (arXiv:2104.09864)；本篇第 1.3 节 d=4 手算核验</text>
+</svg>

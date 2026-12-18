@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 670" width="1200" height="670" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif'>
+<rect x="0" y="0" width="1200" height="670" rx="16" fill="#FAFBFD" stroke="#DEE0E3"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold">量化是用数值刻度换显存与算力，五关全过才保智商不塌方</text>
+<text x="40" y="92" font-size="14" fill="#646A73">上方为本篇一镜到底的五章因果破案链，下方锚定 2026 三大开源代表架构的量化工程落点</text>
+<rect x="40" y="132" width="259" height="100" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<circle cx="69" cy="156" r="13" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1.5"/>
+<text x="69" y="161" font-size="13" fill="#245BDB" font-weight="bold" text-anchor="middle">1</text>
+<text x="88" y="162" font-size="16" fill="#1F2329" font-weight="bold">算准真实位宽</text>
+<text x="56" y="190" font-size="13" fill="#646A73">计入 g=128 刻度与词表
+27B 实占</text>
+<text x="56" y="212" font-size="13" fill="#646A73">15.43 GB</text>
+<polyline points="305,182 321,182" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="311,176 321,182 311,188" fill="#8F959E"/>
+<rect x="327" y="132" width="259" height="100" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<circle cx="356" cy="156" r="13" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1.5"/>
+<text x="356" y="161" font-size="13" fill="#245BDB" font-weight="bold" text-anchor="middle">2</text>
+<text x="375" y="162" font-size="16" fill="#1F2329" font-weight="bold">分清硬件通路</text>
+<text x="343" y="190" font-size="13" fill="#646A73">W4A16 仅省解码带宽
+细粒度 FP8 双</text>
+<text x="343" y="212" font-size="13" fill="#646A73">端翻倍</text>
+<polyline points="592,182 608,182" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="598,176 608,182 598,188" fill="#8F959E"/>
+<rect x="614" y="132" width="259" height="100" rx="12" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1"/>
+<circle cx="643" cy="156" r="13" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1.5"/>
+<text x="643" y="161" font-size="13" fill="#D46B08" font-weight="bold" text-anchor="middle">3</text>
+<text x="662" y="162" font-size="16" fill="#1F2329" font-weight="bold">驯服百倍离群</text>
+<text x="630" y="190" font-size="13" fill="#646A73">SmoothQuant 匀峰
+GPTQ 补偿 /</text>
+<text x="630" y="212" font-size="13" fill="#646A73">AWQ 护 1%</text>
+<polyline points="879,182 895,182" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="885,176 895,182 885,188" fill="#8F959E"/>
+<rect x="901" y="132" width="259" height="100" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<circle cx="930" cy="156" r="13" fill="#E4FAE1" stroke="#8EE085" stroke-width="1.5"/>
+<text x="930" y="161" font-size="13" fill="#2EA121" font-weight="bold" text-anchor="middle">4</text>
+<text x="949" y="162" font-size="16" fill="#1F2329" font-weight="bold">死守状态红线</text>
+<text x="917" y="190" font-size="13" fill="#646A73">GDN/KDA 禁压低比特
+长链基准替代钝</text>
+<text x="917" y="212" font-size="13" fill="#646A73">感 PPL</text>
+<polyline points="219,238 219,264" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="213,254 219,264 225,254" fill="#8F959E"/>
+<rect x="40" y="270" width="357" height="210" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="56" y="299" font-size="16" fill="#1F2329" font-weight="bold">单卡混合稠密：Qwen3.8-27B</text>
+<text x="56" y="327" font-size="13" fill="#646A73">BF16 占 54 GB；AWQ W4A16 实占 15.43 GB 塞进</text>
+<text x="56" y="349" font-size="13" fill="#646A73">4090</text>
+<text x="56" y="371" font-size="13" fill="#646A73">FP8 占 27.0 GB 直装 32 GiB RTX 5090 跑 60+</text>
+<text x="56" y="393" font-size="13" fill="#646A73">tok/s</text>
+<text x="56" y="415" font-size="13" fill="#646A73">48 层 GDN 状态锁死 FP32 (144 MiB)，严禁低比特</text>
+<text x="56" y="437" font-size="13" fill="#646A73">量化</text>
+<text x="56" y="459" font-size="13" fill="#646A73">16 层 Gated GQA 配校准 FP8 KV 压至 32 KiB/词</text>
+<polyline points="600,238 600,264" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="594,254 600,264 606,254" fill="#8F959E"/>
+<rect x="421" y="270" width="357" height="210" rx="12" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1"/>
+<text x="437" y="299" font-size="16" fill="#1F2329" font-weight="bold">潜空间与块压缩：DeepSeek-V3 / V4.1</text>
+<text x="437" y="327" font-size="13" fill="#646A73">V3 首创 1×128 激活微片 + 128×128 权重块原生</text>
+<text x="437" y="349" font-size="13" fill="#646A73">FP8</text>
+<text x="437" y="371" font-size="13" fill="#646A73">每 128 通道回高精度累加，H100 算力翻倍至 1979</text>
+<text x="437" y="393" font-size="13" fill="#646A73">TFLOPS</text>
+<text x="437" y="415" font-size="13" fill="#646A73">V4.1-Flash 对 CSA2 主 KV 施 QAT MXFP4 压缩</text>
+<text x="437" y="437" font-size="13" fill="#646A73">128 词局部滑窗 SWA KV 保持 FP8，未训模型禁裸开</text>
+<text x="437" y="459" font-size="13" fill="#646A73">FP4 KV</text>
+<polyline points="981,238 981,264" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="975,254 981,264 987,254" fill="#8F959E"/>
+<rect x="803" y="270" width="357" height="232" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="819" y="299" font-size="16" fill="#1F2329" font-weight="bold">万亿混合稀疏：Kimi K2 / K3</text>
+<text x="819" y="327" font-size="13" fill="#646A73">K3 2.8T MoE 官方以 MXFP4 (4.25b) 发布，权重压</text>
+<text x="819" y="349" font-size="13" fill="#646A73">至 1.5 TB</text>
+<text x="819" y="371" font-size="13" fill="#646A73">69 层 KDA 秩-1 原地覆写状态 (207 MiB) 严守高</text>
+<text x="819" y="393" font-size="13" fill="#646A73">精度</text>
+<text x="819" y="415" font-size="13" fill="#646A73">24 层 Gated MLA 叠加校准 FP8 KV 仅占 13.5</text>
+<text x="819" y="437" font-size="13" fill="#646A73">KiB/词</text>
+<text x="819" y="459" font-size="13" fill="#646A73">零误差底线场景交棒第 22 篇 ReplaySSM 无损投机</text>
+<text x="819" y="481" font-size="13" fill="#646A73">解码</text>
+<rect x="40" y="523" width="1120" height="82" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="56" y="554" font-size="18" fill="#1F2329" font-weight="bold">全篇破案终点（第 5 章）</text>
+<text x="56" y="584" font-size="14" fill="#646A73">第 5 章收官总账：在 RTX 4090 / 5090 / H100 / Blackwell 上对齐显存、时延、效果与成本四笔账，固化 8 项上线核对清单。</text>
+<text x="40" y="646" font-size="12" fill="#646A73">来源：本篇双层强主线设计；核对 Qwen3.8-27B、DeepSeek-V3/V4.1-Flash 与 Kimi K3 技术报告 (2024-2026)</text>
+</svg>

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 610" width="1200" height="610" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif'>
+<rect x="0" y="0" width="1200" height="610" rx="16" fill="#FAFBFD" stroke="#DEE0E3"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold">先算 Softmax 再取对数必在 BF16 下溢，LogSumExp 原位融合根除 NaN</text>
+<text x="40" y="92" font-size="14" fill="#646A73">以极端打分 z = [100, 0, -100]、真实标签 y = 2 为例，对比拆算崩溃链与平移融合安全链</text>
+<rect x="40" y="132" width="349" height="100" rx="12" fill="#FFFFFF" stroke="#FFBA6B" stroke-width="1"/>
+<text x="56" y="162" font-size="16" fill="#1F2329" font-weight="bold">反例起点：裸打分张量</text>
+<text x="56" y="190" font-size="13" fill="#646A73">BF16 输入 z = [100, 0, -100]</text>
+<text x="56" y="212" font-size="13" fill="#646A73">正确稀有词索引 y = 2 (z_y = -100)</text>
+<rect x="425" y="132" width="349" height="100" rx="12" fill="#FFFFFF" stroke="#FFBA6B" stroke-width="1"/>
+<text x="441" y="162" font-size="16" fill="#1F2329" font-weight="bold">两步拆算：显式 Softmax 下溢</text>
+<text x="441" y="190" font-size="13" fill="#646A73">即便减 100，e^(-200) ≈ 1.38e-87</text>
+<text x="441" y="212" font-size="13" fill="#646A73">BF16 / FP32 下直接归零 q_2 = 0.0</text>
+<rect x="811" y="132" width="349" height="100" rx="12" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1"/>
+<text x="827" y="162" font-size="16" fill="#1F2329" font-weight="bold">灾难后果：-ln(0.0) 炸毁全网</text>
+<text x="827" y="190" font-size="13" fill="#646A73">前向单步损失飙成 +inf</text>
+<text x="827" y="212" font-size="13" fill="#646A73">反向梯度吐出 [0, 0, NaN] 报废权重</text>
+<polyline points="393,182 421,182" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="411,176 421,182 411,188" fill="#8F959E"/>
+<polyline points="779,182 807,182" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="797,176 807,182 797,188" fill="#8F959E"/>
+<rect x="40" y="256" width="349" height="100" rx="12" fill="#FFFFFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="56" y="285" font-size="16" fill="#1F2329" font-weight="bold">正例起点：提取行最大值 c</text>
+<text x="56" y="313" font-size="13" fill="#646A73">c = max_j z_j = 100.0</text>
+<text x="56" y="335" font-size="13" fill="#646A73">直传未归一化 logits 入融合算子</text>
+<rect x="425" y="256" width="349" height="100" rx="12" fill="#FFFFFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="441" y="285" font-size="16" fill="#1F2329" font-weight="bold">原位融合：平移 LogSumExp</text>
+<text x="441" y="313" font-size="13" fill="#646A73">算 -z_y + c + ln(e^0 + e^-100 + e^-200)</text>
+<text x="441" y="335" font-size="13" fill="#646A73">最大项 e^0 = 1 托底，对数内恒 ≥ 1</text>
+<rect x="811" y="256" width="349" height="100" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="827" y="285" font-size="16" fill="#1F2329" font-weight="bold">稳健收敛：前后向零溢出</text>
+<text x="827" y="313" font-size="13" fill="#646A73">前向精准得出 200.00 nats</text>
+<text x="827" y="335" font-size="13" fill="#646A73">反向梯度 [1.0, 0.0, -1.0] 干净反传</text>
+<polyline points="393,305 421,305" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="411,299 421,305 411,311" fill="#8F959E"/>
+<polyline points="779,305 807,305" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="797,299 807,305 797,311" fill="#8F959E"/>
+<rect x="40" y="381" width="357" height="100" rx="12" fill="#FFFFFF" stroke="#8EE085" stroke-width="1"/>
+<text x="56" y="411" font-size="16" fill="#1F2329" font-weight="bold">高置信命中（q_y = 0.80）</text>
+<text x="56" y="439" font-size="13" fill="#646A73">单步损失 -ln 0.8 = 0.2231 nats（0.3219 bits），</text>
+<text x="56" y="461" font-size="13" fill="#646A73">参数平缓微调</text>
+<rect x="421" y="381" width="357" height="100" rx="12" fill="#FFFFFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="437" y="411" font-size="16" fill="#1F2329" font-weight="bold">犹豫失准（q_y = 0.10）</text>
+<text x="437" y="439" font-size="13" fill="#646A73">单步损失 -ln 0.1 = 2.3026 nats（3.3219 bits），</text>
+<text x="437" y="461" font-size="13" fill="#646A73">惩罚陡翻 10.3 倍</text>
+<rect x="803" y="381" width="357" height="100" rx="12" fill="#FFFFFF" stroke="#FFBA6B" stroke-width="1"/>
+<text x="819" y="411" font-size="16" fill="#1F2329" font-weight="bold">严重漏判（q_y = 0.001）</text>
+<text x="819" y="439" font-size="13" fill="#646A73">单步损失 -ln 0.001 = 6.9078 nats（9.97 bits），</text>
+<text x="819" y="461" font-size="13" fill="#646A73">倒逼绝不给零概率</text>
+<rect x="40" y="502" width="1120" height="49" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="56" y="531" font-size="15" fill="#1F2329">训练铁律：LM Head 末尾严禁挂 nn.Softmax；一律将裸 logits 直传 F.cross_entropy 走平移 LogSumExp 融合路径。</text>
+<text x="40" y="586" font-size="12" fill="#646A73">来源：PyTorch CrossEntropyLoss 与 log_softmax 官方算子契约；本篇第 2 章 BF16 实测脚本</text>
+</svg>

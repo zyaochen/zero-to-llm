@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" width="1200" height="680" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif'>
+<rect x="0" y="0" width="1200" height="680" rx="16" fill="#FAFBFD" stroke="#DEE0E3"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold">非对称零初始化锁住首步恒等，十倍学习率与秩稳定打通高秩更新</text>
+<text x="40" y="92" font-size="14" fill="#646A73">以 Qwen3.8 全局层融合投影 (5120 → 12288, r=16) 为例，拆解前反向信号流与缩放定律</text>
+<rect x="40" y="132" width="570" height="416" rx="14" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1"/>
+<text x="60" y="162" font-size="16" fill="#1F2329" font-weight="bold">单块线性层旁路拓扑：h = W0 x + (α / r) · B(Ax)</text>
+<rect x="195" y="474" width="260" height="52" rx="12" fill="#F2F3F5" stroke="#DEE0E3" stroke-width="1"/>
+<text x="325" y="501" font-size="13" fill="#1F2329" text-anchor="middle">输入激活 X  (N × 5120)</text>
+<rect x="64" y="286" width="224" height="144" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="80" y="316" font-size="16" fill="#1F2329" font-weight="bold">冻结主干 W0</text>
+<text x="80" y="344" font-size="13" fill="#646A73">形状：12288 × 5120 (6,291</text>
+<text x="80" y="366" font-size="13" fill="#646A73">万参)</text>
+<text x="80" y="388" font-size="13" fill="#646A73">requires_grad = False</text>
+<text x="80" y="410" font-size="13" fill="#646A73">零梯度张量、零 AdamW 双矩</text>
+<rect x="342" y="382" width="244" height="98" rx="12" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1"/>
+<text x="358" y="412" font-size="16" fill="#1F2329" font-weight="bold">降维 A0 ~ Kaiming 随机</text>
+<text x="358" y="440" font-size="12" fill="#646A73">形状：16 × 5120 (8.19 万参)</text>
+<text x="358" y="461" font-size="12" fill="#646A73">首步 ∇A = (α/r)(GB0)^T X = 0</text>
+<rect x="406" y="336" width="117" height="24" rx="12.0" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1"/>
+<text x="464" y="351" font-size="12" fill="#D46B08" text-anchor="middle">低维瓶颈 r = 16</text>
+<rect x="342" y="232" width="244" height="98" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="358" y="262" font-size="16" fill="#1F2329" font-weight="bold">升维 B0 = 0（严格全零）</text>
+<text x="358" y="290" font-size="12" fill="#646A73">形状：12288 × 16 (19.66 万参)</text>
+<text x="358" y="311" font-size="12" fill="#646A73">首步 ∇B = (α/r)G^T(XA0^T) ≠ 0</text>
+<rect x="145" y="178" width="360" height="42" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="325" y="205" font-size="13" fill="#1F2329" text-anchor="middle">输出累加：第 0 步 ΔW=0 比特级等价原基座</text>
+<polyline points="240,474 240,454 176,454 176,420" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="170,430 176,420 182,430" fill="#8F959E"/>
+<polyline points="410,474 410,462" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="404,472 410,462 416,472" fill="#8F959E"/>
+<polyline points="464,382 464,366" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="458,376 464,366 470,376" fill="#8F959E"/>
+<polyline points="464,336 464,314" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="458,324 464,314 470,324" fill="#8F959E"/>
+<polyline points="176,286 176,236 250,236 250,220" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="244,230 250,220 256,230" fill="#8F959E"/>
+<polyline points="464,232 464,220" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="458,230 464,220 470,230" fill="#8F959E"/>
+<text x="464" y="218" font-size="12" fill="#646A73" text-anchor="middle">× α/r</text>
+<rect x="634" y="132" width="526" height="122" rx="12" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1"/>
+<circle cx="663" cy="156" r="13" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1.5"/>
+<text x="663" y="161" font-size="13" fill="#D46B08" font-weight="bold" text-anchor="middle">1</text>
+<text x="682" y="162" font-size="16" fill="#1F2329" font-weight="bold">为什么严禁“双零”或“双随机”初始化？</text>
+<text x="650" y="190" font-size="13" fill="#646A73">双零死锁 (A0=0, B0=0)：首步 ∇A=0 且 ∇B=0，永远卡死在对称鞍点</text>
+<text x="650" y="212" font-size="13" fill="#646A73">双随机震荡 (A0≠0, B0≠0)：64 层齐注随机噪声，首步冲毁预训练流形</text>
+<text x="650" y="234" font-size="13" fill="#646A73">进阶 PiSSA 赋主奇异向量初值时，必须同步从 W0 扣减 B0·A0 保恒等</text>
+<rect x="634" y="270" width="526" height="122" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<circle cx="663" cy="293" r="13" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1.5"/>
+<text x="663" y="298" font-size="13" fill="#245BDB" font-weight="bold" text-anchor="middle">2</text>
+<text x="682" y="299" font-size="16" fill="#1F2329" font-weight="bold">为什么 LoRA 最佳学习率约为全参微调的 10 倍？</text>
+<text x="650" y="327" font-size="13" fill="#646A73">全参 SFT 常用 lr = 1e-5～2e-5；直接照搬进 LoRA 会严重欠拟合</text>
+<text x="650" y="349" font-size="13" fill="#646A73">信号须穿过 B0=0 起步的窄瓶颈乘积，有效更新步长被低秩投影压缩</text>
+<text x="650" y="371" font-size="13" fill="#646A73">实证黄金法则：峰值学习率提至 1e-4～3e-4（LoRA+ 再令 η_B ＞ η_A）</text>
+<rect x="634" y="407" width="526" height="122" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<circle cx="663" cy="431" r="13" fill="#E4FAE1" stroke="#8EE085" stroke-width="1.5"/>
+<text x="663" y="436" font-size="13" fill="#2EA121" font-weight="bold" text-anchor="middle">3</text>
+<text x="682" y="437" font-size="16" fill="#1F2329" font-weight="bold">高秩 (r ≥ 64) 为什么要切换 rsLoRA 缩放？</text>
+<text x="650" y="465" font-size="13" fill="#646A73">r 个零均值独立通道求和的标准差按 √r 增长，而非线性按 r 增长</text>
+<text x="650" y="487" font-size="13" fill="#646A73">经典 α/r 在 r=64 时把梯度额外压小 8 倍，r=256 时萎缩 16 倍</text>
+<text x="650" y="509" font-size="13" fill="#646A73">开启 use_rslora=True 改乘 α/√r，任意高秩下激活与梯度方差恒定</text>
+<rect x="40" y="568" width="1120" height="49" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="56" y="597" font-size="15" fill="#1F2329">工程口诀：A 随机 B 全零保第 0 步恒等，学习率乘十倍（2e-4）打通窄瓶颈，秩上 64 必开 rsLoRA（α/√r）。</text>
+<text x="40" y="656" font-size="12" fill="#646A73">来源：Hu et al. LoRA (2022)；Kalajdzievski rsLoRA (2023)；Schulman LoRA Without Regrets (2025)</text>
+</svg>

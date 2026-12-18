@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 580" width="1200" height="580" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif'>
+<rect x="0" y="0" width="1200" height="580" rx="16" fill="#FAFBFD" stroke="#DEE0E3"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold">接受分支留住分布重叠底座，残差正部补采一分不差填平目标缺口</text>
+<text x="40" y="92" font-size="14" fill="#646A73">三词表精确对账：草稿分布 q=(0.30, 0.20, 0.50)，目标分布 p=(0.50, 0.40, 0.10)，单步接受率 α=0.60</text>
+<rect x="170" y="135" width="14" height="14" rx="3" fill="#FF8800" stroke="#FF8800" stroke-width="1"/>
+<text x="190" y="146" font-size="13" fill="#646A73">草稿提议 q(x)</text>
+<rect x="304" y="135" width="14" height="14" rx="3" fill="#3370FF" stroke="#3370FF" stroke-width="1"/>
+<text x="324" y="146" font-size="13" fill="#646A73">直接接受 min(p,q)</text>
+<rect x="468" y="135" width="14" height="14" rx="3" fill="#34C724" stroke="#34C724" stroke-width="1"/>
+<text x="488" y="146" font-size="13" fill="#646A73">合成边际 P(out=x)</text>
+<text x="158" y="208" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">词 A (草稿欠估)</text>
+<rect x="170" y="170" width="371" height="18" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="170" y="170" width="223" height="18" rx="4" fill="#FF8800" stroke="#FF8800" stroke-width="1"/>
+<text x="401" y="184" font-size="13" fill="#646A73">0.30</text>
+<rect x="170" y="194" width="371" height="18" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="170" y="194" width="223" height="18" rx="4" fill="#3370FF" stroke="#3370FF" stroke-width="1"/>
+<text x="401" y="208" font-size="13" fill="#646A73">0.30</text>
+<rect x="170" y="218" width="371" height="18" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="170" y="218" width="371" height="18" rx="4" fill="#34C724" stroke="#34C724" stroke-width="1"/>
+<text x="549" y="232" font-size="13" fill="#646A73">0.50</text>
+<text x="158" y="294" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">词 B (草稿欠估)</text>
+<rect x="170" y="256" width="371" height="18" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="170" y="256" width="148" height="18" rx="4" fill="#FF8800" stroke="#FF8800" stroke-width="1"/>
+<text x="326" y="270" font-size="13" fill="#646A73">0.20</text>
+<rect x="170" y="280" width="371" height="18" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="170" y="280" width="148" height="18" rx="4" fill="#3370FF" stroke="#3370FF" stroke-width="1"/>
+<text x="326" y="294" font-size="13" fill="#646A73">0.20</text>
+<rect x="170" y="304" width="371" height="18" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="170" y="304" width="297" height="18" rx="4" fill="#34C724" stroke="#34C724" stroke-width="1"/>
+<text x="475" y="318" font-size="13" fill="#646A73">0.40</text>
+<text x="158" y="380" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">词 C (草稿高估)</text>
+<rect x="170" y="342" width="371" height="18" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="170" y="342" width="371" height="18" rx="4" fill="#FF8800" stroke="#FF8800" stroke-width="1"/>
+<text x="549" y="356" font-size="13" fill="#646A73">0.50</text>
+<rect x="170" y="366" width="371" height="18" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="170" y="366" width="74" height="18" rx="4" fill="#3370FF" stroke="#3370FF" stroke-width="1"/>
+<text x="252" y="380" font-size="13" fill="#646A73">0.10</text>
+<rect x="170" y="390" width="371" height="18" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="170" y="390" width="74" height="18" rx="4" fill="#34C724" stroke="#34C724" stroke-width="1"/>
+<text x="252" y="404" font-size="13" fill="#646A73">0.10</text>
+<rect x="617" y="142" width="543" height="144" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="633" y="172" font-size="16" fill="#1F2329" font-weight="bold">分支一：按概率比 min(1, p/q) 削峰接受（α=0.60）</text>
+<text x="633" y="200" font-size="13" fill="#646A73">草稿按 q 抽出候选 x，均匀随机数 u ≤ min(1, p(x)/q(x)) 即放行</text>
+<text x="633" y="222" font-size="13" fill="#646A73">词 A、B 满足 p＞q，接受概率 100%，保留 0.30 与 0.20</text>
+<text x="633" y="244" font-size="13" fill="#646A73">词 C 被严重高估，接受率削峰至 0.10/0.50 = 0.20，仅留 0.10</text>
+<text x="633" y="266" font-size="13" fill="#646A73">三词直接通过概率之和 α = 0.30 + 0.20 + 0.10 = 0.60</text>
+<rect x="617" y="302" width="543" height="144" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="633" y="331" font-size="16" fill="#1F2329" font-weight="bold">分支二：按残差正部 max(0, p−q) 精准补采（1−α=0.40）</text>
+<text x="633" y="359" font-size="13" fill="#646A73">严禁重抽原分布 p。取正差 max(0, p−q) = (0.20, 0.20, 0.00)</text>
+<text x="633" y="381" font-size="13" fill="#646A73">除以总拒绝率 0.40 得替补分布 p' = (0.50, 0.50, 0.00)，词 C 归零</text>
+<text x="633" y="403" font-size="13" fill="#646A73">乘触发概率 0.40 后，向欠估词 A、B 各精准补回 0.20 质量</text>
+<text x="633" y="425" font-size="13" fill="#646A73">互斥两路相加：(0.30+0.20, 0.20+0.20, 0.10+0) ≡ (0.50, 0.40, 0.10)</text>
+<rect x="40" y="467" width="1120" height="49" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="56" y="496" font-size="15" fill="#1F2329">数学铁律：总拒绝率 1−α 恰等于两分布的总变差距离 TVD(p,q)；开启 T=1.0 思考采样或子集路径选择时，两侧须施加完全对称的截断记账。</text>
+<text x="40" y="556" font-size="12" fill="#646A73">来源：按 Leviathan et al. (ICML 2023) 修正拒绝采样定理手算及第 2 章 10 万次蒙特卡洛核验</text>
+</svg>

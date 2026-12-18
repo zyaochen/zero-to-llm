@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif'>
+<rect x="0" y="0" width="1200" height="630" rx="16" fill="#FAFBFD" stroke="#DEE0E3"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold">预存参考加超大词表分块与控长 RPO，四笔账全绿收官案例模型对齐</text>
+<text x="40" y="92" font-size="14" fill="#646A73">上方为 8×H100（纯 DP=8，零 TP 通信）单卡峰值显存拆账；下方为排障前后四笔账定案对比</text>
+<text x="40" y="144" font-size="15" fill="#1F2329" font-weight="bold">单卡 H100 峰值显存对比（GB，BF16 基座 54.0 GB，S=4096，拼接微批 2B=2）</text>
+<text x="278" y="200" font-size="14" fill="#1F2329" text-anchor="end">双份 27B BF16 常驻未分块</text>
+<rect x="290" y="182" width="470" height="26" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="290" y="182" width="442" height="26" rx="4" fill="#F54A45" stroke="#F54A45" stroke-width="1"/>
+<text x="740" y="200" font-size="13" fill="#646A73">141 GB  两份基座加词表缓冲，当场 OOM</text>
+<text x="278" y="240" font-size="14" fill="#1F2329" text-anchor="end">关 LoRA 双前向（未分块词表）</text>
+<rect x="290" y="222" width="470" height="26" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="290" y="222" width="273" height="26" rx="4" fill="#F54A45" stroke="#F54A45" stroke-width="1"/>
+<text x="571" y="240" font-size="13" fill="#646A73">87 GB  省掉参考权重，但词表缓冲峰值仍超限 OOM</text>
+<text x="278" y="280" font-size="14" fill="#1F2329" text-anchor="end">关 LoRA 双前向 + 256 词分块</text>
+<rect x="290" y="262" width="470" height="26" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="290" y="262" width="213" height="26" rx="4" fill="#3370FF" stroke="#3370FF" stroke-width="1"/>
+<text x="511" y="280" font-size="13" fill="#646A73">68 GB  词表缓冲显著优化，单卡稳定运行</text>
+<text x="278" y="320" font-size="14" fill="#1F2329" text-anchor="end">离线预存 ref_logps + 分块规约</text>
+<rect x="290" y="302" width="470" height="26" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="290" y="302" width="207" height="26" rx="4" fill="#34C724" stroke="#34C724" stroke-width="1"/>
+<text x="505" y="320" font-size="13" fill="#646A73">66.2 GB  训练期彻底免参考前向，综合吞吐优化</text>
+<line x1="559" y1="174" x2="559" y2="336" stroke="#F98E8B" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="559" y="168" font-size="12" fill="#D83931" text-anchor="middle">H100 物理上限 85.9 GB</text>
+<rect x="40" y="370" width="357" height="122" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="56" y="400" font-size="16" fill="#1F2329" font-weight="bold">效果与稳定性账</text>
+<text x="56" y="428" font-size="13" fill="#646A73">去偏控长胜率显著提升</text>
+<text x="56" y="450" font-size="13" fill="#646A73">均词对数概率稳定改善</text>
+<text x="56" y="472" font-size="13" fill="#646A73">生成质量问题明显改善</text>
+<rect x="421" y="370" width="357" height="122" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="437" y="400" font-size="16" fill="#1F2329" font-weight="bold">训练显存与吞吐账</text>
+<text x="437" y="428" font-size="13" fill="#646A73">单卡峰值显著降低</text>
+<text x="437" y="450" font-size="13" fill="#646A73">整体训练效率优化</text>
+<text x="437" y="472" font-size="13" fill="#646A73">按需调参的复用潜力</text>
+<rect x="803" y="370" width="357" height="122" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="819" y="400" font-size="16" fill="#1F2329" font-weight="bold">线上推理时延与成本账</text>
+<text x="819" y="428" font-size="13" fill="#646A73">平均回复长度显著优化</text>
+<text x="819" y="450" font-size="13" fill="#646A73">配合混合 KV 注意力机制</text>
+<text x="819" y="472" font-size="13" fill="#646A73">整体推理成本显著降低</text>
+<rect x="40" y="516" width="1120" height="49" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="56" y="544" font-size="15" fill="#1F2329">总账边界：离线偏好对齐以百美元级卡费定型对话风格与控长遵循；遇到采样全错的奥赛证明与修库难题，须移交 ZTL-17 在线 RLVR 破局。</text>
+<text x="40" y="606" font-size="12" fill="#646A73">来源：本篇第 2、4、5 章实算数据；硬件基准为 NVIDIA H100 SXM5 80 GiB（十进制 85.90 GB）</text>
+</svg>

@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" width="1200" height="620" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif'>
+<rect x="0" y="0" width="1200" height="620" rx="16" fill="#FAFBFD" stroke="#DEE0E3"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold">顺着九倍带宽悬崖拆显存藏通信，五章闭环千卡容错预训练</text>
+<text x="40" y="92" font-size="14" fill="#646A73">锚定 Qwen3.8-27B、DeepSeek-V3 与 Kimi K3 三大代表架构，从物理互连一路推演至逐比特断点续训</text>
+<rect x="40" y="132" width="357" height="144" rx="12" fill="#FFFFFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="56" y="162" font-size="16" fill="#1F2329" font-weight="bold">① Qwen3.8-27B（稠密混合旗舰）</text>
+<text x="56" y="190" font-size="13" fill="#646A73">Ψ=27B 稠密，混合精度静态底盘 16Ψ=432.0 GB</text>
+<text x="56" y="212" font-size="13" fill="#646A73">48 层 GDN (16QK/48V) + 16 层 Gated GQA (4KV</text>
+<text x="56" y="234" font-size="13" fill="#646A73">)</text>
+<text x="56" y="256" font-size="13" fill="#646A73">常规窗靠 HSDP 零侵入切状态；256K 靠 TP4+SP</text>
+<rect x="421" y="132" width="357" height="122" rx="12" fill="#FFFFFF" stroke="#FFBA6B" stroke-width="1"/>
+<text x="437" y="162" font-size="16" fill="#1F2329" font-weight="bold">② DeepSeek-V3（671B 潜空间 MoE）</text>
+<text x="437" y="190" font-size="13" fill="#646A73">671B 总参 / 37B 激活，256 路由专家选 Top-8</text>
+<text x="437" y="212" font-size="13" fill="#646A73">细粒度专家忌大 TP，改走跨节点 EP=64 全互换</text>
+<text x="437" y="234" font-size="13" fill="#646A73">靠 DualPipe 双向对冲把 All-to-All 藏进计算内</text>
+<rect x="803" y="132" width="357" height="122" rx="12" fill="#FFFFFF" stroke="#8EE085" stroke-width="1"/>
+<text x="819" y="162" font-size="16" fill="#1F2329" font-weight="bold">③ Kimi K3（2.8T 超深混合 MoE）</text>
+<text x="819" y="190" font-size="13" fill="#646A73">2.8T 总参原生 1M 上下文，93 层超深混合架构</text>
+<text x="819" y="212" font-size="13" fill="#646A73">69 层 KDA (96 头状态零通信) + 24 层 Gated MLA</text>
+<text x="819" y="234" font-size="13" fill="#646A73">跨机纵向靠流水线 PP 配大微批压低启动排空气泡</text>
+<polyline points="219,280 219,298" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="213,288 219,298 225,288" fill="#8F959E"/>
+<polyline points="600,280 600,298" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="594,288 600,298 606,288" fill="#8F959E"/>
+<polyline points="981,280 981,298" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="975,288 981,298 987,288" fill="#8F959E"/>
+<rect x="40" y="304" width="264" height="144" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<circle cx="69" cy="327" r="13" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1.5"/>
+<text x="69" y="332" font-size="13" fill="#245BDB" font-weight="bold" text-anchor="middle">1</text>
+<text x="88" y="333" font-size="16" fill="#1F2329" font-weight="bold">第1章 带宽悬崖</text>
+<text x="56" y="361" font-size="13" fill="#646A73">立目标/算上限：AllReduce=RS+AG</text>
+<text x="56" y="383" font-size="13" fill="#646A73">与 All-to-All；机内 450 vs 跨机</text>
+<text x="56" y="405" font-size="13" fill="#646A73">50 GB/s 九倍落差｜悬念：432GB 塞</text>
+<text x="56" y="427" font-size="13" fill="#646A73">不下</text>
+<polyline points="310,375 320,375" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="310,369 320,375 310,381" fill="#8F959E"/>
+<rect x="326" y="304" width="264" height="144" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<circle cx="354" cy="327" r="13" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1.5"/>
+<text x="354" y="332" font-size="13" fill="#245BDB" font-weight="bold" text-anchor="middle">2</text>
+<text x="374" y="333" font-size="16" fill="#1F2329" font-weight="bold">第2章 ZeRO 切底盘</text>
+<text x="342" y="361" font-size="13" fill="#646A73">找瓶颈：ZeRO-1/2 零额外通信；</text>
+<text x="342" y="383" font-size="13" fill="#646A73">FSDP2/HSDP 把 Qwen3.8 压至</text>
+<text x="342" y="405" font-size="13" fill="#646A73">54/27GB｜悬念：256K 激活与万亿</text>
+<text x="342" y="427" font-size="13" fill="#646A73">MoE</text>
+<polyline points="595,375 605,375" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="595,369 605,375 595,381" fill="#8F959E"/>
+<rect x="611" y="304" width="264" height="144" rx="12" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1"/>
+<circle cx="640" cy="327" r="13" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1.5"/>
+<text x="640" y="332" font-size="13" fill="#D46B08" font-weight="bold" text-anchor="middle">3</text>
+<text x="659" y="333" font-size="16" fill="#1F2329" font-weight="bold">第3章 多维与 EP</text>
+<text x="627" y="361" font-size="13" fill="#646A73">做取舍：机内 TP+SP 与头并行；跨机</text>
+<text x="627" y="383" font-size="13" fill="#646A73">1F1B 与 DualPipe 藏匿 EP 全互换</text>
+<text x="627" y="405" font-size="13" fill="#646A73">｜悬念：掉卡续训跳刺</text>
+<polyline points="880,375 890,375" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="880,369 890,375 880,381" fill="#8F959E"/>
+<rect x="896" y="304" width="264" height="144" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<circle cx="926" cy="327" r="13" fill="#E4FAE1" stroke="#8EE085" stroke-width="1.5"/>
+<text x="926" y="332" font-size="13" fill="#2EA121" font-weight="bold" text-anchor="middle">4</text>
+<text x="944" y="333" font-size="16" fill="#1F2329" font-weight="bold">第4章 原子续训</text>
+<text x="912" y="361" font-size="13" fill="#646A73">测实际：五元组状态包防符号步跳刺与</text>
+<text x="912" y="383" font-size="13" fill="#646A73">重读；.step_tmp 三阶段原子提交达成</text>
+<text x="912" y="405" font-size="13" fill="#646A73">max_diff=0.0</text>
+<polyline points="600,451 600,469" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="594,459 600,469 606,459" fill="#8F959E"/>
+<rect x="40" y="475" width="1120" height="82" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<circle cx="69" cy="500" r="13" fill="#E4FAE1" stroke="#8EE085" stroke-width="1.5"/>
+<text x="69" y="505" font-size="13" fill="#2EA121" font-weight="bold" text-anchor="middle">5</text>
+<text x="88" y="506" font-size="18" fill="#1F2329" font-weight="bold">第 5 章 多卡并行与容错总账（留证据）：从单机 27B 到百机万亿 MoE 决策矩阵、8 项门禁清单与 5 道定量自测</text>
+<text x="56" y="536" font-size="14" fill="#646A73">圆满收官 L3 预训练系统层，并将“只会顺文续写的预训练基座如何安全对齐成推理助手”交棒 L4 首篇 ZTL-13</text>
+<text x="40" y="596" font-size="12" fill="#646A73">来源：本篇双层强主线设计；核对 Qwen3.8-27B、DeepSeek-V3、Kimi K3 与 DGX H100 规格</text>
+</svg>

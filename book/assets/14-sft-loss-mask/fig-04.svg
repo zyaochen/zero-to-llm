@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 580" width="1200" height="580" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif'>
+<rect x="0" y="0" width="1200" height="580" rx="16" fill="#FAFBFD" stroke="#DEE0E3"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold">保留跨轮思考链配合单次前向，兼顾零重复编码与线上前缀缓存</text>
+<text x="40" y="92" font-size="14" fill="#646A73">追踪 3 轮排障轨迹（提问/工具 -100 灰块，监督区绿块，重复重算或缓存失效橙块）的三套范式对比</text>
+<text x="40" y="146" font-size="14" fill="#1F2329" font-weight="bold">反例（按轮拆成 K=3 条子样本）：早期前缀被反复扫描 K(K+1)/2 次，K=10 时约 81.8% 是重复计算</text>
+<text x="158" y="183" font-size="14" fill="#1F2329" text-anchor="end">拆分样本 1</text>
+<rect x="170" y="162" width="990" height="32" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="170" y="165" width="156" height="26" rx="4" fill="#F2F3F5" stroke="#DEE0E3" stroke-width="1"/>
+<text x="248" y="183" font-size="12" fill="#646A73" text-anchor="middle">Sys+U1 (-100)</text>
+<rect x="326" y="165" width="170" height="26" rx="4" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="410" y="183" font-size="12" fill="#2EA121" text-anchor="middle">Think1+Call1 (m=1)</text>
+<text x="158" y="225" font-size="14" fill="#1F2329" text-anchor="end">拆分样本 2</text>
+<rect x="170" y="204" width="990" height="32" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="170" y="207" width="325" height="26" rx="4" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1"/>
+<text x="333" y="225" font-size="12" fill="#D46B08" text-anchor="middle">第 1 轮重算 (-100)</text>
+<rect x="495" y="207" width="198" height="26" rx="4" fill="#F2F3F5" stroke="#DEE0E3" stroke-width="1"/>
+<text x="594" y="225" font-size="12" fill="#646A73" text-anchor="middle">Tool1 (-100)</text>
+<rect x="693" y="207" width="170" height="26" rx="4" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="778" y="225" font-size="12" fill="#2EA121" text-anchor="middle">Think2+Ans2 (m=1)</text>
+<text x="158" y="267" font-size="14" fill="#1F2329" text-anchor="end">拆分样本 3</text>
+<rect x="170" y="246" width="990" height="32" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="170" y="249" width="693" height="26" rx="4" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1"/>
+<text x="516" y="267" font-size="12" fill="#D46B08" text-anchor="middle">前 2 轮重算 (-100)</text>
+<rect x="863" y="249" width="113" height="26" rx="4" fill="#F2F3F5" stroke="#DEE0E3" stroke-width="1"/>
+<text x="920" y="267" font-size="12" fill="#646A73" text-anchor="middle">U2 (-100)</text>
+<rect x="976" y="249" width="184" height="26" rx="4" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="1068" y="267" font-size="12" fill="#2EA121" text-anchor="middle">Think3+Ans3 (m=1)</text>
+<text x="40" y="306" font-size="14" fill="#1F2329" font-weight="bold">2026 两套主流思考链模板契约：经典剥离旧草稿 vs 长程 Agent 连续保留（preserve_thinking=true）</text>
+<text x="158" y="345" font-size="14" fill="#1F2329" text-anchor="end">范式① 剥旧思考</text>
+<rect x="170" y="322" width="990" height="36" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="170" y="325" width="156" height="30" rx="4" fill="#F2F3F5" stroke="#DEE0E3" stroke-width="1"/>
+<text x="248" y="345" font-size="12" fill="#646A73" text-anchor="middle">Sys+U1</text>
+<rect x="326" y="325" width="85" height="30" rx="4" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1"/>
+<rect x="410" y="325" width="283" height="30" rx="4" fill="#F2F3F5" stroke="#DEE0E3" stroke-width="1"/>
+<text x="552" y="345" font-size="12" fill="#646A73" text-anchor="middle">Call1+Tool1 (-100)</text>
+<rect x="693" y="325" width="85" height="30" rx="4" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1"/>
+<rect x="778" y="325" width="198" height="30" rx="4" fill="#F2F3F5" stroke="#DEE0E3" stroke-width="1"/>
+<text x="877" y="345" font-size="12" fill="#646A73" text-anchor="middle">Ans2+U2 (-100)</text>
+<rect x="976" y="325" width="184" height="30" rx="4" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="1068" y="345" font-size="12" fill="#2EA121" text-anchor="middle">仅末轮 Think3+Ans3</text>
+<text x="158" y="393" font-size="14" fill="#1F2329" text-anchor="end">范式② 保留思考</text>
+<rect x="170" y="370" width="990" height="36" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="170" y="373" width="156" height="30" rx="4" fill="#F2F3F5" stroke="#DEE0E3" stroke-width="1"/>
+<text x="248" y="393" font-size="12" fill="#646A73" text-anchor="middle">Sys+U1 (-100)</text>
+<rect x="326" y="373" width="170" height="30" rx="4" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="410" y="393" font-size="12" fill="#2EA121" text-anchor="middle">Think1+Call1</text>
+<rect x="495" y="373" width="198" height="30" rx="4" fill="#F2F3F5" stroke="#DEE0E3" stroke-width="1"/>
+<text x="594" y="393" font-size="12" fill="#646A73" text-anchor="middle">Tool1 (-100)</text>
+<rect x="693" y="373" width="170" height="30" rx="4" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="778" y="393" font-size="12" fill="#2EA121" text-anchor="middle">Think2+Ans2</text>
+<rect x="863" y="373" width="113" height="30" rx="4" fill="#F2F3F5" stroke="#DEE0E3" stroke-width="1"/>
+<text x="920" y="393" font-size="12" fill="#646A73" text-anchor="middle">U2 (-100)</text>
+<rect x="976" y="373" width="184" height="30" rx="4" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="1068" y="393" font-size="12" fill="#2EA121" text-anchor="middle">Think3+Ans3</text>
+<rect x="40" y="422" width="388" height="25" rx="12.5" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1"/>
+<text x="234" y="438" font-size="13" fill="#D46B08" text-anchor="middle">范式① (R1/Qwen3)：省 KV 但破坏追加前缀，须按活跃轮展开</text>
+<rect x="442" y="422" width="498" height="25" rx="12.5" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="691" y="438" font-size="13" fill="#2EA121" text-anchor="middle">范式② (Qwen3.8-27B 64KiB/tok)：单次前向全点亮 + Prefix Cache 全命中</text>
+<rect x="40" y="468" width="1120" height="49" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="56" y="497" font-size="15" fill="#1F2329">核心契约：GQA 下三角掩码与 GDN/KDA 因果递推天然阻断未来偷看；只要线上 preserve_thinking=true 不挖空历史，单次前向即严格无偏</text>
+<text x="40" y="556" font-size="12" fill="#646A73">来源：对比 DeepSeek-R1 / Qwen3 剥离旧思考范式与 Qwen3.8-27B（preserve_thinking=true）/ Kimi K2 连续推理契约</text>
+</svg>

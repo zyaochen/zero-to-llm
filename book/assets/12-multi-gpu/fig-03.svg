@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" width="1200" height="760" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif'>
+<rect x="0" y="0" width="1200" height="760" rx="16" fill="#FAFBFD" stroke="#DEE0E3"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold">ZeRO 逐级切碎 Qwen3.8-27B 的 432 GB 底盘，HSDP 锁住跨机通信</text>
+<text x="40" y="92" font-size="14" fill="#646A73">上方拆解 16Ψ 混合精度静态底盘占比；下方对比 8 卡与 16 卡 H100 上各阶单卡常驻静态显存（GB）</text>
+<text x="40" y="134" font-size="15" fill="#1F2329" font-weight="bold">Qwen3.8-27B（Ψ = 27.0B）纯 DDP 静态底盘总账 16Ψ = 432.0 GB（优化器独占 75%）</text>
+<rect x="40" y="146" width="140" height="36" rx="4" fill="#3370FF" stroke="#FFFFFF" stroke-width="2"/>
+<rect x="180" y="146" width="140" height="36" rx="4" fill="#FF8800" stroke="#FFFFFF" stroke-width="2"/>
+<rect x="320" y="146" width="280" height="36" rx="4" fill="#34C724" stroke="#FFFFFF" stroke-width="2"/>
+<rect x="600" y="146" width="280" height="36" rx="4" fill="#8F959E" stroke="#FFFFFF" stroke-width="2"/>
+<rect x="880" y="146" width="280" height="36" rx="4" fill="#8F959E" stroke="#FFFFFF" stroke-width="2"/>
+<line x1="110" y1="184" x2="110" y2="194" stroke="#82A7FC" stroke-width="1"/>
+<text x="40" y="208" font-size="13" fill="#245BDB">BF16 工作权重 2Ψ 54 GB</text>
+<text x="40" y="226" font-size="12" fill="#646A73">12%</text>
+<line x1="250" y1="184" x2="250" y2="238" stroke="#FFBA6B" stroke-width="1"/>
+<text x="184" y="252" font-size="13" fill="#D46B08">BF16 梯度 2Ψ 54 GB</text>
+<text x="184" y="270" font-size="12" fill="#646A73">12%</text>
+<line x1="460" y1="184" x2="460" y2="194" stroke="#8EE085" stroke-width="1"/>
+<text x="384" y="208" font-size="13" fill="#2EA121">FP32 主权重 4Ψ 108 GB</text>
+<text x="384" y="226" font-size="12" fill="#646A73">25%</text>
+<line x1="740" y1="184" x2="740" y2="194" stroke="#DEE0E3" stroke-width="1"/>
+<text x="650" y="208" font-size="13" fill="#646A73">FP32 一阶动量 m 4Ψ 108 GB</text>
+<text x="650" y="226" font-size="12" fill="#646A73">25%</text>
+<line x1="1020" y1="184" x2="1020" y2="194" stroke="#DEE0E3" stroke-width="1"/>
+<text x="930" y="208" font-size="13" fill="#646A73">FP32 二阶方差 v 4Ψ 108 GB</text>
+<text x="930" y="226" font-size="12" fill="#646A73">25%</text>
+<text x="40" y="308" font-size="15" fill="#1F2329" font-weight="bold">单卡常驻静态显存阶梯对比（单张 H100 80 GiB 物理上限 = 85.90 GB）</text>
+<rect x="260" y="315" width="14" height="14" rx="3" fill="#3370FF" stroke="#3370FF" stroke-width="1"/>
+<text x="280" y="326" font-size="13" fill="#646A73">单机 8×H100 (N=8)</text>
+<rect x="428" y="315" width="14" height="14" rx="3" fill="#34C724" stroke="#34C724" stroke-width="1"/>
+<text x="448" y="326" font-size="13" fill="#646A73">双机 16×H100 (N=16)</text>
+<text x="248" y="377" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">纯 DDP (无切分)</text>
+<rect x="260" y="350" width="820" height="19" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="260" y="350" width="820" height="19" rx="4" fill="#3370FF" stroke="#3370FF" stroke-width="1"/>
+<text x="1088" y="364" font-size="13" fill="#646A73">432 GB</text>
+<rect x="260" y="375" width="820" height="19" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="260" y="375" width="820" height="19" rx="4" fill="#34C724" stroke="#34C724" stroke-width="1"/>
+<text x="1088" y="389" font-size="13" fill="#646A73">432 GB</text>
+<text x="248" y="439" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">ZeRO-1 (切 12Ψ 优)</text>
+<rect x="260" y="412" width="820" height="19" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="260" y="412" width="282" height="19" rx="4" fill="#3370FF" stroke="#3370FF" stroke-width="1"/>
+<text x="550" y="426" font-size="13" fill="#646A73">148.5 GB</text>
+<rect x="260" y="437" width="820" height="19" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="260" y="437" width="243" height="19" rx="4" fill="#34C724" stroke="#34C724" stroke-width="1"/>
+<text x="511" y="451" font-size="13" fill="#646A73">128.25 GB</text>
+<text x="248" y="501" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">ZeRO-2 (切 14Ψ 梯+优)</text>
+<rect x="260" y="474" width="820" height="19" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="260" y="474" width="192" height="19" rx="4" fill="#3370FF" stroke="#3370FF" stroke-width="1"/>
+<text x="460" y="488" font-size="13" fill="#646A73">101.25 GB</text>
+<rect x="260" y="499" width="820" height="19" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="260" y="499" width="147" height="19" rx="4" fill="#34C724" stroke="#34C724" stroke-width="1"/>
+<text x="415" y="513" font-size="13" fill="#646A73">77.62 GB</text>
+<text x="248" y="563" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">ZeRO-3 / FSDP2 (全切)</text>
+<rect x="260" y="536" width="820" height="19" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="260" y="536" width="103" height="19" rx="4" fill="#3370FF" stroke="#3370FF" stroke-width="1"/>
+<text x="371" y="550" font-size="13" fill="#646A73">54 GB</text>
+<rect x="260" y="561" width="820" height="19" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="260" y="561" width="51" height="19" rx="4" fill="#34C724" stroke="#34C724" stroke-width="1"/>
+<text x="319" y="575" font-size="13" fill="#646A73">27 GB</text>
+<rect x="40" y="602" width="548" height="100" rx="12" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1"/>
+<text x="56" y="632" font-size="16" fill="#1F2329" font-weight="bold">扁平 FSDP-16 跨机痛点（通信 1.5×）</text>
+<text x="56" y="660" font-size="13" fill="#646A73">单卡静态虽压至 27.0 GB，但每层 2 次 AG + 1 次 RS 达 151.9 GB</text>
+<text x="56" y="682" font-size="13" fill="#646A73">硬走 42 GB/s 跨机 RDMA 慢网，单步裸通信高达 3.62 s</text>
+<rect x="612" y="602" width="548" height="100" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="628" y="632" font-size="16" fill="#1F2329" font-weight="bold">分层 HSDP（8 机内切 × 2 跨机同）优选解</text>
+<text x="628" y="660" font-size="13" fill="#646A73">机内 8 卡跑 ZeRO-3（常驻 54.0 GB，留逾 31 GB 装激活）</text>
+<text x="628" y="682" font-size="13" fill="#646A73">141.8 GB 走 360 GB/s NVLink，跨机仅传 6.75 GB 梯度片（0.16 s）</text>
+<text x="40" y="736" font-size="12" fill="#646A73">来源：Rajbhandari et al. ZeRO (2020)；Zhao et al. PyTorch FSDP/HSDP (2023)；本篇第 2 章核算脚本</text>
+</svg>

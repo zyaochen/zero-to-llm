@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 540" width="1200" height="540" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif'>
+<rect x="0" y="0" width="1200" height="540" rx="16" fill="#FAFBFD" stroke="#DEE0E3"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold">三大前沿谱系一张纸立项总账：算力、训练、长窗缓存与硬件落点</text>
+<text x="40" y="92" font-size="14" fill="#646A73">同台锚定纯 GQA 基线与 2026 三大旗舰，四笔硬账一次锁死动卡前的可行域</text>
+<rect x="40" y="132" width="1120" height="41" rx="0" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="52" y="157" font-size="13" fill="#1F2329" font-weight="bold">代表模型与路线</text>
+<text x="227" y="157" font-size="13" fill="#1F2329" font-weight="bold">第一笔：激活算力与长窗</text>
+<text x="462" y="157" font-size="13" fill="#1F2329" font-weight="bold">第二笔：训练 16Ψ 底盘</text>
+<text x="677" y="157" font-size="13" fill="#1F2329" font-weight="bold">第三笔：BF16 两栏缓存</text>
+<text x="927" y="157" font-size="13" fill="#1F2329" font-weight="bold">第四笔：定位与主力卡型</text>
+<rect x="40" y="173" width="1120" height="58" rx="0" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1"/>
+<text x="52" y="196" font-size="13" fill="#1F2329" font-weight="bold">纯 GQA 对照
+（2025 基</text>
+<text x="52" y="217" font-size="13" fill="#1F2329" font-weight="bold">线）</text>
+<text x="227" y="196" font-size="13" fill="#1F2329">32.8B 全激活（65.5 GFLOPs）</text>
+<text x="227" y="217" font-size="13" fill="#1F2329">64 层全注意力 s² 二次增长</text>
+<text x="462" y="196" font-size="13" fill="#1F2329">静态 524.2 GB
+单机 8×H100</text>
+<text x="462" y="217" font-size="13" fill="#1F2329">须开 ZeRO-3</text>
+<text x="677" y="196" font-size="13" fill="#1F2329">256 KiB/tok + 0 定长态
+1M 词单</text>
+<text x="677" y="217" font-size="13" fill="#1F2329">序列达 244.1 GiB</text>
+<text x="927" y="196" font-size="13" fill="#1F2329">36T 词过训练基线
+长窗并发须双卡</text>
+<text x="927" y="217" font-size="13" fill="#1F2329">起步</text>
+<rect x="40" y="231" width="1120" height="58" rx="0" fill="#F0FBEF" stroke="#DEE0E3" stroke-width="1"/>
+<text x="52" y="254" font-size="13" fill="#1F2329" font-weight="bold">混合稠密旗舰
+（2026 单</text>
+<text x="52" y="275" font-size="13" fill="#1F2329" font-weight="bold">卡）</text>
+<text x="227" y="254" font-size="13" fill="#1F2329">27B 稠密（54 GFLOPs/tok）
+混</text>
+<text x="227" y="275" font-size="13" fill="#1F2329">合架构砍掉 75% 二次项</text>
+<text x="462" y="254" font-size="13" fill="#1F2329">静态 432.0 GB
+无切分至少 6</text>
+<text x="462" y="275" font-size="13" fill="#1F2329">～8 张 H100</text>
+<text x="677" y="254" font-size="13" fill="#1F2329">64 KiB/tok + 144 MiB
+256K 仅</text>
+<text x="677" y="275" font-size="13" fill="#1F2329">16.14 GiB 稳入单卡</text>
+<text x="927" y="254" font-size="13" fill="#1F2329">重度过训练单卡甜点
+BF16 入 H100</text>
+<text x="927" y="275" font-size="13" fill="#1F2329">/ FP8 入 RTX</text>
+<rect x="40" y="289" width="1120" height="58" rx="0" fill="#F0F4FF" stroke="#DEE0E3" stroke-width="1"/>
+<text x="52" y="312" font-size="13" fill="#1F2329" font-weight="bold">稀疏 MoE 旗舰
+（长窗压</text>
+<text x="52" y="333" font-size="13" fill="#1F2329" font-weight="bold">缩）</text>
+<text x="227" y="312" font-size="13" fill="#1F2329">671B/37B 激活（74 GFLOPs）
+稀</text>
+<text x="227" y="333" font-size="13" fill="#1F2329">疏索引省 98% 注意力算力</text>
+<text x="462" y="312" font-size="13" fill="#1F2329">按 16Ψ 达 10.74 TB
+原生</text>
+<text x="462" y="333" font-size="13" fill="#1F2329">FP8 + 多机分布式训练</text>
+<text x="677" y="312" font-size="13" fill="#1F2329">68.6 KiB/tok + 0 定长
+1M 单序列</text>
+<text x="677" y="333" font-size="13" fill="#1F2329">约 65.45 GiB</text>
+<text x="927" y="312" font-size="13" fill="#1F2329">原生 FP8 训练
+多机集群部署</text>
+<rect x="40" y="347" width="1120" height="58" rx="0" fill="#FFF5EB" stroke="#DEE0E3" stroke-width="1"/>
+<text x="52" y="370" font-size="13" fill="#1F2329" font-weight="bold">万亿 MoE 旗舰
+（长窗缓</text>
+<text x="52" y="391" font-size="13" fill="#1F2329" font-weight="bold">存）</text>
+<text x="227" y="370" font-size="13" fill="#1F2329">2.8T/104B 激活（208 GFLOPs）</text>
+<text x="227" y="391" font-size="13" fill="#1F2329">69 层 KDA + 24 层 MLA</text>
+<text x="462" y="370" font-size="13" fill="#1F2329">按 16Ψ 达 44.8 TB
+千卡级分</text>
+<text x="462" y="391" font-size="13" fill="#1F2329">布式底座</text>
+<text x="677" y="370" font-size="13" fill="#1F2329">27 KiB/tok + 207 MiB
+1M 线性项</text>
+<text x="677" y="391" font-size="13" fill="#1F2329">约 25.75 GiB</text>
+<text x="927" y="370" font-size="13" fill="#1F2329">云端集中式 Token 工厂
+短窗高并发</text>
+<text x="927" y="391" font-size="13" fill="#1F2329">盯定长状态池</text>
+<rect x="40" y="427" width="1120" height="49" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="56" y="456" font-size="15" fill="#1F2329">立项铁律：算力认激活参数 P_act，训练静态认总参 16Ψ，长窗推理拆线性与定长两栏，选型认终身推理摊销。</text>
+<text x="40" y="516" font-size="12" fill="#646A73">来源：本篇第 5 章自动化立项对账脚本输出；核对三大架构标杆规格</text>
+</svg>

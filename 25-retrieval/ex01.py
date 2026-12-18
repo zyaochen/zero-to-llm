@@ -36,6 +36,7 @@ bench = [
     {"gold_rel": {}, "pred_ids": []},              # 库外无答案题，相关性阈值成功拦截清空
     {"gold_rel": {}, "pred_ids": ["pg_log_spam"]}, # 库外无答案题，无阈值兜底误放行噪声切片
 ]
+summary = evaluate_retrieval(bench, k=5)
 print("q* 单题核对:", evaluate_retrieval(bench[:1], k=5))
-print("微型集汇总:", evaluate_retrieval(bench, k=5))
-print("库外题抓取:", round(60 * 0.5), "题成功拦截")
+print("微型集汇总:", summary)
+print("库外题抓取:", round(60 * summary["EmptyBlockRate"]), "题成功拦截")

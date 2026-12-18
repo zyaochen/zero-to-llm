@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="1200" height="600" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif'>
+<rect x="0" y="0" width="1200" height="600" rx="16" fill="#FAFBFD" stroke="#DEE0E3"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold">删首轮滑窗砸穿前缀缓存，外部化加分块折叠救回九成</text>
+<text x="40" y="92" font-size="14" fill="#646A73">上方为第 3 章块哈希模拟器的 10 轮累计成本输出；下方为前缀缓存友好型上下文工程三大支柱</text>
+<text x="228" y="158" font-size="14" fill="#1F2329" text-anchor="end">v0 动态头 + pop(1)</text>
+<rect x="240" y="140" width="700" height="26" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="240" y="140" width="700" height="26" rx="4" fill="#F54A45" stroke="#F54A45" stroke-width="1"/>
+<text x="948" y="158" font-size="13" fill="#646A73">1.529 USD  命中 0.0%</text>
+<text x="228" y="200" font-size="14" fill="#1F2329" text-anchor="end">静态头 + pop(1) 滑窗</text>
+<rect x="240" y="182" width="700" height="26" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="240" y="182" width="547" height="26" rx="4" fill="#F54A45" stroke="#F54A45" stroke-width="1"/>
+<text x="795" y="200" font-size="13" fill="#646A73">1.194 USD  命中 26.2%</text>
+<text x="228" y="242" font-size="14" fill="#1F2329" text-anchor="end">只追加 15K 原日志</text>
+<rect x="240" y="224" width="700" height="26" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="240" y="224" width="306" height="26" rx="4" fill="#3370FF" stroke="#3370FF" stroke-width="1"/>
+<text x="554" y="242" font-size="13" fill="#646A73">0.669 USD  命中 81.1%</text>
+<text x="228" y="284" font-size="14" fill="#1F2329" text-anchor="end">v2 外部化 + 分块折叠</text>
+<rect x="240" y="266" width="700" height="26" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="240" y="266" width="64" height="26" rx="4" fill="#34C724" stroke="#34C724" stroke-width="1"/>
+<text x="312" y="284" font-size="13" fill="#646A73">0.140 USD  命中 91.4%</text>
+<text x="40" y="324" font-size="15" fill="#1F2329" font-weight="bold">上下文工程三大支柱（兼顾基数树前缀块哈希与 GDN / KDA 线性状态检查点）</text>
+<rect x="40" y="342" width="357" height="122" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="56" y="372" font-size="16" fill="#1F2329" font-weight="bold">支柱一：大返回落盘指针化</text>
+<text x="56" y="400" font-size="13" fill="#646A73">超 800 词原始日志落盘不可变临时文件</text>
+<text x="56" y="422" font-size="13" fill="#646A73">主上下文仅追加 200 词结构化摘要与指针</text>
+<text x="56" y="444" font-size="13" fill="#646A73">按需调 read_span 精读目标异常行号区间</text>
+<rect x="421" y="342" width="357" height="122" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="437" y="372" font-size="16" fill="#1F2329" font-weight="bold">支柱二：75% 水位定界折叠</text>
+<text x="437" y="400" font-size="13" fill="#646A73">低于窗口 75% 水位绝不改动任何历史前缀</text>
+<text x="437" y="422" font-size="13" fill="#646A73">触线一次性把前 K 轮压成定界状态块开新段</text>
+<text x="437" y="444" font-size="13" fill="#646A73">preserve_thinking 仅留当前活跃子目标思考</text>
+<rect x="803" y="342" width="357" height="122" rx="12" fill="#FEF1F1" stroke="#F98E8B" stroke-width="1"/>
+<text x="819" y="372" font-size="16" fill="#1F2329" font-weight="bold">支柱三：受管记忆防投毒隔离</text>
+<text x="819" y="400" font-size="13" fill="#646A73">工作记忆随单销毁，情景轨迹只读归档</text>
+<text x="819" y="422" font-size="13" fill="#646A73">长期经验库写入必绑定验证证据与 TTL</text>
+<text x="819" y="444" font-size="13" fill="#646A73">严禁未核实猜测直写全局库污染后续工单</text>
+<rect x="40" y="486" width="1120" height="49" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="56" y="514" font-size="15" fill="#1F2329">物理根因：messages.pop(1) 令后续词元位置整体左移，同时废掉全局注意力 RoPE 块哈希与混合架构线性层块边界状态快照。</text>
+<text x="40" y="576" font-size="12" fill="#646A73">来源：Anthropic Context Engineering (2025)；SWE-agent (2024)；Qwen3.8 / DeepSeek-V4 / Kimi K3 缓存机制</text>
+</svg>

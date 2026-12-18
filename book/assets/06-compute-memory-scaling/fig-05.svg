@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 550" width="1200" height="550" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif'>
+<rect x="0" y="0" width="1200" height="550" rx="16" fill="#FAFBFD" stroke="#DEE0E3"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold">全周期推理摊销改写 Chinchilla，驱动 2026 架构向双轨大分流</text>
+<text x="40" y="92" font-size="14" fill="#646A73">从纯训练最优 D*≈20P 推演至终身算力总账，看清混合稠密过训练与超稀疏万亿 MoE 的经济分工</text>
+<rect x="40" y="132" width="1120" height="78" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="56" y="162" font-size="16" fill="#1F2329" font-weight="bold">缩放目标跃迁：C_total = 6 · P · D_train（一次性预训练投入）+ 2 · P_act · D_lifetime-infer（终身线上推理总账）</text>
+<text x="56" y="190" font-size="13" fill="#646A73">Chinchilla 仅最小化左项得出 D* ≈ 20P（27B 仅训 0.54T 词）；一旦计入右项数十万亿次调用，压低 P_act 与 KV 才是胜负手</text>
+<polyline points="420,214 313,214 313,236" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="307,226 313,236 319,226" fill="#8F959E"/>
+<polyline points="780,214 887,214 887,236" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="881,226 887,236 893,226" fill="#8F959E"/>
+<rect x="40" y="242" width="546" height="122" rx="12" fill="#FFFFFF" stroke="#8EE085" stroke-width="1"/>
+<text x="56" y="271" font-size="16" fill="#1F2329" font-weight="bold">分流轨道一：重度过训练中小混合稠密</text>
+<text x="56" y="299" font-size="13" fill="#646A73">训练期多烧数十倍算力，喂入远超 Chinchilla 20P 的十余万亿词</text>
+<text x="56" y="321" font-size="13" fill="#646A73">换取 27B 紧凑总参：BF16 入单张 H100，FP8 入单张 RTX 5090</text>
+<text x="56" y="343" font-size="13" fill="#646A73">稠密权重跨请求完全共享，压低私有化与高频端侧的终身带宽成本</text>
+<rect x="614" y="242" width="546" height="122" rx="12" fill="#FFFFFF" stroke="#FFBA6B" stroke-width="1"/>
+<text x="630" y="271" font-size="16" fill="#1F2329" font-weight="bold">分流轨道二：超稀疏万亿 MoE 工厂</text>
+<text x="630" y="299" font-size="13" fill="#646A73">671B → 1T → 2.8T 超大总参兜底跨领域极限知识容量</text>
+<text x="630" y="321" font-size="13" fill="#646A73">32B～37B 极小激活参锁住单步算力，叠 KDA/CSA2 极致压缓存</text>
+<text x="630" y="343" font-size="13" fill="#646A73">云端多机 EP 汇聚千路并发，三年将每百万输出词成本打穿 140 倍</text>
+<polyline points="313,367 313,383" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="307,373 313,383 319,373" fill="#8F959E"/>
+<polyline points="887,367 887,383" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="881,373 887,383 893,373" fill="#8F959E"/>
+<rect x="40" y="389" width="546" height="100" rx="12" fill="#FFFFFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="56" y="419" font-size="16" fill="#1F2329" font-weight="bold">训练与长 Prefill 标尺：稠密峰值 MFU（健康带 40%～55%）</text>
+<text x="56" y="447" font-size="13" fill="#646A73">分母锁死稠密峰值（H100 BF16 为 989 TFLOPS），严禁填稀疏峰值</text>
+<text x="56" y="469" font-size="13" fill="#646A73">1 个 H100 卡时（45% MFU）约产 1.60×10^18 有效 FLOPs；拒信 GPU-Util</text>
+<rect x="614" y="389" width="546" height="100" rx="12" fill="#FFFFFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="630" y="419" font-size="16" fill="#1F2329" font-weight="bold">逐词 Decode 标尺：显存带宽利用率 MBU（对抗 3.35 TB/s 墙）</text>
+<text x="630" y="447" font-size="13" fill="#646A73">单流解码算术强度仅约 1 FLOP/B，MFU＜1% 属物理必然</text>
+<text x="630" y="469" font-size="13" fill="#646A73">靠压小权重/两栏缓存与拉高并发批 B（或 MTP 投机）推高有效吞吐</text>
+<text x="40" y="526" font-size="12" fill="#646A73">来源：Hoffmann et al. (2022) Chinchilla、Sardana et al. (2024) 推理摊销缩放定律与 PaLM MFU 规范</text>
+</svg>

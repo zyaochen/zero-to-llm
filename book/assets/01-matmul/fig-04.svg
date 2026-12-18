@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="1200" height="560" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif'>
+<rect x="0" y="0" width="1200" height="560" rx="16" fill="#FAFBFD" stroke="#DEE0E3"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold">M 从 1 加到 256，耗时只从 0.078 涨到 0.083 ms</text>
+<text x="40" y="92" font-size="14" fill="#646A73">Qwen3-32B FFN 上投影（K = 5120，N = 25600）在 H100 上的屋脊线上限；条长是可达算力，右侧是单次耗时</text>
+<text x="138" y="194" font-size="14" fill="#1F2329" text-anchor="end">M = 1</text>
+<rect x="150" y="176" width="700" height="26" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="150" y="176" width="4" height="26" rx="4" fill="#FF8800" stroke="#FF8800" stroke-width="1"/>
+<text x="162" y="194" font-size="13" fill="#646A73">3.3 TF  AI 1.0 · 0.078 ms</text>
+<text x="138" y="236" font-size="14" fill="#1F2329" text-anchor="end">M = 64</text>
+<rect x="150" y="218" width="700" height="26" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="150" y="218" width="149" height="26" rx="4" fill="#FF8800" stroke="#FF8800" stroke-width="1"/>
+<text x="307" y="236" font-size="13" fill="#646A73">211 TF  AI 63.1 · 0.079 ms</text>
+<text x="138" y="278" font-size="14" fill="#1F2329" text-anchor="end">M = 128</text>
+<rect x="150" y="260" width="700" height="26" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="150" y="260" width="294" height="26" rx="4" fill="#FF8800" stroke="#FF8800" stroke-width="1"/>
+<text x="452" y="278" font-size="13" fill="#646A73">416 TF  AI 124.3 · 0.081 ms</text>
+<text x="138" y="320" font-size="14" fill="#1F2329" text-anchor="end">M = 256</text>
+<rect x="150" y="302" width="700" height="26" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="150" y="302" width="573" height="26" rx="4" fill="#FF8800" stroke="#FF8800" stroke-width="1"/>
+<text x="731" y="320" font-size="13" fill="#646A73">809 TF  AI 241.5 · 0.083 ms</text>
+<text x="138" y="362" font-size="14" fill="#1F2329" text-anchor="end">M = 4096</text>
+<rect x="150" y="344" width="700" height="26" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="150" y="344" width="700" height="26" rx="4" fill="#34C724" stroke="#34C724" stroke-width="1"/>
+<text x="858" y="362" font-size="13" fill="#646A73">989 TF  AI 2090 · 1.086 ms · 峰值</text>
+<rect x="40" y="394" width="261" height="26" rx="13.0" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1"/>
+<text x="171" y="411" font-size="14" fill="#D46B08" text-anchor="middle">橙：卡在带宽，耗时≈搬 262 MB 权重</text>
+<rect x="317" y="394" width="206" height="26" rx="13.0" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="420" y="411" font-size="14" fill="#2EA121" text-anchor="middle">绿：越过脊点 295，卡在算力</text>
+<rect x="40" y="446" width="1120" height="49" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="56" y="475" font-size="15" fill="#1F2329">越过脊点之前，多并发几个词元几乎不增加耗时，因为时间都花在读同一份权重上。</text>
+<text x="40" y="536" font-size="12" fill="#646A73">来源：本篇第 3 章脚本输出（理论上限，未在真机实测）；H100 稠密 BF16 989 TFLOPS、3.35 TB/s 取自 NVIDIA 规格</text>
+</svg>

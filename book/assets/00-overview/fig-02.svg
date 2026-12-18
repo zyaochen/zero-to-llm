@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" width="1200" height="620" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif'>
+<rect x="0" y="0" width="1200" height="620" rx="16" fill="#FAFBFD" stroke="#DEE0E3"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold">六步工程闭环把经验调参变成可复算、可证伪的科学实验</text>
+<text x="40" y="92" font-size="14" fill="#646A73">每篇实战章严格按 1→6 顺序推进：先算硬件理论天花板，再靠基线实测与瓶颈归因指导技术取舍</text>
+<rect x="40" y="128" width="348" height="144" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<circle cx="69" cy="152" r="13" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1.5"/>
+<text x="69" y="157" font-size="13" fill="#245BDB" font-weight="bold" text-anchor="middle">1</text>
+<text x="88" y="158" font-size="16" fill="#1F2329" font-weight="bold">立目标</text>
+<text x="56" y="186" font-size="13" fill="#646A73">明确主攻四笔账中的哪一列核心指标</text>
+<text x="56" y="208" font-size="13" fill="#646A73">写死硬红线（如 P99 首词时延、HBM 上限、准确率不</text>
+<text x="56" y="230" font-size="13" fill="#646A73">降）</text>
+<polyline points="394,200 420,200" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="410,194 420,200 410,206" fill="#8F959E"/>
+<rect x="426" y="128" width="348" height="144" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<circle cx="455" cy="152" r="13" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1.5"/>
+<text x="455" y="157" font-size="13" fill="#245BDB" font-weight="bold" text-anchor="middle">2</text>
+<text x="474" y="158" font-size="16" fill="#1F2329" font-weight="bold">算上限</text>
+<text x="442" y="186" font-size="13" fill="#646A73">代入 2P/6PD、16Ψ、两栏缓存与 Roofline 脊点</text>
+<text x="442" y="208" font-size="13" fill="#646A73">公式</text>
+<text x="442" y="230" font-size="13" fill="#646A73">在改一行代码前，先用一张草稿纸算出物理极限与容量</text>
+<text x="442" y="252" font-size="13" fill="#646A73">拐点</text>
+<polyline points="780,200 806,200" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="796,194 806,200 796,206" fill="#8F959E"/>
+<rect x="812" y="128" width="348" height="144" rx="12" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1"/>
+<circle cx="841" cy="152" r="13" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1.5"/>
+<text x="841" y="157" font-size="13" fill="#D46B08" font-weight="bold" text-anchor="middle">3</text>
+<text x="860" y="158" font-size="16" fill="#1F2329" font-weight="bold">测实际</text>
+<text x="828" y="186" font-size="13" fill="#646A73">运行自包含脚本或压测命令采集真实基线读数</text>
+<text x="828" y="208" font-size="13" fill="#646A73">严守已测归实测、未测明写待测前提，绝不编造实验</text>
+<text x="828" y="230" font-size="13" fill="#646A73">数字</text>
+<polyline points="986,274 986,298 214,298 214,320" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="208,310 214,320 220,310" fill="#8F959E"/>
+<rect x="40" y="324" width="348" height="122" rx="12" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1"/>
+<circle cx="69" cy="347" r="13" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1.5"/>
+<text x="69" y="352" font-size="13" fill="#D46B08" font-weight="bold" text-anchor="middle">4</text>
+<text x="88" y="353" font-size="16" fill="#1F2329" font-weight="bold">找瓶颈</text>
+<text x="56" y="381" font-size="13" fill="#646A73">拿基线读数与理论上限逐项对账</text>
+<text x="56" y="403" font-size="13" fill="#646A73">锁定真正卡在稠密算力、HBM 容量/状态槽、带宽还是</text>
+<text x="56" y="425" font-size="13" fill="#646A73">跨机通信</text>
+<polyline points="394,384 420,384" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="410,378 420,384 410,390" fill="#8F959E"/>
+<rect x="426" y="324" width="348" height="122" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<circle cx="455" cy="347" r="13" fill="#E4FAE1" stroke="#8EE085" stroke-width="1.5"/>
+<text x="455" y="352" font-size="13" fill="#2EA121" font-weight="bold" text-anchor="middle">5</text>
+<text x="474" y="353" font-size="16" fill="#1F2329" font-weight="bold">做取舍</text>
+<text x="442" y="381" font-size="13" fill="#646A73">对症引入核心杠杆（3:1 GDN/KDA、CSA2、FSDP2、</text>
+<text x="442" y="403" font-size="13" fill="#646A73">FlashMLA、FP8）</text>
+<text x="442" y="425" font-size="13" fill="#646A73">同时算清主指标收益幅度与伴随的跨列工程代价</text>
+<polyline points="780,384 806,384" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="796,378 806,384 796,390" fill="#8F959E"/>
+<rect x="812" y="324" width="348" height="122" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<circle cx="841" cy="347" r="13" fill="#E4FAE1" stroke="#8EE085" stroke-width="1.5"/>
+<text x="841" y="352" font-size="13" fill="#2EA121" font-weight="bold" text-anchor="middle">6</text>
+<text x="860" y="353" font-size="16" fill="#1F2329" font-weight="bold">留证据</text>
+<text x="828" y="381" font-size="13" fill="#646A73">固化配置哈希、随机种子、核验断言、遥测日志与失败</text>
+<text x="828" y="403" font-size="13" fill="#646A73">反例</text>
+<text x="828" y="425" font-size="13" fill="#646A73">沉淀换人隔半年仍能一键复跑并三分钟回滚的工程资产</text>
+<rect x="40" y="471" width="1120" height="82" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="56" y="502" font-size="18" fill="#1F2329" font-weight="bold">为什么六步缺一不可</text>
+<text x="56" y="532" font-size="15" fill="#646A73">闭环判据：缺“算上限”则不知优化空间还剩多少；缺“找瓶颈”则会拿算力优化去救带宽受限；缺“留证据”则无法在生产故障时快速复现与回滚。</text>
+<text x="40" y="596" font-size="12" fill="#646A73">来源：Williams Roofline 2008；ZTL 系列工程实践统一规范（2026 年 11 月核对）</text>
+</svg>

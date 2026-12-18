@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 610" width="1200" height="610" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif'>
+<rect x="0" y="0" width="1200" height="610" rx="16" fill="#FAFBFD" stroke="#DEE0E3"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold">Split-K 沿历史序列切 16 片，唤醒 Qwen3.8 解码期空转的 116 个 SM</text>
+<text x="40" y="92" font-size="14" fill="#646A73">单张 132-SM H100 跑 Qwen3.8-27B（H_kv=4）B=4 并发 128K 解码的流处理器时间线示意（耗时按假设带宽利用率 18.5% / 88.4% 折算，非实测）</text>
+<text x="223" y="163" font-size="14" fill="#1F2329" text-anchor="end">无 Split-K｜部分流处理器</text>
+<rect x="235" y="138" width="925" height="38" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="235" y="141" width="869" height="32" rx="4" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1"/>
+<text x="669" y="163" font-size="12" fill="#D46B08" text-anchor="middle">初始线程块各自串行硬啃整条 128K 历史 KV（带宽仅吃 18.5%）</text>
+<text x="223" y="215" font-size="14" fill="#1F2329" text-anchor="end">无 Split-K｜多数流处理器</text>
+<rect x="235" y="190" width="925" height="38" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="235" y="193" width="869" height="32" rx="4" fill="#F2F3F5" stroke="#DEE0E3" stroke-width="1"/>
+<text x="669" y="215" font-size="12" fill="#646A73" text-anchor="middle">大量流处理器全程处于闲置状态</text>
+<text x="223" y="267" font-size="14" fill="#1F2329" text-anchor="end">Split-K=16｜前半卡</text>
+<rect x="235" y="242" width="925" height="38" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="235" y="245" width="182" height="32" rx="4" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="326" y="267" font-size="12" fill="#245BDB" text-anchor="middle">前半并行扫 8K 分片</text>
+<rect x="417" y="245" width="3" height="32" rx="4" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="223" y="319" font-size="14" fill="#1F2329" text-anchor="end">Split-K=16｜后半卡</text>
+<rect x="235" y="294" width="925" height="38" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="235" y="297" width="182" height="32" rx="4" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<rect x="417" y="297" width="3" height="32" rx="4" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<rect x="40" y="354" width="357" height="122" rx="12" fill="#FFFFFF" stroke="#FFBA6B" stroke-width="1"/>
+<text x="56" y="384" font-size="16" fill="#1F2329" font-weight="bold">病根：小批少头网格饥饿</text>
+<text x="56" y="412" font-size="13" fill="#646A73">L_q=1 令查询序列维并行度归零</text>
+<text x="56" y="434" font-size="13" fill="#646A73">同组 6 个 Q 头打包共享 1 个 KV 头</text>
+<text x="56" y="456" font-size="13" fill="#646A73">B×H_kv = 4×4 = 16 块 ＜＜ 132 SM</text>
+<rect x="421" y="354" width="357" height="122" rx="12" fill="#FFFFFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="437" y="384" font-size="16" fill="#1F2329" font-weight="bold">手术：沿 L_kv 切 S_k=16 段</text>
+<text x="437" y="412" font-size="13" fill="#646A73">活跃块扩至 16×16 = 256 个（约 2 波）</text>
+<text x="437" y="434" font-size="13" fill="#646A73">各片独立产出局部 (m_s, l_s, Õ_s)</text>
+<text x="437" y="456" font-size="13" fill="#646A73">FP32 归约暂存区仅占 1.58 MB</text>
+<rect x="803" y="354" width="357" height="122" rx="12" fill="#FFFFFF" stroke="#8EE085" stroke-width="1"/>
+<text x="819" y="384" font-size="16" fill="#1F2329" font-weight="bold">收益：结合律零损提速</text>
+<text x="819" y="412" font-size="13" fill="#646A73">对数归约 Kernel 耗时不足 0.05 ms</text>
+<text x="819" y="434" font-size="13" fill="#646A73">有效带宽从 0.62 跃至 2.96 TB/s</text>
+<text x="819" y="456" font-size="13" fill="#646A73">16 层注意力耗时大幅降低</text>
+<rect x="40" y="498" width="1120" height="49" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="56" y="526" font-size="15" fill="#1F2329">排障铁律：解码受限于带宽上限绝不等于当前已吃满带宽；只要 B × H_kv 小于 2 倍 SM 数，优先开零损 Split-K 唤醒闲置流处理器</text>
+<text x="40" y="586" font-size="12" fill="#646A73">来源：Flash-Decoding (Stanford CRFM) 与 FlashInfer 动态分片；实算口径 B=4, H_q=24, H_kv=4, d=256, L_kv=128K</text>
+</svg>

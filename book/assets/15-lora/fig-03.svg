@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" width="1200" height="640" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif'>
+<rect x="0" y="0" width="1200" height="640" rx="16" fill="#FAFBFD" stroke="#DEE0E3"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold">全线性层挂载仅动千分之四参数，SwiGLU 前馈层独占六成六预算</text>
+<text x="40" y="92" font-size="14" fill="#646A73">混合模型 (64层混合主干, r=16) 可训参数精确拆账，以及同等预算下挂载覆盖率与堆高秩对比</text>
+<text x="40" y="140" font-size="15" fill="#1F2329" font-weight="bold">混合模型 全线性层 (r=16) 总可训参数 = 104.86M（约 1.05 亿，仅占 27B 基座 0.39%，BF16 体积 209.7 MB）</text>
+<rect x="40" y="152" width="739" height="38" rx="4" fill="#FF8800" stroke="#FFFFFF" stroke-width="2"/>
+<rect x="779" y="152" width="269" height="38" rx="4" fill="#3370FF" stroke="#FFFFFF" stroke-width="2"/>
+<rect x="1048" y="152" width="112" height="38" rx="4" fill="#34C724" stroke="#FFFFFF" stroke-width="2"/>
+<line x1="410" y1="192" x2="410" y2="202" stroke="#FFBA6B" stroke-width="1"/>
+<text x="303" y="216" font-size="13" fill="#D46B08">64 层 SwiGLU 前馈三矩阵 69.21M</text>
+<text x="303" y="234" font-size="12" fill="#646A73">66%</text>
+<line x1="914" y1="192" x2="914" y2="202" stroke="#82A7FC" stroke-width="1"/>
+<text x="825" y="216" font-size="13" fill="#245BDB">48 层 GDN 线性投影 25.17M</text>
+<text x="825" y="234" font-size="12" fill="#646A73">24%</text>
+<line x1="1104" y1="192" x2="1104" y2="246" stroke="#8EE085" stroke-width="1"/>
+<text x="950" y="260" font-size="13" fill="#2EA121">16 层 Gated GQA 四投影 10.49M</text>
+<text x="950" y="278" font-size="12" fill="#646A73">10%</text>
+<text x="40" y="314" font-size="15" fill="#1F2329" font-weight="bold">挂载策略对决：全网铺满低秩 vs 局部只挂注意力（可训参数量 M 与下游有效容量评价）</text>
+<text x="298" y="348" font-size="14" fill="#1F2329" text-anchor="end">仅挂 16 层 GQA 的 q/v (r=16)</text>
+<rect x="310" y="330" width="383" height="26" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="310" y="330" width="22" height="26" rx="4" fill="#8F959E" stroke="#8F959E" stroke-width="1"/>
+<text x="340" y="348" font-size="13" fill="#646A73">6.03M  仅占 0.022%，漏掉 48 层 GDN 与全部前馈层，严重欠拟合</text>
+<text x="298" y="388" font-size="14" fill="#1F2329" text-anchor="end">仅挂 GQA+GDN 混合器 (r=16)</text>
+<rect x="310" y="370" width="383" height="26" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="310" y="370" width="130" height="26" rx="4" fill="#3370FF" stroke="#3370FF" stroke-width="1"/>
+<text x="448" y="388" font-size="13" fill="#646A73">35.65M  占 0.13%，锁死占主干七成权重的 SwiGLU 通道加工器</text>
+<text x="298" y="428" font-size="14" fill="#1F2329" text-anchor="end">全线性层 All-Linear (r=16)</text>
+<rect x="310" y="410" width="383" height="26" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="310" y="410" width="383" height="26" rx="4" fill="#34C724" stroke="#34C724" stroke-width="1"/>
+<text x="701" y="428" font-size="13" fill="#646A73">104.86M  占 0.39%（优化器仅 1.68 GB），SFT 与 RL 全面追平全参基线</text>
+<rect x="40" y="460" width="548" height="122" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="56" y="490" font-size="16" fill="#1F2329" font-weight="bold">扩展至 DeepSeek-V3 / Kimi K2 细粒度 MoE 怎么挂？</text>
+<text x="56" y="518" font-size="13" fill="#646A73">逾 95% 参数在专家层（DS-V3 每层 1 共享 + 256 路由专家选 8）</text>
+<text x="56" y="540" font-size="13" fill="#646A73">MLA/KDA 与共享专家挂标准秩 r=16；路由门控一般保持冻结防坍塌</text>
+<text x="56" y="562" font-size="13" fill="#646A73">路由专家按激活比缩减单专家细粒度秩（如 r_e=2～4），控住总包体积</text>
+<rect x="612" y="460" width="548" height="122" rx="12" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1"/>
+<text x="628" y="490" font-size="16" fill="#1F2329" font-weight="bold">何时必须额外放开 embed_tokens 与 lm_head？</text>
+<text x="628" y="518" font-size="13" fill="#646A73">常规微调复用原 248,320 词表时保持双头冻结，立省 2.54B 可训参</text>
+<text x="628" y="540" font-size="13" fill="#646A73">一旦新增自定义工具标记或扩充冷门语种词元，随机初值行向量无法自更新</text>
+<text x="628" y="562" font-size="13" fill="#646A73">须设 modules_to_save 解冻双头（或仅掩码更新新增行），重算显存余量</text>
+<text x="40" y="616" font-size="12" fill="#646A73">来源：混合模型 config.json；DeepSeek-V3 (2024)；Schulman LoRA Without Regrets (2025)</text>
+</svg>

@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 730" width="1200" height="730" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif'>
+<rect x="0" y="0" width="1200" height="730" rx="16" fill="#FAFBFD" stroke="#DEE0E3"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold">2026 三大开源架构谱系把每词增长缓存从 256 KiB 压到 27 KiB</text>
+<text x="40" y="92" font-size="14" fill="#646A73">MoE 双账本解耦静态存储与激活算力；3:1 线性定长态混合与跨层块压缩联手推平百万上下文显存墙</text>
+<rect x="40" y="124" width="1120" height="41" rx="0" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="52" y="149" font-size="13" fill="#1F2329" font-weight="bold">谱系与代表锚点</text>
+<text x="247" y="149" font-size="13" fill="#1F2329" font-weight="bold">总参 / 激活参</text>
+<text x="397" y="149" font-size="13" fill="#1F2329" font-weight="bold">层数与注意力混合拓扑</text>
+<text x="672" y="149" font-size="13" fill="#1F2329" font-weight="bold">每词增长 KV 与定长状态</text>
+<text x="917" y="149" font-size="13" fill="#1F2329" font-weight="bold">窗口与核心工程定位</text>
+<rect x="40" y="165" width="1120" height="37" rx="0" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1"/>
+<text x="52" y="188" font-size="13" fill="#1F2329" font-weight="bold">Qwen3-32B（基线）</text>
+<text x="247" y="188" font-size="13" fill="#1F2329">32B / 32B</text>
+<text x="397" y="188" font-size="13" fill="#1F2329">64 层全 GQA（64Q / 8KV × 128）</text>
+<text x="672" y="188" font-size="13" fill="#1F2329">256.0 KiB/tok（无定长状态）</text>
+<text x="917" y="188" font-size="13" fill="#1F2329">32K→128K；纯 GQA 稠密对照基准</text>
+<rect x="40" y="202" width="1120" height="58" rx="0" fill="#F0F4FF" stroke="#DEE0E3" stroke-width="1"/>
+<text x="52" y="225" font-size="13" fill="#1F2329" font-weight="bold">Qwen3.8-27B（单卡）</text>
+<text x="247" y="225" font-size="13" fill="#1F2329">27B / 27B</text>
+<text x="397" y="225" font-size="13" fill="#1F2329">48 层 GDN + 16 层门控 GQA（3:1）</text>
+<text x="672" y="225" font-size="13" fill="#1F2329">64.0 KiB/tok + 144 MiB FP32</text>
+<text x="672" y="246" font-size="13" fill="#1F2329">态</text>
+<text x="917" y="225" font-size="13" fill="#1F2329">原生 262K；单张 H100 / 5090 甜点</text>
+<rect x="40" y="260" width="1120" height="37" rx="0" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1"/>
+<text x="52" y="283" font-size="13" fill="#1F2329" font-weight="bold">DeepSeek-V3 / R1</text>
+<text x="247" y="283" font-size="13" fill="#1F2329">671B / 37B</text>
+<text x="397" y="283" font-size="13" fill="#1F2329">61 层 MLA（V3.2 叠 DSA 筛 2048 词）</text>
+<text x="672" y="283" font-size="13" fill="#1F2329">68.6 KiB/tok（512+64 潜向量）</text>
+<text x="917" y="283" font-size="13" fill="#1F2329">128K；原生 FP8 + GRPO 推理基石</text>
+<rect x="40" y="297" width="1120" height="37" rx="0" fill="#FFF5EB" stroke="#DEE0E3" stroke-width="1"/>
+<text x="52" y="320" font-size="13" fill="#1F2329" font-weight="bold">V4-Flash（V4-Pro 1.6T）</text>
+<text x="247" y="320" font-size="13" fill="#1F2329">284B / 13B</text>
+<text x="397" y="320" font-size="13" fill="#1F2329">CSA + HCA 混合压缩注意力</text>
+<text x="672" y="320" font-size="13" fill="#1F2329">百万窗 KV 为 V3.2 的 10%</text>
+<text x="917" y="320" font-size="13" fill="#1F2329">原生 1M；压缩注意力</text>
+<rect x="40" y="334" width="1120" height="58" rx="0" fill="#F0FBEF" stroke="#DEE0E3" stroke-width="1"/>
+<text x="52" y="357" font-size="13" fill="#1F2329" font-weight="bold">K3（对比 K2 1T）</text>
+<text x="247" y="357" font-size="13" fill="#1F2329">2.8T MoE</text>
+<text x="397" y="357" font-size="13" fill="#1F2329">69 层 KDA + 24 层门控 MLA +</text>
+<text x="397" y="378" font-size="13" fill="#1F2329">AttnRes</text>
+<text x="672" y="357" font-size="13" fill="#1F2329">27.0 KiB/tok + 207 MiB BF16</text>
+<text x="672" y="378" font-size="13" fill="#1F2329">态</text>
+<text x="917" y="357" font-size="13" fill="#1F2329">原生 1M；万亿 Agent 旗舰</text>
+<text x="40" y="424" font-size="15" fill="#1F2329" font-weight="bold">每词线性增长 KV 缓存阶梯对比（越短越省长窗 HBM，单位：KiB/tok）</text>
+<text x="258" y="459" font-size="14" fill="#1F2329" text-anchor="end">Qwen3-32B（纯 GQA）</text>
+<rect x="270" y="444" width="490" height="22" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="270" y="444" width="490" height="22" rx="4" fill="#8F959E" stroke="#8F959E" stroke-width="1"/>
+<text x="768" y="459" font-size="13" fill="#646A73">256 KiB/tok  纯 GQA 基线</text>
+<text x="258" y="492" font-size="14" fill="#1F2329" text-anchor="end">DeepSeek-V3（MLA）</text>
+<rect x="270" y="477" width="490" height="22" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="270" y="477" width="131" height="22" rx="4" fill="#3370FF" stroke="#3370FF" stroke-width="1"/>
+<text x="409" y="492" font-size="13" fill="#646A73">68.6 KiB/tok  潜向量矩阵吸收，免除 KV 展开</text>
+<text x="258" y="525" font-size="14" fill="#1F2329" text-anchor="end">Qwen3.8-27B（3:1 GDN）</text>
+<rect x="270" y="510" width="490" height="22" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="270" y="510" width="122" height="22" rx="4" fill="#3370FF" stroke="#3370FF" stroke-width="1"/>
+<text x="400" y="525" font-size="13" fill="#646A73">64 KiB/tok  直降 75%，配 144 MiB 定长态入单卡</text>
+<text x="258" y="558" font-size="14" fill="#1F2329" text-anchor="end">K3（3:1 KDA+MLA）</text>
+<rect x="270" y="543" width="490" height="22" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="270" y="543" width="52" height="22" rx="4" fill="#34C724" stroke="#34C724" stroke-width="1"/>
+<text x="330" y="558" font-size="13" fill="#646A73">27 KiB/tok  配 207 MiB 秩-1 擦除态</text>
+<rect x="40" y="585" width="1120" height="82" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="56" y="616" font-size="18" fill="#1F2329" font-weight="bold">2026 架构选型分水岭</text>
+<text x="56" y="646" font-size="15" fill="#646A73">算账新范式：稠密私有仓直选 54 GB（FP8 27 GB）的 Qwen3.8-27B；百万长窗与万亿云池则同算 MoE 全参底盘、GDN/KDA 定长槽与压缩注意力。</text>
+<text x="40" y="706" font-size="12" fill="#646A73">来源：各模型官方 config.json 与技术报告（见参考文献，2026 年 11 月核对）</text>
+</svg>

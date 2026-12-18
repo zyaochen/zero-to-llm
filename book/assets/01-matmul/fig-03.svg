@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 590" width="1200" height="590" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif'>
+<rect x="0" y="0" width="1200" height="590" rx="16" fill="#FAFBFD" stroke="#DEE0E3"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold">不缩放时，一个键拿走 79% 的注意力</text>
+<text x="40" y="92" font-size="14" fill="#646A73">上：十万对随机向量的点积标准差，随头宽按 √d 增长；下：头宽 128、1024 个键时 softmax 最大权重的均值</text>
+<text x="40" y="150" font-size="15" fill="#1F2329" font-weight="bold">点积标准差</text>
+<text x="178" y="186" font-size="14" fill="#1F2329" text-anchor="end">d = 64</text>
+<rect x="190" y="168" width="700" height="26" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="190" y="168" width="351" height="26" rx="4" fill="#FF8800" stroke="#FF8800" stroke-width="1"/>
+<text x="549" y="186" font-size="13" fill="#646A73">7.99  ≈ √64 = 8</text>
+<text x="178" y="228" font-size="14" fill="#1F2329" text-anchor="end">d = 128</text>
+<rect x="190" y="210" width="700" height="26" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="190" y="210" width="497" height="26" rx="4" fill="#FF8800" stroke="#FF8800" stroke-width="1"/>
+<text x="695" y="228" font-size="13" fill="#646A73">11.31  ≈ √128 = 11.31</text>
+<text x="178" y="270" font-size="14" fill="#1F2329" text-anchor="end">d = 256</text>
+<rect x="190" y="252" width="700" height="26" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="190" y="252" width="700" height="26" rx="4" fill="#FF8800" stroke="#FF8800" stroke-width="1"/>
+<text x="898" y="270" font-size="13" fill="#646A73">15.94  ≈ √256 = 16</text>
+<text x="178" y="312" font-size="14" fill="#1F2329" text-anchor="end">除以 √d 之后</text>
+<rect x="190" y="294" width="700" height="26" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="190" y="294" width="44" height="26" rx="4" fill="#34C724" stroke="#34C724" stroke-width="1"/>
+<text x="242" y="312" font-size="13" fill="#646A73">1.00  三种头宽都是 1.00</text>
+<text x="40" y="364" font-size="15" fill="#1F2329" font-weight="bold">softmax 最大权重（头宽 128，1024 个键）</text>
+<text x="178" y="400" font-size="14" fill="#1F2329" text-anchor="end">不缩放</text>
+<rect x="190" y="382" width="700" height="26" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="190" y="382" width="553" height="26" rx="4" fill="#FF8800" stroke="#FF8800" stroke-width="1"/>
+<text x="751" y="400" font-size="13" fill="#646A73">0.790  几乎只看一个键</text>
+<text x="178" y="442" font-size="14" fill="#1F2329" text-anchor="end">除以 √128</text>
+<rect x="190" y="424" width="700" height="26" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="190" y="424" width="12" height="26" rx="4" fill="#34C724" stroke="#34C724" stroke-width="1"/>
+<text x="210" y="442" font-size="13" fill="#646A73">0.017  权重分散开</text>
+<rect x="40" y="478" width="1120" height="49" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="56" y="507" font-size="15" fill="#1F2329">方差等于头宽，所以缩放因子取单个头宽的平方根，不取隐藏维。</text>
+<text x="40" y="566" font-size="12" fill="#646A73">来源：本篇第 2 章脚本输出（各分量独立、方差为 1 的模拟值）</text>
+</svg>

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" width="1200" height="520" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif'>
+<rect x="0" y="0" width="1200" height="520" rx="16" fill="#FAFBFD" stroke="#DEE0E3"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold">亲和路由破除轮询散落魔咒，间隔检查点打通混合架构跨轮复用</text>
+<text x="40" y="92" font-size="14" fill="#646A73">网关按前缀深度与队列水位联合路由；后端按注意力与线性状态形态差异化管理跨请求缓存</text>
+<rect x="40" y="130" width="546" height="100" rx="12" fill="#FFFFFF" stroke="#F98E8B" stroke-width="1"/>
+<text x="56" y="160" font-size="16" fill="#1F2329" font-weight="bold">反面病灶：8 副本无状态轮询 + 剥离跨轮 ＜think＞</text>
+<text x="56" y="188" font-size="13" fill="#646A73">Round-Robin 把同会话连续 8 轮均匀撒向 8 台物理孤岛，命中率跌剩 1/N = 12.5%</text>
+<text x="56" y="210" font-size="13" fill="#646A73">System 头塞秒级时间戳或网关误删历史 ＜think＞，令万词前缀与线性态当场断链失效</text>
+<rect x="614" y="130" width="546" height="100" rx="12" fill="#FFFFFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="630" y="160" font-size="16" fill="#1F2329" font-weight="bold">正面破局：Cache-Aware 亲和路由网关（联合打分）</text>
+<text x="630" y="188" font-size="13" fill="#646A73">维护各副本轻量近似前缀树，打分 j* = argmax(α·L_match/L_in − β·Q_j/Q_max)</text>
+<text x="630" y="210" font-size="13" fill="#646A73">队列空闲时精准粘滞吃满 78.4% 复用；单副本队列触顶时自动平滑溢出防热点</text>
+<polyline points="887,234 887,250 219,250 219,262" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="213,252 219,262 225,252" fill="#8F959E"/>
+<polyline points="887,234 887,250 600,250 600,262" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="594,252 600,262 606,252" fill="#8F959E"/>
+<polyline points="887,234 887,250 981,250 981,262" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="975,252 981,262 987,252" fill="#8F959E"/>
+<rect x="40" y="268" width="359" height="166" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="56" y="297" font-size="16" fill="#1F2329" font-weight="bold">Qwen3.8-27B 混合缓存规则</text>
+<text x="56" y="325" font-size="13" fill="#646A73">16 层 Gated GQA(64KiB/词)走标准分页基数树共享</text>
+<text x="56" y="347" font-size="13" fill="#646A73">48 层 GDN(144MiB 原地覆写态)按间隔与轮末打检</text>
+<text x="56" y="369" font-size="13" fill="#646A73">查点</text>
+<text x="56" y="391" font-size="13" fill="#646A73">必开 preserve_thinking=true 保跨轮前缀字节严格</text>
+<text x="56" y="413" font-size="13" fill="#646A73">续接</text>
+<rect x="421" y="268" width="359" height="188" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="437" y="297" font-size="16" fill="#1F2329" font-weight="bold">Kimi K3 稀疏树与二次准入</text>
+<text x="437" y="325" font-size="13" fill="#646A73">统一内存池两端对向分配 207MiB KDA 态与 27KiB</text>
+<text x="437" y="347" font-size="13" fill="#646A73">MLA 页</text>
+<text x="437" y="369" font-size="13" fill="#646A73">每隔 32K 词及句末存检查点，中间态靠 FlashKDA 快</text>
+<text x="437" y="391" font-size="13" fill="#646A73">进重演</text>
+<text x="437" y="413" font-size="13" fill="#646A73">叠 Marconi 二次命中才缓存策略，削减逾七成无效状</text>
+<text x="437" y="435" font-size="13" fill="#646A73">态快照</text>
+<rect x="801" y="268" width="359" height="122" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="817" y="297" font-size="16" fill="#1F2329" font-weight="bold">DeepSeek-V4 分池协同（推断）</text>
+<text x="817" y="325" font-size="13" fill="#646A73">CSA/HCA 压缩块与近期未压缩词分池存放</text>
+<text x="817" y="347" font-size="13" fill="#646A73">驱逐须跨池原子执行，分叉点校验各池状态对齐</text>
+<text x="817" y="369" font-size="13" fill="#646A73">具体池结构以官方实现为准</text>
+<text x="40" y="496" font-size="12" fill="#646A73">来源：SGLang RadixAttention &amp; HiCache；Marconi (MLSys 2026)；Qwen3.8-27B、Kimi K3 与 DeepSeek-V4 规范</text>
+</svg>

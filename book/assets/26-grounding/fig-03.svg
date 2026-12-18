@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 650" width="1200" height="650" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif'>
+<rect x="0" y="0" width="1200" height="650" rx="16" fill="#FAFBFD" stroke="#DEE0E3"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold">XML 证据信封焊死版本主键，U 型首尾重排砍掉七成张冠李戴</text>
+<text x="40" y="92" font-size="14" fill="#646A73">上方为不可变 XML 信封契约，中部为中腹迷失示意，下方给出保前缀缓存的三明治排位</text>
+<rect x="40" y="134" width="1120" height="100" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="56" y="164" font-size="16" fill="#1F2329" font-weight="bold">结构化 XML 证据信封：＜doc id="1" doc_id="pg_v32_timeout" version="v3.2" span="4120:4680" sha256="a9f37c1e90b2"＞</text>
+<text x="56" y="192" font-size="13" fill="#646A73">解耦铁律：模型解码只需吐短整数角标 [1]（仅 1～2 词元，杜绝抄错 12 位哈希与字节偏移），网关后台查字典 O(1) 还原完整溯源四元组</text>
+<text x="56" y="214" font-size="13" fill="#646A73">隔离红利：显式闭合标签 ＜/doc＞ 搭配 version="v3.2" 属性，物理切断相邻 v3.1 废弃切片在 GDN / KDA 卷积与状态更新中的跨块语义渗透</text>
+<rect x="40" y="256" width="1120" height="100" rx="12" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1"/>
+<text x="56" y="285" font-size="16" fill="#1F2329" font-weight="bold">中腹迷失（示意，不画具体百分比）</text>
+<text x="56" y="313" font-size="13" fill="#646A73">Liu et al. 在多文档问答上观察到：正解放在上下文首尾时采信率最高，放在中段时明显下滑，曲线呈 U 型</text>
+<text x="56" y="335" font-size="13" fill="#646A73">本篇据此把 Top-5 按 [Rank1, Rank3, Rank5, Rank4, Rank2] 交替排位，让最强两条证据占住首尾</text>
+<rect x="40" y="379" width="547" height="122" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="56" y="409" font-size="16" fill="#1F2329" font-weight="bold">U 型首尾交替重排：[Rank1, Rank3, Rank5, Rank4, Rank2]</text>
+<text x="56" y="437" font-size="13" fill="#646A73">机理：线性注意力层带遗忘衰减，中段证据更容易被冲淡</text>
+<text x="56" y="459" font-size="13" fill="#646A73">排位：最高分 Rank1 锁槽位 1，次高分 Rank2 锁槽位 5 紧贴用户提问</text>
+<text x="56" y="481" font-size="13" fill="#646A73">战果：跨版本张冠李戴从 99 条骤降至 28 条（砍掉 71.7%），G1 忠实度达 86.4%</text>
+<rect x="613" y="379" width="547" height="144" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="629" y="409" font-size="16" fill="#1F2329" font-weight="bold">前缀缓存保活铁律：静态契约置顶 + 动态信封后置</text>
+<text x="629" y="437" font-size="13" fill="#646A73">禁忌：把动态检索到的 ＜doc＞ 插在系统指令前面会 100% 击穿 RadixCache</text>
+<text x="629" y="459" font-size="13" fill="#646A73">定式：[固定 System 角色契约 + JSON 格式规范] -＞ [动态 Top-5 XML] -＞ [提</text>
+<text x="629" y="481" font-size="13" fill="#646A73">问 q]</text>
+<text x="629" y="503" font-size="13" fill="#646A73">收益：固定前缀 680 词元跨工单 100% 复用 KV，单卡 H100 预填充省 24 ms</text>
+<rect x="40" y="542" width="1120" height="49" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="56" y="571" font-size="15" fill="#1F2329">G1 破案小结：不改一行模型权重，靠 XML 属性硬隔离与 [R1,R3,R5,R4,R2] U 型排布，零时延代价即可将生成忠实度（假设读数）从 78.5% 推到 86.4%。</text>
+<text x="40" y="626" font-size="12" fill="#646A73">来源：Liu et al. Lost in the Middle (2024)；本篇读数为假设读数，示意方法</text>
+</svg>

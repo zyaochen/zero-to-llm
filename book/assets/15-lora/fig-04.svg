@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif'>
+<rect x="0" y="0" width="1200" height="630" rx="16" fill="#FAFBFD" stroke="#DEE0E3"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold">梯度检查点叠分块交叉熵，连破跨层激活与二十五万词表两道显存墙</text>
+<text x="40" y="92" font-size="14" fill="#646A73">混合模型 单卡训练显存峰值实算对账（1 GiB ≈ 1.074 GB；RTX 4090 上限 24 GiB，H100 上限 80 GiB）</text>
+<text x="40" y="146" font-size="15" fill="#1F2329" font-weight="bold">单卡显存峰值阶梯拆解（静态底盘 + 64 层留存激活 + 248,320 大词表头瞬态缓冲）</text>
+<text x="283" y="186" font-size="14" fill="#1F2329" text-anchor="end">4090 QLoRA 4K｜关检查点</text>
+<rect x="295" y="168" width="410" height="25" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="295" y="168" width="282" height="25" rx="4" fill="#F54A45" stroke="#F54A45" stroke-width="1"/>
+<text x="585" y="186" font-size="13" fill="#646A73">67.3 GiB  [OOM ＞ 24 GiB] 64 层未重算激活</text>
+<text x="283" y="224" font-size="14" fill="#1F2329" text-anchor="end">4090 QLoRA 4K｜仅开检查点</text>
+<rect x="295" y="207" width="410" height="25" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="295" y="207" width="104" height="25" rx="4" fill="#FF8800" stroke="#FF8800" stroke-width="1"/>
+<text x="407" y="224" font-size="13" fill="#646A73">24.8 GiB  [OOM ＞ 24 GiB] 词表双份 Logits + 反量化冲高 8.6 GB</text>
+<text x="283" y="264" font-size="14" fill="#1F2329" text-anchor="end">4090 QLoRA 4K｜+ 分块融合 CE</text>
+<rect x="295" y="246" width="410" height="25" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="295" y="246" width="81" height="25" rx="4" fill="#34C724" stroke="#34C724" stroke-width="1"/>
+<text x="384" y="264" font-size="13" fill="#646A73">19.4 GiB  [PASS ＜ 24 GiB] 峰值 20.8 GB，净留 4.6 GiB 安全垫</text>
+<text x="283" y="302" font-size="14" fill="#1F2329" text-anchor="end">H100 BF16 16K｜关检查点</text>
+<rect x="295" y="285" width="410" height="25" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="295" y="285" width="398" height="25" rx="4" fill="#F54A45" stroke="#F54A45" stroke-width="1"/>
+<text x="701" y="302" font-size="13" fill="#646A73">95.0 GiB  [实算 254.7 GiB 截断显示] 16K 未重算激活</text>
+<text x="283" y="342" font-size="14" fill="#1F2329" text-anchor="end">H100 BF16 16K｜仅开检查点</text>
+<rect x="295" y="324" width="410" height="25" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="295" y="324" width="355" height="25" rx="4" fill="#FF8800" stroke="#FF8800" stroke-width="1"/>
+<text x="658" y="342" font-size="13" fill="#646A73">84.7 GiB  [OOM ＞ 80 GiB] 24.8 万词表瞬态冲高 24.4 GB 压垮红线</text>
+<text x="283" y="380" font-size="14" fill="#1F2329" text-anchor="end">H100 BF16 16K｜+ 分块融合 CE</text>
+<rect x="295" y="363" width="410" height="25" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="295" y="363" width="271" height="25" rx="4" fill="#34C724" stroke="#34C724" stroke-width="1"/>
+<text x="574" y="380" font-size="13" fill="#646A73">64.8 GiB  [PASS ＜ 80 GiB] 峰值 20.8 GB，净留 15.2 GiB 安全垫</text>
+<line x1="630" y1="160" x2="630" y2="396" stroke="#F98E8B" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="630" y="154" font-size="12" fill="#D83931" text-anchor="middle">H100 物理上限 80 GiB</text>
+<rect x="40" y="420" width="548" height="144" rx="12" fill="#FEF1F1" stroke="#F98E8B" stroke-width="1"/>
+<circle cx="69" cy="444" r="13" fill="#FEF1F1" stroke="#F98E8B" stroke-width="1.5"/>
+<text x="69" y="449" font-size="13" fill="#D83931" font-weight="bold" text-anchor="middle">1</text>
+<text x="88" y="450" font-size="16" fill="#1F2329" font-weight="bold">刺客一：冻结主干 W0 为何省不掉半点前向激活 X？</text>
+<text x="56" y="478" font-size="13" fill="#646A73">反向链式法则铁律：∇X = G·W0 + (α/r)G·B·A，误差必须穿过 W0 传回第 1 层</text>
+<text x="56" y="500" font-size="13" fill="#646A73">每层算 ∇A = (α/r)(GB)^T X 及 SwiGLU / RMSNorm 求导均强依赖前向输入 X</text>
+<text x="56" y="522" font-size="13" fill="#646A73">解药：开 gradient_checkpointing + enable_input_require_grads() 仅存层</text>
+<text x="56" y="544" font-size="13" fill="#646A73">边界</text>
+<rect x="612" y="420" width="548" height="122" rx="12" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1"/>
+<circle cx="641" cy="444" r="13" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1.5"/>
+<text x="641" y="449" font-size="13" fill="#D46B08" font-weight="bold" text-anchor="middle">2</text>
+<text x="660" y="450" font-size="16" fill="#1F2329" font-weight="bold">刺客二：Qwen3.8 的 248,320 大词表如何制造最后一击？</text>
+<text x="628" y="478" font-size="13" fill="#646A73">朴素实现物化 BF16 (2B) 与 FP32 (4B) 双份 Logits，每词元瞬态吃掉 1.49 MB</text>
+<text x="628" y="500" font-size="13" fill="#646A73">4K 序列瞬态冲高 6.10 GB（卡爆 4090），16K 序列冲高 24.41 GB（卡爆 H100）</text>
+<text x="628" y="522" font-size="13" fill="#646A73">解药：接入分块融合交叉熵（按 256 词切片在线归约），词表缓冲压进 0.25 GB</text>
+<text x="40" y="606" font-size="12" fill="#646A73">来源：本篇第 3 章显存对账脚本；Dettmers QLoRA (2023)；Chen 梯度检查点 (2016)；ZTL-04 分块交叉熵</text>
+</svg>

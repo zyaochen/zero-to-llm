@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="1200" height="600" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif'>
+<rect x="0" y="0" width="1200" height="600" rx="16" fill="#FAFBFD" stroke="#DEE0E3"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold">按任务可验证性与混合缓存结构分档，锁定 DPO 打底加 GRPO 攻坚总账</text>
+<text x="40" y="92" font-size="14" fill="#646A73">ZTL-13 收官选型总账：覆盖 稠密混合 27B、推理旗舰 与 万亿稀疏 K2/K3 的后训练流水线及 8×H100 账单</text>
+<rect x="40" y="136" width="1120" height="41" rx="0" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="52" y="161" font-size="13" fill="#1F2329" font-weight="bold">代表谱系与缓存底盘</text>
+<text x="267" y="161" font-size="13" fill="#1F2329" font-weight="bold">后训练目标场景</text>
+<text x="452" y="161" font-size="13" fill="#1F2329" font-weight="bold">优选算法与引擎配方</text>
+<text x="702" y="161" font-size="13" fill="#1F2329" font-weight="bold">显存与步时硬账单</text>
+<text x="967" y="161" font-size="13" fill="#1F2329" font-weight="bold">上线必守熔断门禁</text>
+<rect x="40" y="177" width="1120" height="58" rx="0" fill="#F0F4FF" stroke="#DEE0E3" stroke-width="1"/>
+<text x="52" y="200" font-size="13" fill="#1F2329" font-weight="bold">稠密混合 27B 稠密混合
+(48</text>
+<text x="52" y="221" font-size="13" fill="#1F2329" font-weight="bold">GDN + 16 GQA 64KiB/tok)</text>
+<text x="267" y="200" font-size="13" fill="#1F2329">阶段一：通用对话语气
+与</text>
+<text x="267" y="221" font-size="13" fill="#1F2329">安全价值观对齐</text>
+<text x="452" y="200" font-size="13" fill="#1F2329">离线 DPO（预缓存 ref 对数概率 +</text>
+<text x="452" y="221" font-size="13" fill="#1F2329">长度监控）</text>
+<text x="702" y="200" font-size="13" fill="#1F2329">8×H100 静态 54.0 GB，峰值 64.2 GB；</text>
+<text x="702" y="221" font-size="13" fill="#1F2329">零解码无额外耗时</text>
+<text x="967" y="200" font-size="13" fill="#1F2329">监控 ln π_θ(y_w) 防双降</text>
+<text x="967" y="221" font-size="13" fill="#1F2329">平均词长漂移 ＜ 15%</text>
+<rect x="40" y="235" width="1120" height="58" rx="0" fill="#F0FBEF" stroke="#DEE0E3" stroke-width="1"/>
+<text x="52" y="258" font-size="13" fill="#1F2329" font-weight="bold">稠密混合 27B 思考模式
+(T=</text>
+<text x="52" y="279" font-size="13" fill="#1F2329" font-weight="bold">1.0, top_p=0.95, k=20)</text>
+<text x="267" y="258" font-size="13" fill="#1F2329">阶段二：竞赛数理、代码修</text>
+<text x="267" y="279" font-size="13" fill="#1F2329">复与弹性思考档位</text>
+<text x="452" y="258" font-size="13" fill="#1F2329">共置 SGLang 睡眠唤醒 GRPO (G=8)</text>
+<text x="452" y="279" font-size="13" fill="#1F2329">+ 规则验证器</text>
+<text x="702" y="258" font-size="13" fill="#1F2329">睡眠卸载优化器；KV+GDN 仅 2.01 GB，</text>
+<text x="702" y="279" font-size="13" fill="#1F2329">峰值 66.4 GB</text>
+<text x="967" y="258" font-size="13" fill="#1F2329">k3 逐词 KL ＜ 0.05
+过滤组</text>
+<text x="967" y="279" font-size="13" fill="#1F2329">内零方差死样本</text>
+<rect x="40" y="293" width="1120" height="79" rx="0" fill="#FFF5EB" stroke="#DEE0E3" stroke-width="1"/>
+<text x="52" y="316" font-size="13" fill="#1F2329" font-weight="bold">推理旗舰 稀疏潜空间
+(</text>
+<text x="52" y="337" font-size="13" fill="#1F2329" font-weight="bold">671B/37B, MLA 68.6KiB/tok</text>
+<text x="52" y="358" font-size="13" fill="#1F2329" font-weight="bold">)</text>
+<text x="267" y="316" font-size="13" fill="#1F2329">跨万步长链推理涌现
+与自</text>
+<text x="267" y="337" font-size="13" fill="#1F2329">我反思纠错</text>
+<text x="452" y="316" font-size="13" fill="#1F2329">多阶段大规模在线 GRPO
++ 零神经 RM</text>
+<text x="452" y="337" font-size="13" fill="#1F2329">规则判分</text>
+<text x="702" y="316" font-size="13" fill="#1F2329">砍掉 10.74 TB Critic；MLA 压低长</text>
+<text x="702" y="337" font-size="13" fill="#1F2329">思维链采样带宽，结合偏好退火收口可</text>
+<text x="702" y="358" font-size="13" fill="#1F2329">读性</text>
+<text x="967" y="316" font-size="13" fill="#1F2329">Miles FP8 契约 + R3 重放</text>
+<text x="967" y="337" font-size="13" fill="#1F2329">训推漂移 ＜ 0.03 nats</text>
+<rect x="40" y="372" width="1120" height="58" rx="0" fill="#F5F6F7" stroke="#DEE0E3" stroke-width="1"/>
+<text x="52" y="395" font-size="13" fill="#1F2329" font-weight="bold">万亿稀疏 万亿 MoE
+(K3 2.8T</text>
+<text x="52" y="416" font-size="13" fill="#1F2329" font-weight="bold">: 69 KDA + 24 MLA)</text>
+<text x="267" y="395" font-size="13" fill="#1F2329">百万上下文多步工具调用</text>
+<text x="267" y="416" font-size="13" fill="#1F2329">与开放域偏好对齐</text>
+<text x="452" y="395" font-size="13" fill="#1F2329">合成轨迹 SFT + 离线 DPO 控风格 +</text>
+<text x="452" y="416" font-size="13" fill="#1F2329">沙箱在线 RL</text>
+<text x="702" y="395" font-size="13" fill="#1F2329">离线 DPO 免万亿在线空转；K3 在线采</text>
+<text x="702" y="416" font-size="13" fill="#1F2329">样显著提速</text>
+<text x="967" y="395" font-size="13" fill="#1F2329">沙箱幂等超时熔断
+异步采样必</text>
+<text x="967" y="416" font-size="13" fill="#1F2329">开 TIS 修正</text>
+<rect x="40" y="452" width="1120" height="82" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="56" y="483" font-size="18" fill="#1F2329" font-weight="bold">后训练选型铁律</text>
+<text x="56" y="513" font-size="15" fill="#646A73">L4 开篇总诀：主观偏好靠离线 DPO 消 Z(x) 省卡时；可验证推理靠在线 GRPO 砍 Critic 破上限；起点模型 π_ref 必先过 ZTL-14 严苛掩码 SFT。</text>
+<text x="40" y="576" font-size="12" fill="#646A73">来源：综合本篇公式与 稠密混合 27B、推理旗舰、万亿稀疏 K2/K3、Miles v0.1 规格（单机 8×H100 80GiB 口径）</text>
+</svg>

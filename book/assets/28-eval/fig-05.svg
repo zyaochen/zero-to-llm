@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 580" width="1200" height="580" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif'>
+<rect x="0" y="0" width="1200" height="580" rx="16" fill="#FAFBFD" stroke="#DEE0E3"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold">三级 CI 评测流水线在 6 分钟内以 $0.85 守住发版红线</text>
+<text x="40" y="92" font-size="14" fill="#646A73">分层门禁时序与单向回流闭环：高频 PR 秒级跑确定性冒烟，发版前跑 600 题配对门禁，线上难例脱敏隔离升版</text>
+<text x="183" y="161" font-size="14" fill="#1F2329" text-anchor="end">L1 PR 冒烟门禁</text>
+<rect x="195" y="138" width="965" height="36" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="195" y="141" width="129" height="30" rx="4" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="259" y="161" font-size="12" fill="#2EA121" text-anchor="middle">60题红线契约</text>
+<text x="183" y="213" font-size="14" fill="#1F2329" text-anchor="end">L2 发版配对门禁</text>
+<rect x="195" y="190" width="965" height="36" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="195" y="193" width="418" height="30" rx="4" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="404" y="213" font-size="12" fill="#245BDB" text-anchor="middle">600题并发推理(avg@4思考题)</text>
+<rect x="613" y="193" width="418" height="30" rx="4" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="822" y="213" font-size="12" fill="#245BDB" text-anchor="middle">双向异构裁判+前缀缓存</text>
+<rect x="1031" y="193" width="129" height="30" rx="4" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="1096" y="213" font-size="12" fill="#2EA121" text-anchor="middle">RG校准+配对检验</text>
+<text x="183" y="265" font-size="14" fill="#1F2329" text-anchor="end">L3 难例回流审计</text>
+<rect x="195" y="242" width="965" height="36" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="275" y="245" width="322" height="30" rx="4" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1"/>
+<text x="436" y="265" font-size="12" fill="#D46B08" text-anchor="middle">负向与拦截工单PII脱敏</text>
+<rect x="597" y="245" width="322" height="30" rx="4" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1"/>
+<text x="758" y="265" font-size="12" fill="#D46B08" text-anchor="middle">SRE盲标+MinHash防泄漏</text>
+<rect x="919" y="245" width="241" height="30" rx="4" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="1039" y="265" font-size="12" fill="#245BDB" text-anchor="middle">双周冻结v3.1</text>
+<line x1="195" y1="134" x2="195" y2="282" stroke="#DEE0E3" stroke-width="1" stroke-dasharray="6 4"/>
+<text x="195" y="300" font-size="12" fill="#646A73" text-anchor="middle">0 min</text>
+<line x1="356" y1="134" x2="356" y2="282" stroke="#DEE0E3" stroke-width="1" stroke-dasharray="6 4"/>
+<text x="356" y="300" font-size="12" fill="#646A73" text-anchor="middle">1 min</text>
+<line x1="517" y1="134" x2="517" y2="282" stroke="#DEE0E3" stroke-width="1" stroke-dasharray="6 4"/>
+<text x="517" y="300" font-size="12" fill="#646A73" text-anchor="middle">2 min</text>
+<line x1="678" y1="134" x2="678" y2="282" stroke="#DEE0E3" stroke-width="1" stroke-dasharray="6 4"/>
+<text x="678" y="300" font-size="12" fill="#646A73" text-anchor="middle">3 min</text>
+<line x1="838" y1="134" x2="838" y2="282" stroke="#DEE0E3" stroke-width="1" stroke-dasharray="6 4"/>
+<text x="838" y="300" font-size="12" fill="#646A73" text-anchor="middle">4 min</text>
+<line x1="999" y1="134" x2="999" y2="282" stroke="#DEE0E3" stroke-width="1" stroke-dasharray="6 4"/>
+<text x="999" y="300" font-size="12" fill="#646A73" text-anchor="middle">5 min</text>
+<line x1="1160" y1="134" x2="1160" y2="282" stroke="#DEE0E3" stroke-width="1" stroke-dasharray="6 4"/>
+<text x="1160" y="300" font-size="12" fill="#646A73" text-anchor="middle">6 min</text>
+<rect x="40" y="330" width="359" height="122" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="56" y="360" font-size="16" fill="#1F2329" font-weight="bold">L1：每次提交秒级阻断（$0）</text>
+<text x="56" y="388" font-size="13" fill="#646A73">精选 60 道资金幂等红线与 JSON 契约题</text>
+<text x="56" y="410" font-size="13" fill="#646A73">纯 AST 语法与规则断言，42 秒内出结果</text>
+<text x="56" y="432" font-size="13" fill="#646A73">错 1 题即红灯阻断合并，零外部裁判开销</text>
+<rect x="421" y="330" width="359" height="122" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="437" y="360" font-size="16" fill="#1F2329" font-weight="bold">L2：每日与发版全量裁决（$0.85）</text>
+<text x="437" y="388" font-size="13" fill="#646A73">跑满 600 道 SHA-256 冻结集与四级中间指标</text>
+<text x="437" y="410" font-size="13" fill="#646A73">强制核验配对 p＜0.01 且红线桶零逆向退化</text>
+<text x="437" y="432" font-size="13" fill="#646A73">修复路由特征后实测 +4.8pt（p=0.0002）放行</text>
+<rect x="801" y="330" width="359" height="122" rx="12" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1"/>
+<text x="817" y="360" font-size="16" fill="#1F2329" font-weight="bold">L3：单向防自噬回流铁律</text>
+<text x="817" y="388" font-size="13" fill="#646A73">收集点踩单、升级失败单与高危网关挂起单</text>
+<text x="817" y="410" font-size="13" fill="#646A73">先入评测候选池经 MinHash 隔离审查再升版</text>
+<text x="817" y="432" font-size="13" fill="#646A73">严禁未核验原始日志直接喂回微调集自循环污染</text>
+<rect x="40" y="472" width="1120" height="49" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="56" y="500" font-size="15" fill="#1F2329">流水线纪律：线上回流样本走“线上异常 -＞ 脱敏复核 -＞ 新版冻结评测集”单向通道，永远与训练微调池物理隔离。</text>
+<text x="40" y="556" font-size="12" fill="#646A73">来源：支付排障网关 CI/CD 实测账单（Qwen3.8-27B 本地单卡 + DeepSeek-V4 / Kimi K3 前缀缓存盲评）</text>
+</svg>

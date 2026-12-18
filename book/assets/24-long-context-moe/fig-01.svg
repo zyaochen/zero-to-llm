@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 510" width="1200" height="510" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif'>
+<rect x="0" y="0" width="1200" height="510" rx="16" fill="#FAFBFD" stroke="#DEE0E3"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold">一本参数账拆成四本，日流量决定自建还是调 API</text>
+<text x="40" y="92" font-size="14" fill="#646A73">以「每天十万次 200K～1M 代码仓多轮追问」为案例，五章依次算清四本账</text>
+<rect x="40" y="140" width="210" height="100" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<circle cx="69" cy="164" r="13" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1.5"/>
+<text x="69" y="169" font-size="13" fill="#245BDB" font-weight="bold" text-anchor="middle">1</text>
+<text x="88" y="170" font-size="16" fill="#1F2329" font-weight="bold">双参账本</text>
+<text x="56" y="198" font-size="13" fill="#646A73">算力看激活参数，B = 64 时</text>
+<text x="56" y="220" font-size="13" fill="#646A73">读权重看总参数</text>
+<polyline points="256,190 262,190" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="252,184 262,190 252,196" fill="#8F959E"/>
+<rect x="268" y="140" width="210" height="100" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<circle cx="297" cy="164" r="13" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1.5"/>
+<text x="297" y="169" font-size="13" fill="#245BDB" font-weight="bold" text-anchor="middle">2</text>
+<text x="316" y="170" font-size="16" fill="#1F2329" font-weight="bold">集群骨架</text>
+<text x="284" y="198" font-size="13" fill="#646A73">注意力走数据并行，专家走</text>
+<text x="284" y="220" font-size="13" fill="#646A73">Wide-EP</text>
+<polyline points="483,190 489,190" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="479,184 489,190 479,196" fill="#8F959E"/>
+<rect x="495" y="140" width="210" height="100" rx="12" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1"/>
+<circle cx="524" cy="164" r="13" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1.5"/>
+<text x="524" y="169" font-size="13" fill="#D46B08" font-weight="bold" text-anchor="middle">3</text>
+<text x="543" y="170" font-size="16" fill="#1F2329" font-weight="bold">百万上下文</text>
+<text x="511" y="198" font-size="13" fill="#646A73">架构压缩缓存，系统三级卸载</text>
+<polyline points="711,190 717,190" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="707,184 717,190 707,196" fill="#8F959E"/>
+<rect x="723" y="140" width="210" height="100" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<circle cx="752" cy="164" r="13" fill="#E4FAE1" stroke="#8EE085" stroke-width="1.5"/>
+<text x="752" y="169" font-size="13" fill="#2EA121" font-weight="bold" text-anchor="middle">4</text>
+<text x="771" y="170" font-size="16" fill="#1F2329" font-weight="bold">定价与盈亏</text>
+<text x="739" y="198" font-size="13" fill="#646A73">日流量约 1,600 与 25,600</text>
+<text x="739" y="220" font-size="13" fill="#646A73">会话两道线</text>
+<polyline points="938,190 944,190" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="934,184 944,190 934,196" fill="#8F959E"/>
+<rect x="950" y="140" width="210" height="100" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<circle cx="979" cy="164" r="13" fill="#E4FAE1" stroke="#8EE085" stroke-width="1.5"/>
+<text x="979" y="169" font-size="13" fill="#2EA121" font-weight="bold" text-anchor="middle">5</text>
+<text x="998" y="170" font-size="16" fill="#1F2329" font-weight="bold">总账与清单</text>
+<text x="966" y="198" font-size="13" fill="#646A73">8 项上线核对与 5 道自测</text>
+<rect x="40" y="280" width="359" height="100" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="56" y="309" font-size="16" fill="#1F2329" font-weight="bold">27B 稠密混合（Qwen3.8-27B）</text>
+<text x="56" y="337" font-size="13" fill="#646A73">FP8 权重 27 GB，任何并发都只读这 27 GB</text>
+<text x="56" y="359" font-size="13" fill="#646A73">1M 缓存 65.5 GB（BF16）</text>
+<rect x="421" y="280" width="359" height="100" rx="12" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1"/>
+<text x="437" y="309" font-size="16" fill="#1F2329" font-weight="bold">细粒度 MoE（DeepSeek-V3）</text>
+<text x="437" y="337" font-size="13" fill="#646A73">671B 总参、37B 激活</text>
+<text x="437" y="359" font-size="13" fill="#646A73">B = 64 时每步读 585.2 GB 权重</text>
+<rect x="801" y="280" width="359" height="100" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="817" y="309" font-size="16" fill="#1F2329" font-weight="bold">超大 MoE（Kimi K3）</text>
+<text x="817" y="337" font-size="13" fill="#646A73">2.8T 总参、104B 激活</text>
+<text x="817" y="359" font-size="13" fill="#646A73">1M 缓存 27.6 GB（24 层 MLA）</text>
+<rect x="40" y="401" width="1120" height="49" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="56" y="430" font-size="15" fill="#1F2329">中低并发的私有部署，固定 27 GB 底盘的稠密模型更省；千级并发时，MoE 才能把总权重的搬运摊薄。</text>
+<text x="40" y="486" font-size="12" fill="#646A73">来源：本篇各章脚本输出与各模型官方 config.json；推算值已在正文标注</text>
+</svg>

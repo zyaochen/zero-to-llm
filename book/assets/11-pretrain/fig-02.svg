@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 650" width="1200" height="650" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif'>
+<rect x="0" y="0" width="1200" height="650" rx="16" fill="#FAFBFD" stroke="#DEE0E3"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold">五级提纯漏斗滤除逾九成噪声，末段退火重配高密数理与代码语料</text>
+<text x="40" y="92" font-size="14" fill="#646A73">上排展示原始爬虫快照至净身入库的词元留存率；下排对照三大前沿模型共用的两阶段配比跃迁</text>
+<text x="233" y="167" font-size="14" fill="#1F2329" text-anchor="end">原始爬虫快照</text>
+<rect x="245" y="150" width="437" height="24" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="245" y="150" width="437" height="24" rx="4" fill="#8F959E" stroke="#8F959E" stroke-width="1"/>
+<text x="690" y="167" font-size="13" fill="#646A73">100%  100% WARC 原始网页（混杂 HTML 标签、广告导航与模板）</text>
+<text x="233" y="205" font-size="14" fill="#1F2329" text-anchor="end">1. 正文抽取与语种</text>
+<rect x="245" y="188" width="437" height="24" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="245" y="188" width="201" height="24" rx="4" fill="#3370FF" stroke="#3370FF" stroke-width="1"/>
+<text x="454" y="205" font-size="13" fill="#646A73">46%  留存 46.0%（Trafilatura 剥壳 + fastText ≥ 0.65 + PII 脱敏）</text>
+<text x="233" y="243" font-size="14" fill="#1F2329" text-anchor="end">2. 启发式规则过滤</text>
+<rect x="245" y="226" width="437" height="24" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="245" y="226" width="135" height="24" rx="4" fill="#3370FF" stroke="#3370FF" stroke-width="1"/>
+<text x="388" y="243" font-size="13" fill="#646A73">31%  留存 31.0%（剔除＜50 词残片、乱码行与篇内 3-gram 重复＞20%）</text>
+<text x="233" y="281" font-size="14" fill="#1F2329" text-anchor="end">3. MinHash-LSH 去重</text>
+<rect x="245" y="264" width="437" height="24" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="245" y="264" width="63" height="24" rx="4" fill="#FF8800" stroke="#FF8800" stroke-width="1"/>
+<text x="316" y="281" font-size="13" fill="#646A73">14.5%  留存 14.5%（5-gram 签名 b=16, r=8，捕获 94.7% 近似转载页）</text>
+<text x="233" y="319" font-size="14" fill="#1F2329" text-anchor="end">4. 质量分类器打分</text>
+<rect x="245" y="302" width="437" height="24" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="245" y="302" width="37" height="24" rx="4" fill="#34C724" stroke="#34C724" stroke-width="1"/>
+<text x="290" y="319" font-size="13" fill="#646A73">8.4%  留存 8.4%（教育与逻辑严密度分类器分层抽样优选）</text>
+<text x="233" y="357" font-size="14" fill="#1F2329" text-anchor="end">5. 评测集 N-gram 去污</text>
+<rect x="245" y="340" width="437" height="24" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="245" y="340" width="36" height="24" rx="4" fill="#34C724" stroke="#34C724" stroke-width="1"/>
+<text x="289" y="357" font-size="13" fill="#646A73">8.2%  入库 8.2%（13-gram 倒排索引净身，严防 MMLU/GSM8K 刷榜）</text>
+<rect x="40" y="394" width="542" height="122" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="56" y="424" font-size="16" fill="#1F2329" font-weight="bold">第一阶段：稳定巡航期（前 85%～90% 训练词元）</text>
+<text x="56" y="452" font-size="13" fill="#646A73">典型配比：多语言精选网页 65% + 开源代码 20% + 数理科学 10% + 百科书籍 5%</text>
+<text x="56" y="474" font-size="13" fill="#646A73">核心职责：铺开广覆盖世界常识、跨语种语法骨架与长程事实共现分布</text>
+<text x="56" y="496" font-size="13" fill="#646A73">过拟合红线：稀缺高质小语料重播严格受控（≤ 2～3 轮），拒绝早期死记硬背</text>
+<rect x="618" y="394" width="542" height="122" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="634" y="424" font-size="16" fill="#1F2329" font-weight="bold">第二阶段：末段退火冲刺期（后 10%～15% 训练词元）</text>
+<text x="634" y="452" font-size="13" fill="#646A73">退火期配比：压低普通网页占比，抬高代码、数学与合成长链推理数据</text>
+<text x="634" y="474" font-size="13" fill="#646A73">核心职责：趁学习率向零收窄，引导权重落入高逻辑严密度与长程推理收敛盆地</text>
+<text x="634" y="496" font-size="13" fill="#646A73">工业实证：DeepSeek-V3 等主流模型靠末段退火重配显著拉升数理代码基准分</text>
+<polyline points="588,450 612,450" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="602,444 612,450 602,456" fill="#8F959E"/>
+<rect x="40" y="536" width="1120" height="49" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="56" y="564" font-size="15" fill="#1F2329">第一性结论：用廉价 CPU 集群筛掉 91.8% 脏冗余字节，换来昂贵 GPU 集群每一秒都在吸收无污染高信息密度词元，这是回报率最高的预训练投资。</text>
+<text x="40" y="626" font-size="12" fill="#646A73">来源：留存率为示意比例，未逐项核实；RefinedWeb (2023)、FineWeb-Edu (2024)、DCLM (2024) 及 DeepSeek-V3 / Qwen3.8 / Kimi K2 配比策略</text>
+</svg>

@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="1200" height="600" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif'>
+<rect x="0" y="0" width="1200" height="600" rx="16" fill="#FAFBFD" stroke="#DEE0E3"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold">以双红线有效吞吐统领全栈改造，把裸跑脚本炼成低成本词元工厂</text>
+<text x="40" y="92" font-size="14" fill="#646A73">围绕日均百亿词研发编程助手集群一案到底，锚定 2026 三大前沿架构打通生产推理五章破案链</text>
+<rect x="40" y="130" width="357" height="144" rx="12" fill="#FFFFFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="56" y="160" font-size="16" fill="#1F2329" font-weight="bold">Qwen3.8-27B（单卡与混合旗舰）</text>
+<text x="56" y="188" font-size="13" fill="#646A73">FP8 约 27GB 装入单张 5090；H100 留 31GB 跑</text>
+<text x="56" y="210" font-size="13" fill="#646A73">长窗</text>
+<text x="56" y="232" font-size="13" fill="#646A73">48层GDN定长态(144MiB)+16层GQA(64KiB/词)</text>
+<text x="56" y="254" font-size="13" fill="#646A73">跨轮 preserve_thinking 配间隔检查点不断链复用</text>
+<rect x="421" y="130" width="357" height="122" rx="12" fill="#FFFFFF" stroke="#FFBA6B" stroke-width="1"/>
+<text x="437" y="160" font-size="16" fill="#1F2329" font-weight="bold">DeepSeek-V3 / V4（潜压缩到混合压缩）</text>
+<text x="437" y="188" font-size="13" fill="#646A73">V3 MLA 潜向量，FP8 每词 34.3KiB</text>
+<text x="437" y="210" font-size="13" fill="#646A73">V4 混合 CSA/HCA，百万窗 KV 为 V3.2 的 10%</text>
+<text x="437" y="232" font-size="13" fill="#646A73">压缩块与近期词分池，跨池原子驱逐</text>
+<rect x="803" y="130" width="357" height="122" rx="12" fill="#FFFFFF" stroke="#8EE085" stroke-width="1"/>
+<text x="819" y="160" font-size="16" fill="#1F2329" font-weight="bold">Kimi K3（2.8T 混合线性巨兽）</text>
+<text x="819" y="188" font-size="13" fill="#646A73">KDA 定长态(207MiB) + MLA(27KiB/词) 混合堆叠</text>
+<text x="819" y="210" font-size="13" fill="#646A73">Block AttnRes 跨深度路由稳住百层信号</text>
+<text x="819" y="232" font-size="13" fill="#646A73">稀疏基数树叠 Marconi 二次命中准入省七成状态槽</text>
+<polyline points="219,278 219,296" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="213,286 219,296 225,286" fill="#8F959E"/>
+<polyline points="600,278 600,296" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="594,286 600,296 606,286" fill="#8F959E"/>
+<polyline points="981,278 981,296" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="975,286 981,296 987,286" fill="#8F959E"/>
+<rect x="40" y="302" width="265" height="122" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<circle cx="69" cy="325" r="13" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1.5"/>
+<text x="69" y="330" font-size="13" fill="#245BDB" font-weight="bold" text-anchor="middle">1</text>
+<text x="88" y="331" font-size="16" fill="#1F2329" font-weight="bold">第1章 立Goodput标尺</text>
+<text x="56" y="359" font-size="13" fill="#646A73">立目标/算上限：破除98%压榨幻象，锁</text>
+<text x="56" y="381" font-size="13" fill="#646A73">死80%排队拐点｜悬念：Pod第60s遭强</text>
+<text x="56" y="403" font-size="13" fill="#646A73">杀死循环</text>
+<polyline points="311,362 319,362" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="309,356 319,362 309,368" fill="#8F959E"/>
+<rect x="325" y="302" width="265" height="122" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<circle cx="354" cy="325" r="13" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1.5"/>
+<text x="354" y="330" font-size="13" fill="#245BDB" font-weight="bold" text-anchor="middle">2</text>
+<text x="373" y="331" font-size="16" fill="#1F2329" font-weight="bold">第2章 焊生命周期护栏</text>
+<text x="341" y="359" font-size="13" fill="#646A73">三探针解耦救活140s冷启动；断连即回</text>
+<text x="341" y="381" font-size="13" fill="#646A73">收+429防雪崩｜悬念：8副本缓存命中跌</text>
+<text x="341" y="403" font-size="13" fill="#646A73">剩12.5%</text>
+<polyline points="596,362 604,362" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="594,356 604,362 594,368" fill="#8F959E"/>
+<rect x="610" y="302" width="265" height="122" rx="12" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1"/>
+<circle cx="639" cy="325" r="13" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1.5"/>
+<text x="639" y="330" font-size="13" fill="#D46B08" font-weight="bold" text-anchor="middle">3</text>
+<text x="658" y="331" font-size="16" fill="#1F2329" font-weight="bold">第3章 拉回八成命中率</text>
+<text x="626" y="359" font-size="13" fill="#646A73">找瓶颈：亲和路由破1/N散落；GDN/KDA</text>
+<text x="626" y="381" font-size="13" fill="#646A73">间隔检查点与V4分池协同｜悬念：同卡</text>
+<text x="626" y="403" font-size="13" fill="#646A73">混跑互抢</text>
+<polyline points="881,362 889,362" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="879,356 889,362 879,368" fill="#8F959E"/>
+<rect x="895" y="302" width="265" height="122" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<circle cx="924" cy="325" r="13" fill="#E4FAE1" stroke="#8EE085" stroke-width="1.5"/>
+<text x="924" y="330" font-size="13" fill="#2EA121" font-weight="bold" text-anchor="middle">4</text>
+<text x="943" y="331" font-size="16" fill="#1F2329" font-weight="bold">第4章 PD分离与算单价</text>
+<text x="911" y="359" font-size="13" fill="#646A73">测实际/做取舍：3P5D物理拆池经RDMA</text>
+<text x="911" y="381" font-size="13" fill="#646A73">飞渡；计入潮汐因子把总词成本压至</text>
+<text x="911" y="403" font-size="13" fill="#646A73">0.36元/百万词</text>
+<polyline points="600,427 600,445" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="594,435 600,445 606,435" fill="#8F959E"/>
+<rect x="40" y="451" width="1120" height="82" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<circle cx="69" cy="476" r="13" fill="#E4FAE1" stroke="#8EE085" stroke-width="1.5"/>
+<text x="69" y="481" font-size="13" fill="#2EA121" font-weight="bold" text-anchor="middle">5</text>
+<text x="88" y="482" font-size="18" fill="#1F2329" font-weight="bold">第 5 章 留证据与交棒前沿：归档 8×H100 集群降本七成四笔账定案表、8 项上线门禁与 5 道定量自测</text>
+<text x="56" y="512" font-size="14" fill="#646A73">收口中短窗常规规模服务总账后，直面 671B～2.8T 细粒度 MoE 全交换与 1M 超长上下文三级卸载，无缝交棒 L5 压轴篇 ZTL-24</text>
+<text x="40" y="576" font-size="12" fill="#646A73">来源：本篇双层强主线设计；核对 Qwen3.8-27B、DeepSeek-V3/V4 与 Kimi K3 架构与服务规范</text>
+</svg>

@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 650" width="1200" height="650" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif'>
+<rect x="0" y="0" width="1200" height="650" rx="16" fill="#FAFBFD" stroke="#DEE0E3"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold">用空转算力兑权重搬运，无损将单流 TPOT 从 18ms 压破 6ms</text>
+<text x="40" y="92" font-size="14" fill="#646A73">一案到底主线：单卡 H100 部署 Qwen3.8-27B / 多卡 DeepSeek-V3 与 Kimi K3 的五章破案路线图</text>
+<rect x="40" y="138" width="259" height="100" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<circle cx="69" cy="162" r="13" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1.5"/>
+<text x="69" y="167" font-size="13" fill="#245BDB" font-weight="bold" text-anchor="middle">1</text>
+<text x="88" y="168" font-size="16" fill="#1F2329" font-weight="bold">白捡验证窗口</text>
+<text x="56" y="196" font-size="13" fill="#646A73">M=9 远低于脊点 295；读 1 次权重验</text>
+<text x="56" y="218" font-size="13" fill="#646A73">整块</text>
+<polyline points="305,188 321,188" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="311,182 321,188 311,194" fill="#8F959E"/>
+<rect x="327" y="138" width="259" height="100" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<circle cx="356" cy="162" r="13" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1.5"/>
+<text x="356" y="167" font-size="13" fill="#245BDB" font-weight="bold" text-anchor="middle">2</text>
+<text x="375" y="168" font-size="16" fill="#1F2329" font-weight="bold">锁死分布零损</text>
+<text x="343" y="196" font-size="13" fill="#646A73">min(1,p/q) 削峰与 max(0,p−q) 残</text>
+<text x="343" y="218" font-size="13" fill="#646A73">差补偿</text>
+<polyline points="592,188 608,188" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="598,182 608,188 598,194" fill="#8F959E"/>
+<rect x="614" y="138" width="259" height="100" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<circle cx="643" cy="162" r="13" fill="#E4FAE1" stroke="#8EE085" stroke-width="1.5"/>
+<text x="643" y="167" font-size="13" fill="#2EA121" font-weight="bold" text-anchor="middle">3</text>
+<text x="662" y="168" font-size="16" fill="#1F2329" font-weight="bold">草稿四代革命</text>
+<text x="630" y="196" font-size="13" fill="#646A73">从串行 MTP(4.28) 跃迁至并行 块扩</text>
+<text x="630" y="218" font-size="13" fill="#646A73">散草稿(4.80)</text>
+<polyline points="879,188 895,188" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="885,182 895,188 885,194" fill="#8F959E"/>
+<rect x="901" y="138" width="259" height="100" rx="12" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1"/>
+<circle cx="930" cy="162" r="13" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1.5"/>
+<text x="930" y="167" font-size="13" fill="#D46B08" font-weight="bold" text-anchor="middle">4</text>
+<text x="949" y="168" font-size="16" fill="#1F2329" font-weight="bold">跨越生产深水</text>
+<text x="917" y="196" font-size="13" fill="#646A73">ReplaySSM 省 32× 状态显存；B＞32</text>
+<text x="917" y="218" font-size="13" fill="#646A73">动态熔断</text>
+<polyline points="172,244 172,272" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="166,262 172,272 178,262" fill="#8F959E"/>
+<rect x="40" y="278" width="265" height="166" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="56" y="307" font-size="16" fill="#1F2329" font-weight="bold">第 1 章：立目标算带宽账</text>
+<text x="56" y="335" font-size="13" fill="#646A73">Qwen3.8-27B 单流 TPOT 卡在 18.0</text>
+<text x="56" y="357" font-size="13" fill="#646A73">ms</text>
+<text x="56" y="379" font-size="13" fill="#646A73">H100 脊点 295，M=1 算力空转逾 99%</text>
+<text x="56" y="401" font-size="13" fill="#646A73">并验 M=9 行仅 18.8 ms（微增 4.4%）</text>
+<text x="56" y="423" font-size="13" fill="#646A73">首拒原地修正，全通白送第 γ+1 奖励词</text>
+<polyline points="458,244 458,272" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="452,262 458,272 464,262" fill="#8F959E"/>
+<rect x="325" y="278" width="265" height="166" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="341" y="307" font-size="16" fill="#1F2329" font-weight="bold">第 2 章：四行证分布恒等</text>
+<text x="341" y="335" font-size="13" fill="#646A73">T=1.0 开启思考模式严禁近似掉点</text>
+<text x="341" y="357" font-size="13" fill="#646A73">总接受率 α = ∑min(p,q) = 1 − TVD</text>
+<text x="341" y="379" font-size="13" fill="#646A73">拒绝分支从正残差 p' ∝ max(0,p−q)</text>
+<text x="341" y="401" font-size="13" fill="#646A73">补采</text>
+<text x="341" y="423" font-size="13" fill="#646A73">10 万次蒙特卡洛核验 TVD ＜ 0.001</text>
+<polyline points="742,244 742,272" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="736,262 742,272 748,262" fill="#8F959E"/>
+<rect x="610" y="278" width="265" height="210" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="626" y="307" font-size="16" fill="#1F2329" font-weight="bold">第 3 章：MTP 到 块扩散草稿</text>
+<text x="626" y="335" font-size="13" fill="#646A73">串行盈亏线 α＞c；7B 重草稿反慢 14%</text>
+<text x="626" y="357" font-size="13" fill="#646A73">DeepSeek-V3/Qwen3.8 内置原生 MTP</text>
+<text x="626" y="379" font-size="13" fill="#646A73">头</text>
+<text x="626" y="401" font-size="13" fill="#646A73">块扩散草稿 抽 [1,16,31,46,61] 五</text>
+<text x="626" y="423" font-size="13" fill="#646A73">层特征</text>
+<text x="626" y="445" font-size="13" fill="#646A73">1 次前向并猜 8 词，接受 4.80 词达</text>
+<text x="626" y="467" font-size="13" fill="#646A73">3.2x</text>
+<polyline points="1028,244 1028,272" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="1022,262 1028,272 1034,262" fill="#8F959E"/>
+<rect x="895" y="278" width="265" height="188" rx="12" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1"/>
+<text x="911" y="307" font-size="16" fill="#1F2329" font-weight="bold">第 4～5 章：回滚与熔断总账</text>
+<text x="911" y="335" font-size="13" fill="#646A73">GDN/KDA 原地覆写状态无法减指针回退</text>
+<text x="911" y="357" font-size="13" fill="#646A73">ReplaySSM 仅存 1KB 输入重放省</text>
+<text x="911" y="379" font-size="13" fill="#646A73">32× 内存</text>
+<text x="911" y="401" font-size="13" fill="#646A73">B≥48 时 M=9B＞295 冲破脊点吞吐</text>
+<text x="911" y="423" font-size="13" fill="#646A73">倒退</text>
+<text x="911" y="445" font-size="13" fill="#646A73">配 B＞32 熔断门禁，高低并发双赢交棒</text>
+<rect x="40" y="509" width="1120" height="82" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="56" y="540" font-size="18" fill="#1F2329" font-weight="bold">破案总纲</text>
+<text x="56" y="570" font-size="15" fill="#646A73">全篇唯一核心命题：拿低并发闲置算力合并 HBM 权重搬运，靠残差重采保 100% 无损、靠并行块扩散砍草稿开销、靠状态重放与批度熔断守生产边界。</text>
+<text x="40" y="626" font-size="12" fill="#646A73">来源：Leviathan et al. (2023)、DeepSeek-V3 MTP (2024)、块扩散草稿 (2026-08) 与 Kimi K3 ReplaySSM (2026-07)</text>
+</svg>

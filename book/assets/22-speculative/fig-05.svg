@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" width="1200" height="620" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif'>
+<rect x="0" y="0" width="1200" height="620" rx="16" fill="#FAFBFD" stroke="#DEE0E3"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold">ReplaySSM 省 32 倍回滚显存，动态批熔断守住高并发算力顶棚</text>
+<text x="40" y="92" font-size="14" fill="#646A73">左栏攻克 GDN / KDA 混合线性状态原地覆写污染；右栏攻克大并发 B(γ+1) 冲破 H100 脊点引发的吞吐倒退</text>
+<rect x="40" y="138" width="544" height="144" rx="12" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1"/>
+<text x="56" y="168" font-size="16" fill="#1F2329" font-weight="bold">深水区一：48 层 GDN / 69 层 KDA 状态污染难题</text>
+<text x="56" y="196" font-size="13" fill="#646A73">全局 GQA/MLA 属追加式 KV：拒掉 3 词只需长度指针减 3（零拷贝）</text>
+<text x="56" y="218" font-size="13" fill="#646A73">线性层每步按 S_t = (I−βkk^T)Diag(α)S_{t-1} + βkv^T 原地覆写状态</text>
+<text x="56" y="240" font-size="13" fill="#646A73">被拒草稿词已污染 128×128 状态矩阵，且低秩擦除不可逆向求差</text>
+<text x="56" y="262" font-size="13" fill="#646A73">若每步备份完整快照（64KB/头），8 步窗口飙至 512KB 撑爆带宽</text>
+<rect x="40" y="318" width="544" height="144" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="56" y="347" font-size="16" fill="#1F2329" font-weight="bold">解法：ReplaySSM 紧凑输入折叠重放（省 32× 显存）</text>
+<text x="56" y="375" font-size="13" fill="#646A73">仅保留本轮起点 1 份锚点状态 S_t，草稿过程零矩阵快照拷贝</text>
+<text x="56" y="397" font-size="13" fill="#646A73">验证核顺手记录每步紧凑门控输入 (v_i, k_i, α_i, β_i) 仅 ~1 KB/步</text>
+<text x="56" y="419" font-size="13" fill="#646A73">定下接受长度 m=4 后，融合折叠核从 S_t 极速重放前 4 步</text>
+<text x="56" y="441" font-size="13" fill="#646A73">结果与逐词解码逐比特严格一致，草稿窗口内存从 512KB 压至 16KB</text>
+<polyline points="312,286 312,314" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="306,304 312,314 318,304" fill="#8F959E"/>
+<text x="312" y="292" font-size="12" fill="#646A73" text-anchor="middle">换快照为重放</text>
+<rect x="616" y="138" width="544" height="144" rx="12" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1"/>
+<text x="632" y="168" font-size="16" fill="#1F2329" font-weight="bold">深水区二：早高峰 B≥48 冲破脊点致吞吐雪崩</text>
+<text x="632" y="196" font-size="13" fill="#646A73">B=1～16 时：总核验行数 M = 9B ≤ 144，躺在带宽屋顶下白捡算力</text>
+<text x="632" y="218" font-size="13" fill="#646A73">早高峰 B=48～80 时：M = 9B 飙至 432～720，彻底冲穿脊点 295。</text>
+<text x="632" y="240" font-size="13" fill="#646A73">GPU 落入算力饱和区，被拒的 5.75 个草稿槽位全变成昂贵废算力</text>
+<text x="632" y="262" font-size="13" fill="#646A73">B=80 常开投机使 TPOT 恶化至 39.2ms，总吞吐从 3529 跌至 2041 t/s</text>
+<rect x="616" y="318" width="544" height="168" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="632" y="347" font-size="16" fill="#1F2329" font-weight="bold">解法：动态批度熔断（--speculative-disable-by-batch-size</text>
+<text x="632" y="371" font-size="16" fill="#1F2329" font-weight="bold">32）</text>
+<text x="632" y="399" font-size="13" fill="#646A73">调度器按每步活跃请求数 B 实时无锁切换解码路径</text>
+<text x="632" y="421" font-size="13" fill="#646A73">中低并发（B ≤ 32）：全开 块扩散草稿 + ReplaySSM，单流稳跑 5.62 ms</text>
+<text x="632" y="443" font-size="13" fill="#646A73">流量洪峰（B ＞ 32）：零开销旁路草稿器，退回标准 M=B 解码</text>
+<text x="632" y="465" font-size="13" fill="#646A73">B=80 稳守 3,529 tok/s 满血吞吐，高低负载两端零妥协</text>
+<polyline points="888,286 888,314" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="882,304 888,314 894,304" fill="#8F959E"/>
+<text x="888" y="292" font-size="12" fill="#646A73" text-anchor="middle">按活跃批熔断</text>
+<rect x="40" y="505" width="1120" height="49" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="56" y="534" font-size="15" fill="#1F2329">系统边界定论：2026 混合架构上线投机解码，必须左手配 ReplaySSM 保线性状态无损回退，右手配 batch 阈值防高并发算力踩踏。</text>
+<text x="40" y="596" font-size="12" fill="#646A73">来源：vLLM × Kimi K3 ReplaySSM 技术报告 (2026-07)、LMSYS SGLang (2026) 与第 4 章跨并发实算</text>
+</svg>

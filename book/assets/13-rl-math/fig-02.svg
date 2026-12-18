@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" width="1200" height="620" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif'>
+<rect x="0" y="0" width="1200" height="620" rx="16" fill="#FAFBFD" stroke="#DEE0E3"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold">无约束寻优必坍缩至打分器盲区，反向 KL 把策略锁在流畅支撑集内</text>
+<text x="40" y="92" font-size="14" fill="#646A73">对比同一提示 x 下前向 MLE 模仿、β=0 无约束刷分与 β＞0 反向 KL 绳索塑造的条件分布形态</text>
+<rect x="40" y="134" width="357" height="166" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="56" y="164" font-size="16" fill="#1F2329" font-weight="bold">① 纯 SFT 最大似然（前向 KL）</text>
+<text x="56" y="192" font-size="13" fill="#646A73">目标：min D_KL(p_demo ∥ π_θ)</text>
+<text x="56" y="214" font-size="13" fill="#646A73">零回避方向相反：凡示范出现过的词都须给概率，分布铺</text>
+<text x="56" y="236" font-size="13" fill="#646A73">开包住多峰</text>
+<text x="56" y="258" font-size="13" fill="#646A73">盲区：仅单向拉高示范词 y_t，无法对高频坏习惯施加</text>
+<text x="56" y="280" font-size="13" fill="#646A73">定向负梯度排斥</text>
+<rect x="421" y="134" width="357" height="166" rx="12" fill="#FEF1F1" stroke="#F98E8B" stroke-width="1"/>
+<text x="437" y="164" font-size="16" fill="#1F2329" font-weight="bold">② 无约束最大化（β = 0 坍缩）</text>
+<text x="437" y="192" font-size="13" fill="#646A73">目标：max E_{y~π_θ}[r_φ(x, y)]</text>
+<text x="437" y="214" font-size="13" fill="#646A73">线性期望极值退化为单点脉冲 δ(y − y_hack)，输出</text>
+<text x="437" y="236" font-size="13" fill="#646A73">香农熵跌至 0</text>
+<text x="437" y="258" font-size="13" fill="#646A73">灾难：策略狂飙进 π_ref≈0 的越界乱码区，钻代理 RM</text>
+<text x="437" y="280" font-size="13" fill="#646A73">漏洞骗取虚高分</text>
+<rect x="803" y="134" width="357" height="166" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="819" y="164" font-size="16" fill="#1F2329" font-weight="bold">③ 反向 KL 绳索约束（β ＞ 0）</text>
+<text x="819" y="192" font-size="13" fill="#646A73">目标：max E[r(x,y) − β ln(π_θ / π_ref)]</text>
+<text x="819" y="214" font-size="13" fill="#646A73">零回避惩罚：一旦 π_ref(y|x)→0 而 π_θ＞0，对数比</text>
+<text x="819" y="236" font-size="13" fill="#646A73">瞬间引爆无穷扣分</text>
+<text x="819" y="258" font-size="13" fill="#646A73">收益：在流畅语言支撑集内锁定高回报主峰，兼顾正确率</text>
+<text x="819" y="280" font-size="13" fill="#646A73">与可读性</text>
+<polyline points="600,304 313,324" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="323,318 313,324 323,330" fill="#8F959E"/>
+<polyline points="981,304 887,324" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="897,318 887,324 897,330" fill="#8F959E"/>
+<rect x="40" y="330" width="546" height="122" rx="12" fill="#FFFFFF" stroke="#F98E8B" stroke-width="1"/>
+<text x="56" y="359" font-size="16" fill="#1F2329" font-weight="bold">Gao et al. 过优化曲线：代理分虚胖 vs 黄金分倒 U 型</text>
+<text x="56" y="387" font-size="13" fill="#646A73">设距参考策略距离 d = sqrt(D_KL(π_θ ∥ π_ref))：代理奖励分随 d 近似线性单调</text>
+<text x="56" y="409" font-size="13" fill="#646A73">上涨</text>
+<text x="56" y="431" font-size="13" fill="#646A73">真实人类黄金胜率在甜点 d* 后因分布越界急剧下跌，β 过小等价于放任越过 d* 拐点</text>
+<rect x="614" y="330" width="546" height="100" rx="12" fill="#FFFFFF" stroke="#8EE085" stroke-width="1"/>
+<text x="630" y="359" font-size="16" fill="#1F2329" font-weight="bold">2026 前沿落点：双模参考锚点与确定性验证器协同</text>
+<text x="630" y="387" font-size="13" fill="#646A73">稠密混合 27B 思考与指令共享流畅底座，β 须适度约束</text>
+<text x="630" y="409" font-size="13" fill="#646A73">推理旗舰 用代码单测与数理规则替代易被钻空子的神经 RM，小 β 也能稳健长跑</text>
+<rect x="40" y="475" width="1120" height="82" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="56" y="506" font-size="18" fill="#1F2329" font-weight="bold">第 1 章核心判据</text>
+<text x="56" y="536" font-size="15" fill="#646A73">总方程铁律：前向 KL 保广度（预训练/SFT），反向 KL 锁主峰防越界（RLHF/DPO/RLVR）；序列平均 KL 是后训练首要熔断探针。</text>
+<text x="40" y="596" font-size="12" fill="#646A73">来源：Ziegler et al. (2019)、InstructGPT (2022) 与 Gao et al. 奖励过优化定律 (2023)</text>
+</svg>

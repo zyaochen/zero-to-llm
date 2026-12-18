@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" width="1200" height="620" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif'>
+<rect x="0" y="0" width="1200" height="620" rx="16" fill="#FAFBFD" stroke="#DEE0E3"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold">四道防线合龙将网关 P95 延迟从 11.8s 压至 2.45s 且越权归零</text>
+<text x="40" y="92" font-size="14" fill="#646A73">横轴为支付值班网关端到端 P95 关键路径耗时（ms）；下方汇总 V0 裸奔基线到 V4 投产定案的四笔总账</text>
+<text x="40" y="142" font-size="15" fill="#1F2329" font-weight="bold">初代基线 V0（P95 = 11.8 s）：64 碎接口破缓存 + 全量云端长思考 + 4.2% JSON 崩溃重试风暴</text>
+<text x="178" y="179" font-size="14" fill="#1F2329" text-anchor="end">前缀与预填充</text>
+<rect x="190" y="158" width="970" height="32" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="190" y="161" width="151" height="26" rx="4" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1"/>
+<text x="178" y="221" font-size="14" fill="#1F2329" text-anchor="end">推理与重试链</text>
+<rect x="190" y="200" width="970" height="32" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="341" y="203" width="578" height="26" rx="4" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1"/>
+<text x="630" y="221" font-size="12" fill="#D46B08" text-anchor="middle">100% 流量走旗舰长链思考解码</text>
+<rect x="919" y="203" width="159" height="26" rx="4" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1"/>
+<text x="999" y="221" font-size="12" fill="#D46B08" text-anchor="middle">JSON 崩溃重试</text>
+<text x="178" y="263" font-size="14" fill="#1F2329" text-anchor="end">裸调后端接口</text>
+<rect x="190" y="242" width="970" height="32" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="1079" y="245" width="27" height="26" rx="4" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="40" y="306" font-size="15" fill="#1F2329" font-weight="bold">投产定案 V4（P95 = 2,450 ms）：锁静态前缀 + XGrammar 零报错 + 两维弹性路由 + MCP 三级闸门</text>
+<text x="178" y="343" font-size="14" fill="#1F2329" text-anchor="end">路由与热缓存</text>
+<rect x="190" y="322" width="970" height="32" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="190" y="325" width="12" height="26" rx="4" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="178" y="385" font-size="14" fill="#1F2329" text-anchor="end">分级受限解码</text>
+<rect x="190" y="364" width="970" height="32" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="202" y="367" width="161" height="26" rx="4" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="178" y="427" font-size="14" fill="#1F2329" text-anchor="end">MCP 安检执行</text>
+<rect x="190" y="406" width="970" height="32" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="364" y="409" width="16" height="26" rx="4" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<rect x="40" y="460" width="256" height="25" rx="12.5" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="168" y="476" font-size="13" fill="#2EA121" text-anchor="middle">千次账单 $2.40 → $0.576（-76.0%）</text>
+<rect x="310" y="460" width="196" height="25" rx="12.5" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="408" y="476" font-size="13" fill="#2EA121" text-anchor="middle">前缀缓存命中 8.0% → 93.5%</text>
+<rect x="520" y="460" width="200" height="25" rx="12.5" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="620" y="476" font-size="13" fill="#245BDB" text-anchor="middle">JSON 语法报错 4.2% → 0.0%</text>
+<rect x="735" y="460" width="173" height="25" rx="12.5" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="821" y="476" font-size="13" fill="#245BDB" text-anchor="middle">红队越权与重复写 0 事故</text>
+<rect x="40" y="506" width="1120" height="49" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="56" y="535" font-size="15" fill="#1F2329">总账收口：12 个高内聚 MCP 工具守住热前缀，轻量模型弹性思考配旗舰兜底守住准确率（94.3% vs 94.6%）。</text>
+<text x="40" y="596" font-size="12" fill="#646A73">来源：第 5 章支付排障值班调度网关总账（教学案例假设读数，日均 50 万次调用，三档比例 70% / 22% / 8% 加 2% 级联）</text>
+</svg>

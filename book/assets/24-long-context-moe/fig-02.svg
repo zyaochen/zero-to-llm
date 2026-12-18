@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 670" width="1200" height="670" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif'>
+<rect x="0" y="0" width="1200" height="670" rx="16" fill="#FAFBFD" stroke="#DEE0E3"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold">B = 64 时，DeepSeek-V3 每步要读 585.2 GB 权重</text>
+<text x="40" y="92" font-size="14" fill="#646A73">FP8 权重口径（1 B/参数）：稠密 27B 与两种细粒度 MoE 在不同解码批度 B 下每步要读的权重</text>
+<rect x="215" y="121" width="14" height="14" rx="3" fill="#34C724" stroke="#34C724" stroke-width="1"/>
+<text x="235" y="132" font-size="13" fill="#646A73">稠密 27B</text>
+<rect x="315" y="121" width="14" height="14" rx="3" fill="#3370FF" stroke="#3370FF" stroke-width="1"/>
+<text x="335" y="132" font-size="13" fill="#646A73">DeepSeek-V3 (256选8)</text>
+<rect x="508" y="121" width="14" height="14" rx="3" fill="#FF8800" stroke="#FF8800" stroke-width="1"/>
+<text x="528" y="132" font-size="13" fill="#646A73">Kimi K2 (384选8)</text>
+<text x="203" y="192" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">B = 1</text>
+<rect x="215" y="156" width="455" height="17" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="215" y="156" width="12" height="17" rx="4" fill="#34C724" stroke="#34C724" stroke-width="1"/>
+<text x="235" y="169" font-size="13" fill="#646A73">27.0 GB</text>
+<rect x="215" y="178" width="455" height="17" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="215" y="178" width="17" height="17" rx="4" fill="#3370FF" stroke="#3370FF" stroke-width="1"/>
+<text x="240" y="191" font-size="13" fill="#646A73">37.0 GB</text>
+<rect x="215" y="200" width="455" height="17" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="215" y="200" width="15" height="17" rx="4" fill="#FF8800" stroke="#FF8800" stroke-width="1"/>
+<text x="238" y="213" font-size="13" fill="#646A73">32.0 GB</text>
+<text x="203" y="270" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">B = 16</text>
+<rect x="215" y="235" width="455" height="17" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="215" y="235" width="12" height="17" rx="4" fill="#34C724" stroke="#34C724" stroke-width="1"/>
+<text x="235" y="248" font-size="13" fill="#646A73">27.0 GB</text>
+<rect x="215" y="257" width="455" height="17" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="215" y="257" width="126" height="17" rx="4" fill="#3370FF" stroke="#3370FF" stroke-width="1"/>
+<text x="349" y="270" font-size="13" fill="#646A73">277.2 GB</text>
+<rect x="215" y="279" width="455" height="17" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="215" y="279" width="134" height="17" rx="4" fill="#FF8800" stroke="#FF8800" stroke-width="1"/>
+<text x="357" y="292" font-size="13" fill="#646A73">294.1 GB</text>
+<text x="203" y="350" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">B = 64</text>
+<rect x="215" y="314" width="455" height="17" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="215" y="314" width="12" height="17" rx="4" fill="#34C724" stroke="#34C724" stroke-width="1"/>
+<text x="235" y="327" font-size="13" fill="#646A73">27.0 GB</text>
+<rect x="215" y="336" width="455" height="17" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="215" y="336" width="266" height="17" rx="4" fill="#3370FF" stroke="#3370FF" stroke-width="1"/>
+<text x="489" y="349" font-size="13" fill="#646A73">585.2 GB</text>
+<rect x="215" y="358" width="455" height="17" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="215" y="358" width="338" height="17" rx="4" fill="#FF8800" stroke="#FF8800" stroke-width="1"/>
+<text x="561" y="371" font-size="13" fill="#646A73">743.1 GB</text>
+<text x="203" y="428" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">B = 128</text>
+<rect x="215" y="393" width="455" height="17" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="215" y="393" width="12" height="17" rx="4" fill="#34C724" stroke="#34C724" stroke-width="1"/>
+<text x="235" y="406" font-size="13" fill="#646A73">27.0 GB</text>
+<rect x="215" y="415" width="455" height="17" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="215" y="415" width="300" height="17" rx="4" fill="#3370FF" stroke="#3370FF" stroke-width="1"/>
+<text x="523" y="428" font-size="13" fill="#646A73">659.8 GB</text>
+<rect x="215" y="437" width="455" height="17" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="215" y="437" width="425" height="17" rx="4" fill="#FF8800" stroke="#FF8800" stroke-width="1"/>
+<text x="648" y="450" font-size="13" fill="#646A73">933.2 GB</text>
+<text x="203" y="508" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">B = 1024</text>
+<rect x="215" y="472" width="455" height="17" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="215" y="472" width="12" height="17" rx="4" fill="#34C724" stroke="#34C724" stroke-width="1"/>
+<text x="235" y="485" font-size="13" fill="#646A73">27.0 GB</text>
+<rect x="215" y="494" width="455" height="17" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="215" y="494" width="305" height="17" rx="4" fill="#3370FF" stroke="#3370FF" stroke-width="1"/>
+<text x="528" y="507" font-size="13" fill="#646A73">671.0 GB</text>
+<rect x="215" y="516" width="455" height="17" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="215" y="516" width="455" height="17" rx="4" fill="#FF8800" stroke="#FF8800" stroke-width="1"/>
+<text x="678" y="529" font-size="13" fill="#646A73">1000.0 GB</text>
+<rect x="776" y="132" width="384" height="144" rx="12" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1"/>
+<text x="792" y="162" font-size="16" fill="#1F2329" font-weight="bold">B = 64 时的对比</text>
+<text x="792" y="190" font-size="13" fill="#646A73">稠密 27B：读 27.0 GB，强度 128.0 F/B</text>
+<text x="792" y="212" font-size="13" fill="#646A73">DeepSeek-V3：唤醒 86.9% 专家，读 585.2 GB</text>
+<text x="792" y="234" font-size="13" fill="#646A73">V3 算力涨 64 倍但访存涨 15.8 倍，仅 8.1 F/B</text>
+<text x="792" y="256" font-size="13" fill="#646A73">Kimi K2：唤醒 74.0% 专家，读 743.1 GB（5.5 F/B）</text>
+<rect x="776" y="292" width="384" height="122" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="792" y="321" font-size="16" fill="#1F2329" font-weight="bold">摊薄条件：千级并发，或选固定小底盘</text>
+<text x="792" y="349" font-size="13" fill="#646A73">MoE 须凑齐 B≥1024 全局并发（如 32 卡×32 词）</text>
+<text x="792" y="371" font-size="13" fill="#646A73">此时 V3 算术强度回升至 112.9 F/B 方才摊平底盘</text>
+<text x="792" y="393" font-size="13" fill="#646A73">中低并发的私有部署选 2×H100 稠密 27B</text>
+<rect x="40" y="553" width="1120" height="49" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="56" y="582" font-size="15" fill="#1F2329">MoE 的 32B～37B 激活参数只省算力；解码并发落在 B = 16～128 时，每步要读的权重已是 277.2～933.2 GB。</text>
+<text x="40" y="646" font-size="12" fill="#646A73">来源：本篇第 1 章脚本输出（DeepSeek-V3 256 选 8，Kimi K2 384 选 8；FP8 权重口径）</text>
+</svg>

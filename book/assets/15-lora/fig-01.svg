@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 580" width="1200" height="580" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif'>
+<rect x="0" y="0" width="1200" height="580" rx="16" fill="#FAFBFD" stroke="#DEE0E3"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold">砍掉十二倍优化器并削平激活尖峰，单卡训通 Qwen3.8</text>
+<text x="40" y="92" font-size="14" fill="#646A73">锚定 Qwen3.8、DeepSeek-V3 与 Kimi K2/K3 三大架构，从低秩参数化一路闭环到零延迟合并与多租户路由</text>
+<rect x="40" y="132" width="357" height="122" rx="12" fill="#FFFFFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="56" y="162" font-size="16" fill="#1F2329" font-weight="bold">① Qwen3.8（单卡混合稠密旗舰）</text>
+<text x="56" y="190" font-size="13" fill="#646A73">全参 AdamW 静态需 432 GB，单卡彻底破产</text>
+<text x="56" y="212" font-size="13" fill="#646A73">48 层 GDN + 16 层 Gated GQA + 64 层 SwiGLU</text>
+<text x="56" y="234" font-size="13" fill="#646A73">r=16 全线性仅 1.05 亿参 (0.39%)，单卡稳训</text>
+<rect x="421" y="132" width="357" height="122" rx="12" fill="#FFFFFF" stroke="#FFBA6B" stroke-width="1"/>
+<text x="437" y="162" font-size="16" fill="#1F2329" font-weight="bold">② DeepSeek-V3（671B 细粒度 MoE）</text>
+<text x="437" y="190" font-size="13" fill="#646A73">671B 总参 / 37B 激活，1 共享 + 256 路由专家</text>
+<text x="437" y="212" font-size="13" fill="#646A73">逾 95% 参数在专家层，仅挂 MLA 注意力必欠拟合</text>
+<text x="437" y="234" font-size="13" fill="#646A73">共享专家配全秩，高频路由专家按激活比例缩秩</text>
+<rect x="803" y="132" width="357" height="122" rx="12" fill="#FFFFFF" stroke="#8EE085" stroke-width="1"/>
+<text x="819" y="162" font-size="16" fill="#1F2329" font-weight="bold">③ Kimi K2/K3（万亿线性状态与 MoE）</text>
+<text x="819" y="190" font-size="13" fill="#646A73">K2 (1T/32B) 至 K3 (2.8T，69 KDA + 24 MLA)</text>
+<text x="819" y="212" font-size="13" fill="#646A73">新增工具特殊词元须解冻 embed_tokens 与 lm_head</text>
+<text x="819" y="234" font-size="13" fill="#646A73">后训练 SFT/DPO 靠旁路开关省去双份基座显存</text>
+<polyline points="219,258 219,276" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="213,266 219,276 225,266" fill="#8F959E"/>
+<polyline points="600,258 600,276" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="594,266 600,276 606,266" fill="#8F959E"/>
+<polyline points="981,258 981,276" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="975,266 981,276 987,266" fill="#8F959E"/>
+<rect x="40" y="282" width="264" height="122" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<circle cx="69" cy="305" r="13" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1.5"/>
+<text x="69" y="310" font-size="13" fill="#245BDB" font-weight="bold" text-anchor="middle">1</text>
+<text x="88" y="311" font-size="16" fill="#1F2329" font-weight="bold">第1章 低维旁路</text>
+<text x="56" y="339" font-size="13" fill="#646A73">立目标：A 随机配 B=0 保第 0 步恒等</text>
+<text x="56" y="361" font-size="13" fill="#646A73">且 ∇B≠0；10× 学习率与高秩 rsLoRA</text>
+<text x="56" y="383" font-size="13" fill="#646A73">｜悬念：64 层怎么挂</text>
+<polyline points="310,342 320,342" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="310,336 320,342 310,348" fill="#8F959E"/>
+<rect x="326" y="282" width="264" height="122" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<circle cx="354" cy="305" r="13" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1.5"/>
+<text x="354" y="310" font-size="13" fill="#245BDB" font-weight="bold" text-anchor="middle">2</text>
+<text x="374" y="311" font-size="16" fill="#1F2329" font-weight="bold">第2章 全线性账</text>
+<text x="342" y="339" font-size="13" fill="#646A73">算上限：All-Linear 胜过局部高秩；</text>
+<text x="342" y="361" font-size="13" fill="#646A73">Qwen3.8 挂满仅 1.05 亿参 (1.68</text>
+<text x="342" y="383" font-size="13" fill="#646A73">GB)｜悬念：单卡首步仍 OOM</text>
+<polyline points="595,342 605,342" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="595,336 605,342 595,348" fill="#8F959E"/>
+<rect x="611" y="282" width="264" height="122" rx="12" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1"/>
+<circle cx="640" cy="305" r="13" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1.5"/>
+<text x="640" y="310" font-size="13" fill="#D46B08" font-weight="bold" text-anchor="middle">3</text>
+<text x="659" y="311" font-size="16" fill="#1F2329" font-weight="bold">第3章 激活削峰</text>
+<text x="627" y="339" font-size="13" fill="#646A73">测实际/找瓶颈：反向 G·W0 留全量激</text>
+<text x="627" y="361" font-size="13" fill="#646A73">活；检查点叠分块 CE 压至 19.4 /</text>
+<text x="627" y="383" font-size="13" fill="#646A73">64.8 GiB｜悬念：上线掉点</text>
+<polyline points="880,342 890,342" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="880,336 890,342 880,348" fill="#8F959E"/>
+<rect x="896" y="282" width="264" height="122" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<circle cx="926" cy="305" r="13" fill="#E4FAE1" stroke="#8EE085" stroke-width="1.5"/>
+<text x="926" y="310" font-size="13" fill="#2EA121" font-weight="bold" text-anchor="middle">4</text>
+<text x="944" y="311" font-size="16" fill="#1F2329" font-weight="bold">第4章 合并路由</text>
+<text x="912" y="339" font-size="13" fill="#646A73">做取舍：BF16 用 FP32 离线合并零延</text>
+<text x="912" y="361" font-size="13" fill="#646A73">迟；4-bit 禁二次量化；Punica 共享</text>
+<text x="912" y="383" font-size="13" fill="#646A73">底座并跑多租户</text>
+<polyline points="600,407 600,425" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="594,415 600,425 606,415" fill="#8F959E"/>
+<rect x="40" y="431" width="1120" height="82" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<circle cx="69" cy="456" r="13" fill="#E4FAE1" stroke="#8EE085" stroke-width="1.5"/>
+<text x="69" y="461" font-size="13" fill="#2EA121" font-weight="bold" text-anchor="middle">5</text>
+<text x="88" y="462" font-size="18" fill="#1F2329" font-weight="bold">第 5 章 参数高效微调总账（留证据）：4090 / 5090 / H100 全场景水位台账、8 项门禁清单与 5 道定量自测</text>
+<text x="56" y="492" font-size="14" fill="#646A73">顺手埋下 DPO 绝佳红利：打开旁路即策略模型 π_θ，关掉旁路即零额外显存参考模型 π_ref，无缝交棒下一篇 ZTL-16</text>
+<text x="40" y="556" font-size="12" fill="#646A73">来源：本篇双层强主线设计；核对 Qwen3.8 (27B/64层/248K词表)、DeepSeek-V3 与 Kimi K3 规格</text>
+</svg>

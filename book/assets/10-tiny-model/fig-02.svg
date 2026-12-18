@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 660" width="1200" height="660" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif'>
+<rect x="0" y="0" width="1200" height="660" rx="16" fill="#FAFBFD" stroke="#DEE0E3"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold">恒宽残差传送带串起 3:1 宏循环，砍掉 75% 线性膨胀 KV 缓存</text>
+<text x="40" y="92" font-size="14" fill="#646A73">左看案例模型 / MiniQwen3.8 单组宏块张量流，右看从同构 64 层到某万亿 MoE 93 层 Block AttnRes 的主干演进</text>
+<rect x="40" y="130" width="680" height="470" rx="14" fill="#FFFFFF" stroke="#82A7FC" stroke-width="1.5"/>
+<text x="60" y="160" font-size="16" fill="#1F2329" font-weight="bold">案例模型（重复 16 组）与 MiniQwen3.8（1 组 4 层）恒宽残差传送带</text>
+<rect x="60" y="174" width="227" height="24" rx="12.0" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="174" y="189" font-size="12" fill="#245BDB" text-anchor="middle">主干形状全程锁死 (B, S, d_model)</text>
+<rect x="335" y="174" width="170" height="24" rx="12.0" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="420" y="189" font-size="12" fill="#2EA121" text-anchor="middle">全部投影层 bias = False</text>
+<rect x="60" y="214" width="150" height="98" rx="12" fill="#F2F3F5" stroke="#DEE0E3" stroke-width="1"/>
+<text x="76" y="244" font-size="16" fill="#1F2329" font-weight="bold">栈底词嵌入</text>
+<text x="76" y="272" font-size="12" fill="#646A73">ids (B,S) 查表</text>
+<text x="76" y="293" font-size="12" fill="#646A73">h_0 (B,S,d)</text>
+<line x1="125" y1="294" x2="125" y2="510" stroke="#3370FF" stroke-width="3"/>
+<text x="72" y="395" font-size="13" fill="#245BDB" font-weight="bold">恒等残差</text>
+<text x="72" y="415" font-size="13" fill="#245BDB" font-weight="bold">直通主干</text>
+<rect x="240" y="214" width="456" height="161" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="256" y="244" font-size="16" fill="#1F2329" font-weight="bold">前 3 层（×3）：Gated DeltaNet 线性层 + SwiGLU</text>
+<text x="256" y="272" font-size="12" fill="#646A73">读写1：Pre-RMSNorm → Conv1d(k=4) → L2 归一 QK → FP32 状态秩-1</text>
+<text x="256" y="293" font-size="12" fill="#646A73">擦写 → 门控写回 (+)</text>
+<text x="256" y="314" font-size="12" fill="#646A73">读写2：Pre-RMSNorm → SwiGLU 三矩阵双路门控 (d → d_ff → d) → 原位</text>
+<text x="256" y="335" font-size="12" fill="#646A73">加回主干 (+)</text>
+<text x="256" y="356" font-size="12" fill="#646A73">显存收益：仅维护定长状态矩阵，随序列长度 S 增长的 KV 缓存严格为 0.</text>
+<polyline points="125,265 236,265" fill="none" stroke="#34C724" stroke-width="2"/>
+<polygon points="226,259 236,265 226,271" fill="#34C724"/>
+<polyline points="240,315 131,315" fill="none" stroke="#34C724" stroke-width="2"/>
+<polygon points="141,309 131,315 141,321" fill="#34C724"/>
+<rect x="240" y="362" width="456" height="161" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="256" y="392" font-size="16" fill="#1F2329" font-weight="bold">第 4 层（×1）：全局 Gated GQA 层 + SwiGLU</text>
+<text x="256" y="420" font-size="12" fill="#646A73">读写1：Pre-RMSNorm → QK-Norm + 25% Partial RoPE → 因果 GQA →</text>
+<text x="256" y="441" font-size="12" fill="#646A73">输出门控写回 (+)</text>
+<text x="256" y="462" font-size="12" fill="#646A73">读写2：Pre-RMSNorm → SwiGLU 三矩阵特征重组 → 原位加回主干 (+)</text>
+<text x="256" y="483" font-size="12" fill="#646A73">全局检索：全网仅 16 层全局层存线性 KV（64 KiB/tok），精准负责跨</text>
+<text x="256" y="504" font-size="12" fill="#646A73">256K 全文召回</text>
+<polyline points="125,410 236,410" fill="none" stroke="#3370FF" stroke-width="2"/>
+<polygon points="226,404 236,410 226,416" fill="#3370FF"/>
+<polyline points="240,460 131,460" fill="none" stroke="#3370FF" stroke-width="2"/>
+<polygon points="141,454 131,460 141,466" fill="#3370FF"/>
+<polyline points="125,502 125,520" fill="none" stroke="#3370FF" stroke-width="2"/>
+<polygon points="119,510 125,520 131,510" fill="#3370FF"/>
+<rect x="60" y="524" width="270" height="77" rx="12" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1"/>
+<text x="76" y="554" font-size="16" fill="#1F2329" font-weight="bold">栈顶封口 final_norm（必加）</text>
+<text x="76" y="582" font-size="12" fill="#646A73">压住 128 次残差累加幅值防首步爆炸</text>
+<polyline points="334,554 396,554" fill="none" stroke="#FF8800" stroke-width="2"/>
+<polygon points="386,548 396,554 386,560" fill="#FF8800"/>
+<rect x="400" y="524" width="296" height="77" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="416" y="554" font-size="16" fill="#1F2329" font-weight="bold">词表输出头 lm_head</text>
+<text x="416" y="582" font-size="12" fill="#646A73">(B, S, d) → logits (B, S, V=248,320)</text>
+<rect x="744" y="130" width="416" height="122" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1"/>
+<text x="760" y="160" font-size="16" fill="#1F2329" font-weight="bold">2025 同构基线：Qwen3-32B（64 层纯 GQA）</text>
+<text x="760" y="188" font-size="13" fill="#646A73">64 层清一色堆叠 GQA（64Q / 8KV × 128）</text>
+<text x="760" y="210" font-size="13" fill="#646A73">每词线性缓存达 256 KiB/tok（比混合主干增长明显）</text>
+<text x="760" y="232" font-size="13" fill="#646A73">256K 满窗单序列仅 KV 就达 64 GiB，单卡装不下</text>
+<rect x="744" y="270" width="416" height="168" rx="12" fill="#FFFFFF" stroke="#FFBA6B" stroke-width="1"/>
+<text x="760" y="299" font-size="16" fill="#1F2329" font-weight="bold">2026 超深演进：某万亿 MoE（93 层 + Block</text>
+<text x="760" y="323" font-size="16" fill="#1F2329" font-weight="bold">AttnRes）</text>
+<text x="760" y="351" font-size="13" fill="#646A73">69 层 KDA 线性状态 + 24 层 Gated MLA（同为 3:1）</text>
+<text x="760" y="373" font-size="13" fill="#646A73">93 层等权相加会严重冲淡第 1 层词嵌入锚点</text>
+<text x="760" y="395" font-size="13" fill="#646A73">切为 8 大块，用零初始化伪查询 w_l 做跨块 Softmax 路由</text>
+<text x="760" y="417" font-size="13" fill="#646A73">参数增量 ＜0.03%，打通顶层损失直达底层的梯度专线</text>
+<rect x="744" y="455" width="416" height="100" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="760" y="485" font-size="16" fill="#1F2329" font-weight="bold">总装第一铁律：插槽等宽与封口对齐</text>
+<text x="760" y="513" font-size="13" fill="#646A73">无论挂载 GQA、GDN、KDA 还是 MLA，子层进出口一律对齐 (B,</text>
+<text x="760" y="535" font-size="13" fill="#646A73">S, d)，栈顶必配 final_norm 锁方差</text>
+<text x="40" y="636" font-size="12" fill="#646A73">来源：案例模型 config.json (full_attention_interval=4)；某万亿 MoE &amp; Attention Residuals (arXiv:2603.15031)</text>
+</svg>

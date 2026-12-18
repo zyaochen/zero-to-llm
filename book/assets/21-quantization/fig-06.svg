@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="1200" height="560" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif'>
+<rect x="0" y="0" width="1200" height="560" rx="16" fill="#FAFBFD" stroke="#DEE0E3"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold">端侧靠 W4A16 装进单卡，云端靠细粒度 FP8 兑现并发四倍扩容</text>
+<text x="40" y="92" font-size="14" fill="#646A73">上方对比 Qwen3.8-27B 三档硬件部署账单；下方拆解单张 H100 80 GiB 全栈 FP8（严保 FP32 GDN 状态）的显存配比</text>
+<rect x="40" y="130" width="357" height="144" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="56" y="160" font-size="16" fill="#1F2329" font-weight="bold">端侧甜点：RTX 4090 (24 GiB)</text>
+<text x="56" y="188" font-size="13" fill="#646A73">方案：AWQ W4A16 (g=128) + Marlin 内核</text>
+<text x="56" y="210" font-size="13" fill="#646A73">权重实占 14.37 GiB；GDN FP32 态 0.14 GiB</text>
+<text x="56" y="232" font-size="13" fill="#646A73">净剩 7.29 GiB 装下 116K BF16 KV 长代码窗</text>
+<text x="56" y="254" font-size="13" fill="#646A73">单流 4K 解码屋顶 63.7 tok/s（实测 ~58 tok/s）</text>
+<rect x="421" y="130" width="357" height="144" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="437" y="160" font-size="16" fill="#1F2329" font-weight="bold">工作站进阶：RTX 5090 (32 GiB)</text>
+<text x="437" y="188" font-size="13" fill="#646A73">方案：原生细粒度 FP8 权重 + 校准 FP8 KV</text>
+<text x="437" y="210" font-size="13" fill="#646A73">权重占 25.15 GiB；跑满 32K 后仍余 3.31 GiB</text>
+<text x="437" y="232" font-size="13" fill="#646A73">1.79 TB/s GDDR7 支撑单流 65.6 tok/s 屋顶</text>
+<text x="437" y="254" font-size="13" fill="#646A73">解锁原生 FP8/FP4 算力，长文 Prefill 同步翻倍</text>
+<rect x="803" y="130" width="357" height="166" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="819" y="160" font-size="16" fill="#1F2329" font-weight="bold">云端主力：H100 80 GiB / Blackwell</text>
+<text x="819" y="188" font-size="13" fill="#646A73">方案：1×128 + 128×128 细粒度 FP8 + FP8 KV</text>
+<text x="819" y="210" font-size="13" fill="#646A73">32K 满载并发从全 BF16 的 11 路飙至 42 路 (3.8×</text>
+<text x="819" y="232" font-size="13" fill="#646A73">)</text>
+<text x="819" y="254" font-size="13" fill="#646A73">SWE-bench / MATH 掉点 ＜ 0.5%，吞吐翻 2.2×</text>
+<text x="819" y="276" font-size="13" fill="#646A73">Blackwell 叠 NVFP4 再将 MoE 显存与通信砍半</text>
+<text x="40" y="326" font-size="15" fill="#1F2329" font-weight="bold">单张 H100 SXM5（80.00 GiB）服务 Qwen3.8-27B 全栈 FP8 的显存分配总账（42 路 32K 满载并发）</text>
+<rect x="40" y="338" width="352" height="38" rx="4" fill="#3370FF" stroke="#FFFFFF" stroke-width="2"/>
+<rect x="392" y="338" width="84" height="38" rx="4" fill="#8F959E" stroke="#FFFFFF" stroke-width="2"/>
+<rect x="476" y="338" width="684" height="38" rx="4" fill="#FF8800" stroke="#FFFFFF" stroke-width="2"/>
+<line x1="216" y1="378" x2="216" y2="388" stroke="#82A7FC" stroke-width="1"/>
+<text x="127" y="402" font-size="13" fill="#245BDB">细粒度 FP8 权重 25.15 GiB</text>
+<text x="127" y="420" font-size="12" fill="#646A73">31%</text>
+<line x1="434" y1="378" x2="434" y2="388" stroke="#DEE0E3" stroke-width="1"/>
+<text x="348" y="402" font-size="13" fill="#646A73">运行时与激活缓冲 6.00 GiB</text>
+<text x="348" y="420" font-size="12" fill="#646A73">8%</text>
+<line x1="818" y1="378" x2="818" y2="388" stroke="#FFBA6B" stroke-width="1"/>
+<text x="686" y="402" font-size="13" fill="#D46B08">GDN FP32 定长态与全局 KV 池 48.85 GiB</text>
+<text x="686" y="420" font-size="12" fill="#646A73">61%</text>
+<rect x="40" y="446" width="1120" height="48" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="56" y="473" font-size="14" fill="#1F2329">下一站悬念：若金融与核心代码要求输出分布与原版 100.00% 数学无损等价，如何靠投机解码再提速 3×？见第 22 篇。</text>
+<text x="40" y="536" font-size="12" fill="#646A73">来源：本篇第 5 章对账脚本实算；核对 RTX 4090 / RTX 5090 / H100 SXM5 规格与 DeepSeek-V3/V4 部署实践</text>
+</svg>

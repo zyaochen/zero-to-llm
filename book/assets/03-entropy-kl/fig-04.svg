@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 530" width="1200" height="530" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif'>
+<rect x="0" y="0" width="1200" height="530" rx="16" fill="#FAFBFD" stroke="#DEE0E3"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold">248K 大词表表面 PPL 虚高假劣，换算 UTF-8 字节口径 BPB 真实夺冠</text>
+<text x="40" y="92" font-size="14" fill="#646A73">同一份 10 MB（10,000,000 字节）中英代码验证集，词元数 T 随词表扩容缩短 41% 导致 PPL 分母错位</text>
+<rect x="280" y="127" width="14" height="14" rx="3" fill="#FF8800" stroke="#FF8800" stroke-width="1"/>
+<text x="300" y="138" font-size="13" fill="#646A73">表面单步 PPL（受词表长度扭曲）</text>
+<rect x="523" y="127" width="14" height="14" rx="3" fill="#3370FF" stroke="#3370FF" stroke-width="1"/>
+<text x="543" y="138" font-size="13" fill="#646A73">全文总比特 Mbits（UTF-8 固定分母）</text>
+<text x="268" y="190" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">小词表 32K</text>
+<rect x="280" y="162" width="830" height="20" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="280" y="162" width="370" height="20" rx="4" fill="#FF8800" stroke="#FF8800" stroke-width="1"/>
+<text x="658" y="177" font-size="13" fill="#646A73">7.3</text>
+<rect x="280" y="188" width="830" height="20" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="280" y="188" width="479" height="20" rx="4" fill="#3370FF" stroke="#3370FF" stroke-width="1"/>
+<text x="767" y="203" font-size="13" fill="#646A73">9.464</text>
+<text x="268" y="254" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">大词表 248K</text>
+<rect x="280" y="226" width="830" height="20" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="280" y="226" width="830" height="20" rx="4" fill="#FF8800" stroke="#FF8800" stroke-width="1"/>
+<text x="1118" y="241" font-size="13" fill="#646A73">16.4</text>
+<rect x="280" y="252" width="830" height="20" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="280" y="252" width="396" height="20" rx="4" fill="#3370FF" stroke="#3370FF" stroke-width="1"/>
+<text x="684" y="267" font-size="13" fill="#646A73">7.829</text>
+<rect x="40" y="298" width="548" height="100" rx="12" fill="#FFFFFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="56" y="328" font-size="16" fill="#1F2329" font-weight="bold">为什么大词表虽然表面 PPL 偏高，实际却是压缩真冠军？</text>
+<text x="56" y="356" font-size="13" fill="#646A73">大词表一次吞下完整多语词组与缩进，单词元承载更多字节</text>
+<text x="56" y="378" font-size="13" fill="#646A73">全文词元数减少 41%，总比特仅 7.829 Mbits（0.7829 BPB），远优于小词表</text>
+<rect x="612" y="298" width="548" height="100" rx="12" fill="#FFFFFF" stroke="#8EE085" stroke-width="1"/>
+<text x="628" y="328" font-size="16" fill="#1F2329" font-weight="bold">无污染跨架构评测双防线（找瓶颈与做取舍）</text>
+<text x="628" y="356" font-size="13" fill="#646A73">分母防线：用全集有效词元累计总 NLL 除以固定 N_bytes × ln 2 统一报 BPB</text>
+<text x="628" y="378" font-size="13" fill="#646A73">边界防线：长文采用重叠滑窗（如窗 2048 步幅 1024），左半上文与 pad 全置 -100</text>
+<rect x="40" y="420" width="1120" height="49" rx="12" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1"/>
+<text x="56" y="448" font-size="15" fill="#1F2329">评测红线：PPL 仅限同一分词器内部前后对比；跨架构横向选型一律对齐 UTF-8 字节报 BPB。</text>
+<text x="40" y="506" font-size="12" fill="#646A73">来源：Chinchilla (2022) 与 Hugging Face 滑窗评测规范；本篇第 3 章四模型同源 10 MB 语料核算账单</text>
+</svg>

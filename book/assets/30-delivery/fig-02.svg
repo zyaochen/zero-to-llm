@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 710" width="1200" height="710" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif'>
+<rect x="0" y="0" width="1200" height="710" rx="16" fill="#FAFBFD" stroke="#DEE0E3"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold">五元组版本锁单把四类隐性状态漂移收束为唯一制品指纹</text>
+<text x="40" y="92" font-size="14" fill="#646A73">左侧四类漂移源经规范化序列化合成为不可变 Manifest，右侧按解码温度分流执行确定性与统计容差门禁</text>
+<rect x="40" y="134" width="350" height="100" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="56" y="164" font-size="16" fill="#1F2329" font-weight="bold">① 模型权重与分词模板锁</text>
+<text x="56" y="192" font-size="13" fill="#646A73">Qwen3.8-27B-FP8 Safetensors SHA256</text>
+<text x="56" y="214" font-size="13" fill="#646A73">tokenizer.json 与 enable_thinking 三参锁</text>
+<rect x="40" y="248" width="350" height="100" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="56" y="277" font-size="16" fill="#1F2329" font-weight="bold">② 提示词与 MCP 工具契约锁</text>
+<text x="56" y="305" font-size="13" fill="#646A73">系统提示词 Git Blob 哈希（禁后台裸改）</text>
+<text x="56" y="327" font-size="13" fill="#646A73">MCP 只读工具 JSON Schema 版本摘要</text>
+<rect x="40" y="361" width="350" height="100" rx="12" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1"/>
+<text x="56" y="391" font-size="16" fill="#1F2329" font-weight="bold">③ 检索切块与嵌入空间契约锁</text>
+<text x="56" y="419" font-size="13" fill="#646A73">父子切块参数 + BGE-M3 embedding_model_id</text>
+<text x="56" y="441" font-size="13" fill="#646A73">只读物理索引快照 kb_pay_v20</text>
+<rect x="40" y="474" width="350" height="100" rx="12" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1"/>
+<text x="56" y="504" font-size="16" fill="#1F2329" font-weight="bold">④ 引擎双态池 + ⑤ 黄金集快照锁</text>
+<text x="56" y="532" font-size="13" fill="#646A73">vLLM V1 Image Digest + GDN/KV 双池比例</text>
+<text x="56" y="554" font-size="13" fill="#646A73">N=600 冻结评测集与裁判提示词 SHA256</text>
+<rect x="445" y="200" width="310" height="166" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="461" y="230" font-size="16" fill="#1F2329" font-weight="bold">不可变交付清单 Manifest</text>
+<text x="461" y="258" font-size="13" fill="#646A73">CanonicalJSON 递归字典序排键</text>
+<text x="461" y="280" font-size="13" fill="#646A73">剔除多余空白后 UTF-8 编码求摘要</text>
+<text x="461" y="302" font-size="13" fill="#646A73">D_release = SHA256(Canonical(h))</text>
+<text x="461" y="324" font-size="13" fill="#646A73">预发与生产容器启动探针强校验前 16 位</text>
+<text x="461" y="346" font-size="13" fill="#646A73">任一子项失配立即拒绝挂载流量</text>
+<polyline points="394,184 423,184 423,283 441,283" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="431,277 441,283 431,289" fill="#8F959E"/>
+<polyline points="394,297 423,297 423,283 441,283" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="431,277 441,283 431,289" fill="#8F959E"/>
+<polyline points="394,411 423,411 423,283 441,283" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="431,277 441,283 431,289" fill="#8F959E"/>
+<polyline points="394,524 423,524 423,283 441,283" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="431,277 441,283 431,289" fill="#8F959E"/>
+<rect x="810" y="156" width="350" height="122" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="826" y="186" font-size="16" fill="#1F2329" font-weight="bold">贪心回归门禁（T = 0 + 批不变内核）</text>
+<text x="826" y="214" font-size="13" fill="#646A73">开启 batch-invariant 确定性归约算子</text>
+<text x="826" y="236" font-size="13" fill="#646A73">消除并发拼批形状引发的浮点顺序漂移</text>
+<text x="826" y="258" font-size="13" fill="#646A73">硬断言：600 题单题逐词匹配率 ≥ 99.5%</text>
+<rect x="810" y="304" width="350" height="144" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="826" y="333" font-size="16" fill="#1F2329" font-weight="bold">弹性思考采样门禁（T ＞ 0 + 固定种子）</text>
+<text x="826" y="361" font-size="13" fill="#646A73">锁死 seed、温度、top_p 与 top_k</text>
+<text x="826" y="383" font-size="13" fill="#646A73">容忍硬件微扰但严控同题配对统计偏差</text>
+<text x="826" y="405" font-size="13" fill="#646A73">硬断言：|p_repro - p_claim| ≤ 1.96 ×</text>
+<text x="826" y="427" font-size="13" fill="#646A73">SE_pair</text>
+<polyline points="759,259 788,259 788,217 806,217" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="796,211 806,217 796,223" fill="#8F959E"/>
+<polyline points="759,307 788,307 788,375 806,375" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="796,369 806,375 796,381" fill="#8F959E"/>
+<rect x="40" y="594" width="1120" height="49" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="56" y="623" font-size="15" fill="#1F2329">防漂移底线：不锁死分词模板、向量索引与引擎内核配置，单纯给业务 Python 代码打 Git Tag 无法复现任何评测数字。</text>
+<text x="40" y="686" font-size="12" fill="#646A73">来源：SLSA v1.0、PyTorch Reproducibility Guide、Thinking Machines Batch-Invariant Kernels (2025)</text>
+</svg>

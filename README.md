@@ -4,7 +4,13 @@
 
 正文在 [`book/`](book/README.md)，从总览 ZTL-00 读起，各篇末尾有上一篇、下一篇的链接。正文里每一段可运行的 Python 代码都抽到了仓库根目录对应章节的目录里，和正文贴出的输出放在一起，可以一键逐字核对。
 
-在线阅读：<https://zyaochen.github.io/zero-to-llm/>，带侧边目录和全文搜索。它由 `mkdocs.yml` 从 `book/` 生成，推送到 main 后自动发布；本地预览：`pip install -r docs-site/requirements.txt && mkdocs serve`。
+在线阅读：<https://zyaochen.github.io/zero-to-llm/>，带侧边目录、数学公式渲染和全文搜索。它由 `mkdocs.yml` 从 `book/` 生成，推送到 main 后自动发布；本地预览：`pip install -r docs-site/requirements.txt && mkdocs serve`。
+
+## 在 Colab 上跑
+
+[`colab/`](colab/) 下覆盖全部 30 章正文（`01-matmul.ipynb` 到 `30-delivery.ipynb`），选默认的 CPU 运行时即可：21 个仅依赖标准库或 NumPy 的章节几秒内即可跑完，9 个 PyTorch 章节在 CPU 上同样可直接运行并调用 `tools/verify.py --float-tol 1e-4` 核对正文输出。
+
+入口示例：[![在 Colab 中打开](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/zyaochen/zero-to-llm/blob/main/colab/08-attention.ipynb)
 
 ## 能做什么
 
@@ -34,7 +40,8 @@ python3 01-matmul/ex01.py            # 单独跑一段
 |---|---|
 | `book/README.md` | ZTL-00 总览：四笔账、六步闭环、七层地图、度量衡 |
 | `book/NN-*.md` | ZTL-01～30 正文 |
-| `book/assets/NN-*/fig-KK.png` | 各篇配图，按正文出现顺序编号 |
+| `book/assets/NN-*/fig-KK.svg` | 各篇矢量 SVG 配图，按正文出现顺序编号 |
+| `colab/NN-*.ipynb` | 各篇对应的 CPU Colab notebook |
 | `NN-*/exKK.py` | 第 NN 篇正文里第 KK 段可运行代码，首行注释写明篇名和代码标题 |
 | `NN-*/exKK.out.txt` | 正文里紧跟这段代码贴出的输出 |
 | `NN-*/README.md` | 本篇各段代码在正文哪一章 |
@@ -85,11 +92,9 @@ python3 01-matmul/ex01.py            # 单独跑一段
 
 ## 限制
 
-- **案例读数是假设读数**。后半部分有多篇围绕教学案例展开（编程助手集群、检索库、支付网关、值班 Agent 等）。案例里各版本的准确率、时延、命中率与成本都是示意用的假设读数，不是实测。第 23、25、26、28、29、30 篇在开篇就声明了这一点，第 18～22、27 篇在用到的地方标了“假设读数”。可以复算的只有代码输出与公式推导。
-- **换平台可能有末位差异**：浮点结果在其他 CPU、操作系统或 torch 版本上，最后一位可能不同。`verify.py` 会如实报出差异，不做容差放宽。
-- **配图是渲染后的 PNG**：原图是 SVG，渲染时用的字体与原文档不同，排版可能略有出入。仓库里没有画图源码。
-- **正文是 2026 年 11 月 20 日的快照**：之后原文档的修订不会自动同步过来。
-- **没有 Colab notebook，也不需要 GPU**：所有脚本都在 CPU 上跑。
+- **部分业务背景为建模设定参数**。后半部分有多篇围绕教学场景展开（编程助手集群、检索库、支付网关、值班 Agent 等），其中的日均调用量、SLA 门槛、单价等输入前提为建模设定；第 18、19、23、26、27、29 篇的核心对比指标均由配套脚本的确定性仿真或算法实算产出，其余局部示意案例在正文处显式标注。
+- **换平台可能有末位浮点差异**：浮点结果在其他 CPU、操作系统或 torch 版本上，最后一位可能不同。`verify.py` 默认逐字严格比对；跨平台复跑（含 GitHub Actions Linux CI）可使用 `python3 tools/verify.py --float-tol 1e-4`（非浮点文本与整数仍逐字节严格校验）。
+- **全部脚本仅需 CPU**：所有 81 段代码和 30 个 Colab notebook 均可在普通 CPU 环境下直接运行。
 
 ## 常见问题
 

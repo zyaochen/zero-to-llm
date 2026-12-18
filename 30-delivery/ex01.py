@@ -10,7 +10,9 @@ def canonical_digest(locks: dict) -> str:
     raw = json.dumps(locks, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
     return hashlib.sha256(raw.encode("utf-8")).hexdigest()[:16]
 
-def verify_reproducibility(manifest: dict, run_report: dict) -> tuple[bool, str, list[str]]:
+def verify_reproducibility(
+    manifest: dict, run_report: dict, greedy_min: float = 0.995, z_crit: float = 1.96
+) -> tuple[bool, str, list[str]]:
     errs = []
     locks = manifest.get("locks", {})
     for key in REQUIRED_TUPLES:
@@ -18,16 +20,16 @@ def verify_reproducibility(manifest: dict, run_report: dict) -> tuple[bool, str,
             errs.append(f"MISSING:{key}")
     n = run_report["n_total"]
     if run_report["temperature"] == 0.0:
-        if run_report["exact_match_cnt"] / n < 0.995:
-            errs.append(f"GREEDY_DRIFT:{run_report['exact_match_cnt']}/{n}<99.5%")
+        if run_report["exact_match_cnt"] / n < greedy_min:
+            errs.append(f"GREEDY_DRIFT:{run_report['exact_match_cnt']}/{n}<{greedy_min:.1%}")
     else:
         if run_report.get("seed") is None:
             errs.append("MISSING_SEED_FOR_SAMPLING")
         n10, n01 = run_report["win_repro"], run_report["loss_repro"]
         se_pair = math.sqrt(max(n10 + n01, 1)) / n
         diff = abs(n10 - n01) / n
-        if diff > 1.96 * se_pair:
-            errs.append(f"SAMPLING_DRIFT:{diff:.4f}>{1.96*se_pair:.4f}")
+        if diff > z_crit * se_pair:
+            errs.append(f"SAMPLING_DRIFT:{diff:.4f}>{z_crit * se_pair:.4f}")
     return (len(errs) == 0), canonical_digest(locks), errs
 
 rc1_manifest = {"locks": {

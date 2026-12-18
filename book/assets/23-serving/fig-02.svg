@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" width="1200" height="500" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif'>
+<rect x="0" y="0" width="1200" height="500" rx="16" fill="#FAFBFD" stroke="#DEE0E3"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold">利用率越过八成后排队等待按 ρ/(1−ρ) 非线性放大</text>
+<text x="40" y="92" font-size="14" fill="#646A73">Kingman 近似下排队等待放大倍数 ρ/(1−ρ) 随利用率变化（公式推导，非实测）</text>
+<text x="258" y="150" font-size="14" fill="#1F2329" text-anchor="end">ρ = 0.50</text>
+<rect x="270" y="132" width="700" height="26" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="270" y="132" width="14" height="26" rx="4" fill="#3370FF" stroke="#3370FF" stroke-width="1"/>
+<text x="292" y="150" font-size="13" fill="#646A73">1 倍  基准</text>
+<text x="258" y="192" font-size="14" fill="#1F2329" text-anchor="end">ρ = 0.80（定容红线）</text>
+<rect x="270" y="174" width="700" height="26" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="270" y="174" width="57" height="26" rx="4" fill="#3370FF" stroke="#3370FF" stroke-width="1"/>
+<text x="335" y="192" font-size="13" fill="#646A73">4 倍</text>
+<text x="258" y="234" font-size="14" fill="#1F2329" text-anchor="end">ρ = 0.95</text>
+<rect x="270" y="216" width="700" height="26" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="270" y="216" width="271" height="26" rx="4" fill="#FF8800" stroke="#FF8800" stroke-width="1"/>
+<text x="549" y="234" font-size="13" fill="#646A73">19 倍</text>
+<text x="258" y="276" font-size="14" fill="#1F2329" text-anchor="end">ρ = 0.98</text>
+<rect x="270" y="258" width="700" height="26" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="270" y="258" width="700" height="26" rx="4" fill="#F54A45" stroke="#F54A45" stroke-width="1"/>
+<text x="978" y="276" font-size="13" fill="#646A73">49 倍</text>
+<rect x="40" y="312" width="548" height="122" rx="12" fill="#FFFFFF" stroke="#F98E8B" stroke-width="1"/>
+<text x="56" y="342" font-size="16" fill="#1F2329" font-weight="bold">非线性排队放大铁律：W_q ∝ ρ / (1 − ρ)</text>
+<text x="56" y="370" font-size="13" fill="#646A73">ρ=0.50 时放大 1 倍；ρ=0.80 时放大 4 倍（定容安全红线）</text>
+<text x="56" y="392" font-size="13" fill="#646A73">ρ=0.95 升至 19 倍；ρ=0.98 升至 49 倍，P99 TTFT 飙破 8.4s</text>
+<text x="56" y="414" font-size="13" fill="#646A73">长短悬殊的 16K 代码请求抬高变异系数 c_s^2，进一步加剧队头积压</text>
+<rect x="612" y="312" width="548" height="122" rx="12" fill="#FFFFFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="628" y="342" font-size="16" fill="#1F2329" font-weight="bold">单卡甜点池与多机集群定容基线对照</text>
+<text x="628" y="370" font-size="13" fill="#646A73">单张 RTX 5090(32GiB) 装 FP8 Qwen3.8-27B(27GB)，撑部门轻量低并发</text>
+<text x="628" y="392" font-size="13" fill="#646A73">单张 H100(80GiB) 装 BF16(54GB) 留 31GB，64KiB/词较 32B 扩容近 3 倍</text>
+<text x="628" y="414" font-size="13" fill="#646A73">无论单卡或多机，采购卡数一律按 高峰QPS / (饱和率×0.80) 向上取整</text>
+<text x="40" y="476" font-size="12" fill="#646A73">来源：排队论 Kingman 近似公式 W_q ∝ ρ/(1−ρ)；DistServe (OSDI 2024) 与 Sarathi-Serve (OSDI 2024)</text>
+</svg>

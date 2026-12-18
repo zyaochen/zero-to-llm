@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="1200" height="600" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif'>
+<rect x="0" y="0" width="1200" height="600" rx="16" fill="#FAFBFD" stroke="#DEE0E3"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold">UTF-8 单字节托底消灭未知词，子词合并把序列压回四分之一</text>
+<text x="40" y="92" font-size="14" fill="#646A73">同一段 40 KB（40,960 B）中英代码混合语料在四种切分粒度下的词步数 S 与延迟红线对比</text>
+<rect x="40" y="132" width="548" height="122" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1"/>
+<text x="56" y="162" font-size="16" fill="#1F2329" font-weight="bold">混合样本字节拆解："    if addr == 0x10: # 阈值 🚀"</text>
+<text x="56" y="190" font-size="13" fill="#646A73">ASCII 缩进与十六进制地址：1 B/字符（0x20, 0x30, 0x78...）</text>
+<text x="56" y="212" font-size="13" fill="#646A73">中文技术注释“阈值”：3 B/字（\xe9\x98\x88 与 \xe5\x80\xbc）</text>
+<text x="56" y="234" font-size="13" fill="#646A73">罕见绘文字 🚀（U+1F680）：4 B（\xf0\x9f\x9a\x80），256 底表全覆盖</text>
+<rect x="612" y="132" width="548" height="122" rx="12" fill="#FFFFFF" stroke="#FFBA6B" stroke-width="1"/>
+<text x="628" y="162" font-size="16" fill="#1F2329" font-weight="bold">三条朴素切分路线的工程死胡同</text>
+<text x="628" y="190" font-size="13" fill="#646A73">按整词切分（500K+）：新造驼峰变量与拼写变体坍缩为 ＜unk＞</text>
+<text x="628" y="212" font-size="13" fill="#646A73">按 Unicode 码点（150K+）：古汉字嵌入欠训练，英文逐字母拉长序列</text>
+<text x="628" y="234" font-size="13" fill="#646A73">纯 256 字节流：虽零未知词，但序列涨超 4 倍引爆 18.7× 二次注意力</text>
+<text x="40" y="288" font-size="15" fill="#1F2329" font-weight="bold">40 KB（40,960 B）中英代码混合文件编码后的序列长度 S（越短越好）</text>
+<text x="263" y="334" font-size="14" fill="#1F2329" text-anchor="end">纯 UTF-8 字节流 (V=256)</text>
+<rect x="275" y="316" width="491" height="26" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="275" y="316" width="491" height="26" rx="4" fill="#F54A45" stroke="#F54A45" stroke-width="1"/>
+<text x="774" y="334" font-size="13" fill="#646A73">40960 词  r=1.00 B/tok｜零 OOV，s² 算力激增 18.7×</text>
+<text x="263" y="376" font-size="14" fill="#1F2329" text-anchor="end">Unicode 码点表 (V=150K)</text>
+<rect x="275" y="358" width="491" height="26" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="275" y="358" width="289" height="26" rx="4" fill="#FF8800" stroke="#FF8800" stroke-width="1"/>
+<text x="572" y="376" font-size="13" fill="#646A73">24094 词  r=1.70 B/tok｜英文与代码标识符逐字符拆碎</text>
+<text x="263" y="418" font-size="14" fill="#1F2329" text-anchor="end">早期英文 BPE (V=32K)</text>
+<rect x="275" y="400" width="491" height="26" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="275" y="400" width="234" height="26" rx="4" fill="#FF8800" stroke="#FF8800" stroke-width="1"/>
+<text x="517" y="418" font-size="13" fill="#646A73">19505 词  r=2.10 B/tok｜中文与多空格缩进退回单字节</text>
+<text x="263" y="460" font-size="14" fill="#1F2329" text-anchor="end">Qwen3.8 Byte-BPE (V=248K)</text>
+<rect x="275" y="442" width="491" height="26" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="275" y="442" width="114" height="26" rx="4" fill="#34C724" stroke="#34C724" stroke-width="1"/>
+<text x="397" y="460" font-size="13" fill="#646A73">9481 词  r=4.32 B/tok｜零 OOV 且词步较字节流直降 76.9%</text>
+<rect x="40" y="492" width="1120" height="49" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="56" y="520" font-size="15" fill="#1F2329">第一性原理：以 0..255 单字节锁死完备性下界（全球任意字节流零未知词），靠高频对迭代合并锁死序列长度上界。</text>
+<text x="40" y="576" font-size="12" fill="#646A73">来源：RFC 3629 UTF-8 标准、GPT-2 Byte-level BPE 与 Qwen3.8-27B 248K 词表压缩率推演</text>
+</svg>

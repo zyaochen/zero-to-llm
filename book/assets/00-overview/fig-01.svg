@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 670" width="1200" height="670" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif'>
+<rect x="0" y="0" width="1200" height="670" rx="16" fill="#FAFBFD" stroke="#DEE0E3"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold">每个算法与系统决策，最终都落在四笔可验算的物理硬账单上</text>
+<text x="40" y="92" font-size="14" fill="#646A73">顶层锁定工作负载规格（总参/激活参 P、序列长 S、并发 B），向下映射为效果、显存、时延与成本四列交换律</text>
+<rect x="40" y="124" width="1120" height="82" rx="12" fill="#F2F3F5" stroke="#DEE0E3" stroke-width="1"/>
+<text x="56" y="155" font-size="18" fill="#1F2329" font-weight="bold">统一工作负载输入规格：参数 P（总参管存储 / 激活参管算力） × 序列长度 S（至 1M） × 并发 B × 目标 GPU 规格</text>
+<text x="56" y="185" font-size="14" fill="#646A73">同一组底层变量同时驱动四笔账：改动词表、线性混合层比、量化位宽或投机步长，必然在四列间发生定量交换</text>
+<line x1="172" y1="228" x2="1028" y2="228" stroke="#8F959E" stroke-width="2"/>
+<line x1="600" y1="206" x2="600" y2="228" stroke="#8F959E" stroke-width="2"/>
+<polyline points="172,228 172,250" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="166,240 172,250 178,240" fill="#8F959E"/>
+<polyline points="458,228 458,250" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="452,240 458,250 464,240" fill="#8F959E"/>
+<polyline points="742,228 742,250" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="736,240 742,250 748,240" fill="#8F959E"/>
+<polyline points="1028,228 1028,250" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="1022,240 1028,250 1034,240" fill="#8F959E"/>
+<rect x="40" y="252" width="265" height="254" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="56" y="281" font-size="16" fill="#1F2329" font-weight="bold">① 效果账</text>
+<text x="56" y="309" font-size="13" fill="#646A73">记号：PPL / 跨词表 BPB；评测 p̂ ±</text>
+<text x="56" y="331" font-size="13" fill="#646A73">SE</text>
+<text x="56" y="353" font-size="13" fill="#646A73">物理墙：缩放定律幂律与抽样统计方差</text>
+<text x="56" y="375" font-size="13" fill="#646A73">核心杠杆：五级去污、Block AttnRes、</text>
+<text x="56" y="397" font-size="13" fill="#646A73">GRPO/RLVR、弹性思考、RAG 归因门禁</text>
+<text x="56" y="419" font-size="13" fill="#646A73">主责篇：ZTL-02 / 03 / 13~18 / 25</text>
+<text x="56" y="441" font-size="13" fill="#646A73">~28</text>
+<rect x="325" y="252" width="265" height="254" rx="12" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1"/>
+<text x="341" y="281" font-size="16" fill="#1F2329" font-weight="bold">② 显存账</text>
+<text x="341" y="309" font-size="13" fill="#646A73">记号：权重 + 线性 KV + 定长状态 +</text>
+<text x="341" y="331" font-size="13" fill="#646A73">激活/系统</text>
+<text x="341" y="353" font-size="13" fill="#646A73">物理墙：单卡与集群 HBM 容量硬顶（</text>
+<text x="341" y="375" font-size="13" fill="#646A73">80 GiB）</text>
+<text x="341" y="397" font-size="13" fill="#646A73">核心杠杆：GQA → MLA → 3:1</text>
+<text x="341" y="419" font-size="13" fill="#646A73">GDN/KDA 定长态 → 压缩注意力、分层</text>
+<text x="341" y="441" font-size="13" fill="#646A73">缓存</text>
+<text x="341" y="463" font-size="13" fill="#646A73">主责篇：ZTL-06 / 08 / 12 / 15 /</text>
+<text x="341" y="485" font-size="13" fill="#646A73">21 / 24</text>
+<rect x="610" y="252" width="265" height="254" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="626" y="281" font-size="16" fill="#1F2329" font-weight="bold">③ 时延账</text>
+<text x="626" y="309" font-size="13" fill="#646A73">记号：T = TTFT + N_out × TPOT</text>
+<text x="626" y="331" font-size="13" fill="#646A73">物理墙：Prefill 稠密算力墙 vs</text>
+<text x="626" y="353" font-size="13" fill="#646A73">Decode 带宽墙</text>
+<text x="626" y="375" font-size="13" fill="#646A73">核心杠杆：混合双态池、FlashMLA 矩</text>
+<text x="626" y="397" font-size="13" fill="#646A73">阵吸收、MTP 投机解码 + ReplaySSM、</text>
+<text x="626" y="419" font-size="13" fill="#646A73">PD 分离</text>
+<text x="626" y="441" font-size="13" fill="#646A73">主责篇：ZTL-01 / 06 / 19 / 20 /</text>
+<text x="626" y="463" font-size="13" fill="#646A73">22 / 23</text>
+<rect x="895" y="252" width="265" height="254" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="911" y="281" font-size="16" fill="#1F2329" font-weight="bold">④ 成本账</text>
+<text x="911" y="309" font-size="13" fill="#646A73">记号：卡时单价 × 时长 或 输入/缓存</text>
+<text x="911" y="331" font-size="13" fill="#646A73">/输出阶梯价</text>
+<text x="911" y="353" font-size="13" fill="#646A73">物理墙：双端 P99 SLO 门禁下的有效</text>
+<text x="911" y="375" font-size="13" fill="#646A73">吞吐上限</text>
+<text x="911" y="397" font-size="13" fill="#646A73">核心杠杆：单卡 Qwen3.8 与万亿 MoE</text>
+<text x="911" y="419" font-size="13" fill="#646A73">分流、只追加保前缀缓存、Agent 步数</text>
+<text x="911" y="441" font-size="13" fill="#646A73">熔断</text>
+<text x="911" y="463" font-size="13" fill="#646A73">主责篇：ZTL-06 / 11 / 23 / 24 /</text>
+<text x="911" y="485" font-size="13" fill="#646A73">27~30</text>
+<rect x="40" y="529" width="1120" height="82" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="56" y="560" font-size="18" fill="#1F2329" font-weight="bold">四笔账定量交换视角</text>
+<text x="56" y="590" font-size="15" fill="#646A73">总纲守恒律：世上没有白拿的涨点；用 3:1 线性定长态砍掉 75% 长窗 KV 就要管住短单状态槽上限，开长思维链提分就要算清线性暴涨的解码账单。</text>
+<text x="40" y="646" font-size="12" fill="#646A73">来源：Kaplan 2020；Williams Roofline 2008；三大谱系技术报告（2026 年 11 月核对）</text>
+</svg>

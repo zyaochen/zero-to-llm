@@ -1,6 +1,7 @@
-正常定位: status=RESOLVED turns=4 usd=0.0195
-  diagnosis: db-proxy retry leak exhausted 200 conn pool
-熔断交接: status=PARTIAL_HANDOFF turns=4 usd=0.0178
-  facts: ['auth-svc 403 spike after key-rot-v4']
-  blocked_by: read_k8s_secret: 403 Forbidden RBAC
-  human_cmd: kubectl auth can-i get secrets -n prod --as=sre-oncall
+无控 ReAct (25步硬顶)       | 闭环: 70.0% | 交接: 0.0% | 失控500:60/200 | 均步:11.0 | P50:$0.0271 P95:$0.3341 | 200单总费:$14.05
+受控 ReAct (三级熔断)        | 闭环: 75.5% | 交接:24.5% | 失控500: 0/200 | 均步: 4.7 | P50:$0.0234 P95:$0.0393 | 200单总费:$4.89
+失控循环阻断率: 100.0% | 200单总成本净省: 65.2%
+样本[正常定位]: status=RESOLVED turns=6 usd=0.0279 | pay-gw retry leak exhausted 200 conn pool
+样本[熔断交接]: status=PARTIAL_HANDOFF turns=4 usd=0.0186 fp=1ac178134aa8
+  facts=['auth-svc 403 spike after key-rot-v4'] | blocked_by=read_k8s_secret: 403 Forbidden RBAC
+  human_cmd=kubectl auth can-i get secrets -n prod --as=sre-oncall

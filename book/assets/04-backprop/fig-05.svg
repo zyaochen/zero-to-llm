@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 570" width="1200" height="570" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif'>
+<rect x="0" y="0" width="1200" height="570" rx="16" fill="#FAFBFD" stroke="#DEE0E3"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold">恒等残差打破连乘消失，深度注意力残差缓解百层冲淡</text>
+<text x="40" y="92" font-size="14" fill="#646A73">对比 93 层超深主干下纯串行、标准 Pre-Norm 等权残差与 Block AttnRes（把注意力旋转 90 度）的梯度通道</text>
+<rect x="40" y="132" width="548" height="122" rx="12" fill="#FFFFFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="56" y="162" font-size="16" fill="#1F2329" font-weight="bold">标准 Pre-Norm 恒等残差：保底高速路与 93 层冲淡困境</text>
+<text x="56" y="190" font-size="13" fill="#646A73">递推 x_{l+1} = x_l + f_l(Norm(x_l))，层间导数含单位阵 I</text>
+<text x="56" y="212" font-size="13" fill="#646A73">克服纯串行 93 层梯度模长衰减至 3.57e-07 的困境，支撑 Qwen3.8 的 64 层收敛</text>
+<text x="56" y="234" font-size="13" fill="#646A73">新痛点：93 层固定权重 1 累加使隐状态膨胀 5.14 倍，底层能量占比跌至 3.78%</text>
+<rect x="612" y="132" width="548" height="122" rx="12" fill="#FFFFFF" stroke="#8EE085" stroke-width="1"/>
+<text x="628" y="162" font-size="16" fill="#1F2329" font-weight="bold">Kimi K3 Block AttnRes（93 层 / 8 块）：深度维可学习路由</text>
+<text x="628" y="190" font-size="13" fill="#646A73">公式 h_l = Σ_{i＜l} α_{i→l} v_i，伪查询 w_l 全零初始化退化为均匀平均</text>
+<text x="628" y="212" font-size="13" fill="#646A73">手设对齐第 0 层的伪查询后，α_{0→top} 从 0.1111 升至 0.6582（模拟）</text>
+<text x="628" y="234" font-size="13" fill="#646A73">每层仅多一个 d 维伪查询；论文报告同等损失约等效 1.25 倍算力</text>
+<rect x="40" y="282" width="1120" height="41" rx="0" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="52" y="306" font-size="13" fill="#1F2329" font-weight="bold">写法</text>
+<text x="381" y="306" font-size="13" fill="#1F2329" font-weight="bold">模拟指标</text>
+<text x="799" y="306" font-size="13" fill="#1F2329" font-weight="bold">第 4 章代码输出</text>
+<rect x="40" y="322" width="1120" height="37" rx="0" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1"/>
+<text x="52" y="346" font-size="13" fill="#1F2329" font-weight="bold">纯串行深网</text>
+<text x="381" y="346" font-size="13" fill="#1F2329">梯度模长：穿 64 层 / 穿 93 层</text>
+<text x="799" y="346" font-size="13" fill="#1F2329">6.79e-05 / 3.57e-07</text>
+<rect x="40" y="360" width="1120" height="37" rx="0" fill="#F5F6F7" stroke="#DEE0E3" stroke-width="1"/>
+<text x="52" y="383" font-size="13" fill="#1F2329" font-weight="bold">标准 Pre-Norm 等权残差</text>
+<text x="381" y="383" font-size="13" fill="#1F2329">顶层膨胀倍数 / 第 0 层能量占比</text>
+<text x="799" y="383" font-size="13" fill="#1F2329">5.14 倍 / 3.78%</text>
+<rect x="40" y="396" width="1120" height="37" rx="0" fill="#F0FBEF" stroke="#DEE0E3" stroke-width="1"/>
+<text x="52" y="420" font-size="13" fill="#1F2329" font-weight="bold">Block AttnRes（手设伪查询）</text>
+<text x="381" y="420" font-size="13" fill="#1F2329">顶层幅值比 / 第 0 层权重</text>
+<text x="799" y="420" font-size="13" fill="#1F2329">0.73 倍 / 0.1111 → 0.6582</text>
+<rect x="40" y="456" width="1120" height="49" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="56" y="484" font-size="15" fill="#1F2329">序列注意力在词元轴上挑历史，Block AttnRes 在深度轴上挑前置层；表中数值来自 d=64 的 numpy 模拟，非真实模型实测。</text>
+<text x="40" y="546" font-size="12" fill="#646A73">来源：He et al. (2016)；Attention Residuals (arXiv:2603.15031, 2026) 与 Kimi K3 技术报告；本篇第 4 章 numpy 模拟</text>
+</svg>

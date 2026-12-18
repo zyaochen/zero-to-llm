@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" width="1200" height="680" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif'>
+<rect x="0" y="0" width="1200" height="680" rx="16" fill="#FAFBFD" stroke="#DEE0E3"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold">Pre-RMSNorm 把深层隐状态的增长从指数压成平方根</text>
+<text x="40" y="92" font-size="14" fill="#646A73">上半部对比入口稳压与出口门控两道防线，下半部是 64 层随机权重残差流的模拟结果</text>
+<rect x="40" y="132" width="546" height="122" rx="12" fill="#FFFFFF" stroke="#F98E8B" stroke-width="1"/>
+<text x="56" y="162" font-size="16" fill="#1F2329" font-weight="bold">传统 Pre-RMSNorm 支路（仅管入口，漏管出口）</text>
+<text x="56" y="190" font-size="13" fill="#646A73">残差主干 x_{l+1} = x_l + F(RMSNorm(x_l)) 保住反向单位阵 I</text>
+<text x="56" y="212" font-size="13" fill="#646A73">隐患 1：深层 Q, K 投影模长缓步爬升，内积冲高致 Softmax 独热饱和</text>
+<text x="56" y="234" font-size="13" fill="#646A73">隐患 2：首词元充当注意力汇聚坑（Attention Sink），输出迸发百倍离群尖刺</text>
+<rect x="614" y="132" width="546" height="166" rx="12" fill="#FFFFFF" stroke="#8EE085" stroke-width="1"/>
+<text x="630" y="162" font-size="16" fill="#1F2329" font-weight="bold">2026 三大旗舰联合防爆支路（入口稳压 + 出口门控限幅）</text>
+<text x="630" y="190" font-size="13" fill="#646A73">入口：FP32 均方归约 Pre-RMSNorm + 头维度 QK-Norm 锁死点积上界</text>
+<text x="630" y="212" font-size="13" fill="#646A73">注意力出口：Qwen3.8 (attn_output_gate) 与 Kimi K3 (Gated MLA) 乘 Swish</text>
+<text x="630" y="234" font-size="13" fill="#646A73">门控</text>
+<text x="630" y="256" font-size="13" fill="#646A73">前馈与跨层：DeepSeek-V4 设 swiglu_limit=10 截峰；Kimi K3 用 Block</text>
+<text x="630" y="278" font-size="13" fill="#646A73">AttnRes 路由</text>
+<text x="40" y="332" font-size="15" fill="#1F2329" font-weight="bold">64 层残差流的隐状态 RMS：无归一化每层约乘 √2，Pre-RMSNorm 只按 √层数 缓涨</text>
+<rect x="40" y="352" width="1120" height="41" rx="0" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="52" y="376" font-size="13" fill="#1F2329" font-weight="bold">层数</text>
+<text x="221" y="376" font-size="13" fill="#1F2329" font-weight="bold">无归一化 RMS</text>
+<text x="538" y="376" font-size="13" fill="#1F2329" font-weight="bold">Pre-RMSNorm RMS</text>
+<text x="855" y="376" font-size="13" fill="#1F2329" font-weight="bold">对照 √(层数+1)</text>
+<rect x="40" y="392" width="1120" height="37" rx="0" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1"/>
+<text x="52" y="416" font-size="13" fill="#1F2329" font-weight="bold">8</text>
+<text x="221" y="416" font-size="13" fill="#1F2329">15.6</text>
+<text x="538" y="416" font-size="13" fill="#1F2329">2.97</text>
+<text x="855" y="416" font-size="13" fill="#1F2329">3.00</text>
+<rect x="40" y="430" width="1120" height="37" rx="0" fill="#F5F6F7" stroke="#DEE0E3" stroke-width="1"/>
+<text x="52" y="453" font-size="13" fill="#1F2329" font-weight="bold">16</text>
+<text x="221" y="453" font-size="13" fill="#1F2329">273.5</text>
+<text x="538" y="453" font-size="13" fill="#1F2329">4.38</text>
+<text x="855" y="453" font-size="13" fill="#1F2329">4.12</text>
+<rect x="40" y="466" width="1120" height="37" rx="0" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1"/>
+<text x="52" y="490" font-size="13" fill="#1F2329" font-weight="bold">32</text>
+<text x="221" y="490" font-size="13" fill="#1F2329">55109.9</text>
+<text x="538" y="490" font-size="13" fill="#1F2329">5.94</text>
+<text x="855" y="490" font-size="13" fill="#1F2329">5.74</text>
+<rect x="40" y="504" width="1120" height="37" rx="0" fill="#F0FBEF" stroke="#DEE0E3" stroke-width="1"/>
+<text x="52" y="527" font-size="13" fill="#1F2329" font-weight="bold">64</text>
+<text x="221" y="527" font-size="13" fill="#1F2329">3435411975.4</text>
+<text x="538" y="527" font-size="13" fill="#1F2329">8.18</text>
+<text x="855" y="527" font-size="13" fill="#1F2329">8.06</text>
+<rect x="40" y="564" width="1120" height="49" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="56" y="593" font-size="15" fill="#1F2329">第 64 层两者相差 4.2e+08 倍。出口门控针对的是注意力汇聚坑这类真实训练中的离群激活，随机权重模拟复现不了，所以图中不画它的数值。</text>
+<text x="40" y="656" font-size="12" fill="#646A73">来源：第 1 章 numpy 模拟（随机权重，非实测）；Zhang &amp; Sennrich (2019)；Qiu et al. (2025)；各模型 HF config</text>
+</svg>
