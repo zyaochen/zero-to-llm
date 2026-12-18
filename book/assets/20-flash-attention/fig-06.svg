@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="1200" height="700" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif'>
+<rect x="0" y="0" width="1200" height="700" rx="16" fill="#FAFBFD" stroke="#DEE0E3"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold">三轮 I/O 革命把长文预填从 OOM 救活，并将解码带宽推至 88% 天花板</text>
+<text x="40" y="92" font-size="14" fill="#646A73">在 H100 上跑 Qwen3.8-27B（64K 预填 / B=4×128K 解码）三阶段演进核心指标归一化对账（越长越优或越省；利用率与耗时为假设读数）</text>
+<rect x="295" y="127" width="14" height="14" rx="3" fill="#FF8800" stroke="#FF8800" stroke-width="1"/>
+<text x="315" y="138" font-size="13" fill="#646A73">阶段0：朴素逐算子路径（OOM）</text>
+<rect x="525" y="127" width="14" height="14" rx="3" fill="#3370FF" stroke="#3370FF" stroke-width="1"/>
+<text x="545" y="138" font-size="13" fill="#646A73">阶段1：FA-3 + GDN 分块（无 Split-K）</text>
+<rect x="824" y="127" width="14" height="14" rx="3" fill="#34C724" stroke="#34C724" stroke-width="1"/>
+<text x="844" y="138" font-size="13" fill="#646A73">阶段2：FA-3 + Split-K=16 完全体</text>
+<text x="283" y="200" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">64K 预填有效算力利用率 (%)</text>
+<rect x="295" y="162" width="823" height="18" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="295" y="162" width="3" height="18" rx="4" fill="#FF8800" stroke="#FF8800" stroke-width="1"/>
+<text x="306" y="176" font-size="13" fill="#646A73">0</text>
+<rect x="295" y="186" width="823" height="18" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="295" y="186" width="637" height="18" rx="4" fill="#3370FF" stroke="#3370FF" stroke-width="1"/>
+<text x="940" y="200" font-size="13" fill="#646A73">74.5</text>
+<rect x="295" y="210" width="823" height="18" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="295" y="210" width="637" height="18" rx="4" fill="#34C724" stroke="#34C724" stroke-width="1"/>
+<text x="940" y="224" font-size="13" fill="#646A73">74.5</text>
+<text x="283" y="286" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">128K×4 解码带宽利用率 (%)</text>
+<rect x="295" y="248" width="823" height="18" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="295" y="248" width="3" height="18" rx="4" fill="#FF8800" stroke="#FF8800" stroke-width="1"/>
+<text x="306" y="262" font-size="13" fill="#646A73">0</text>
+<rect x="295" y="272" width="823" height="18" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="295" y="272" width="158" height="18" rx="4" fill="#3370FF" stroke="#3370FF" stroke-width="1"/>
+<text x="461" y="286" font-size="13" fill="#646A73">18.5</text>
+<rect x="295" y="296" width="823" height="18" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="295" y="296" width="756" height="18" rx="4" fill="#34C724" stroke="#34C724" stroke-width="1"/>
+<text x="1059" y="310" font-size="13" fill="#646A73">88.4</text>
+<text x="283" y="372" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">注意力解码时延改进倍数</text>
+<rect x="295" y="334" width="823" height="18" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="295" y="334" width="3" height="18" rx="4" fill="#FF8800" stroke="#FF8800" stroke-width="1"/>
+<text x="306" y="348" font-size="13" fill="#646A73">0</text>
+<rect x="295" y="358" width="823" height="18" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="295" y="358" width="41" height="18" rx="4" fill="#3370FF" stroke="#3370FF" stroke-width="1"/>
+<text x="344" y="372" font-size="13" fill="#646A73">4.75</text>
+<rect x="295" y="382" width="823" height="18" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="295" y="382" width="41" height="18" rx="4" fill="#34C724" stroke="#34C724" stroke-width="1"/>
+<text x="344" y="396" font-size="13" fill="#646A73">4.75</text>
+<text x="283" y="458" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">双卡端到端合规吞吐 (tok/s)</text>
+<rect x="295" y="420" width="823" height="18" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="295" y="420" width="3" height="18" rx="4" fill="#FF8800" stroke="#FF8800" stroke-width="1"/>
+<text x="306" y="434" font-size="13" fill="#646A73">0</text>
+<rect x="295" y="444" width="823" height="18" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="295" y="444" width="383" height="18" rx="4" fill="#3370FF" stroke="#3370FF" stroke-width="1"/>
+<text x="686" y="458" font-size="13" fill="#646A73">44.8</text>
+<rect x="295" y="468" width="823" height="18" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="295" y="468" width="823" height="18" rx="4" fill="#34C724" stroke="#34C724" stroke-width="1"/>
+<text x="1126" y="482" font-size="13" fill="#646A73">96.2</text>
+<rect x="40" y="512" width="357" height="122" rx="12" fill="#FFFFFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="56" y="542" font-size="16" fill="#1F2329" font-weight="bold">显存账：方阵彻底清零</text>
+<text x="56" y="570" font-size="13" fill="#646A73">64K 预填单层激活压至 0.81 GB 以内</text>
+<text x="56" y="592" font-size="13" fill="#646A73">48 层 GDN 定长态恒锁固定大小</text>
+<text x="56" y="614" font-size="13" fill="#646A73">Split-K 归约暂存区仅 1.58 MB</text>
+<rect x="421" y="512" width="357" height="122" rx="12" fill="#FFFFFF" stroke="#8EE085" stroke-width="1"/>
+<text x="437" y="542" font-size="16" fill="#1F2329" font-weight="bold">时延账：TTFT 救活 + 解码提速</text>
+<text x="437" y="570" font-size="13" fill="#646A73">64K 预填摆脱 OOM，单卡 MFU 达 74.5%</text>
+<text x="437" y="592" font-size="13" fill="#646A73">全局层解码期大幅降低耗时</text>
+<text x="437" y="614" font-size="13" fill="#646A73">端到端吞吐量显著提升</text>
+<rect x="803" y="512" width="357" height="122" rx="12" fill="#FFFFFF" stroke="#FFBA6B" stroke-width="1"/>
+<text x="819" y="542" font-size="16" fill="#1F2329" font-weight="bold">下一站：2 字节元素硬地板</text>
+<text x="819" y="570" font-size="13" fill="#646A73">冗余往返已归零，总线利用率摸顶 88.4%</text>
+<text x="819" y="592" font-size="13" fill="#646A73">54 GB 权重塞不进 32 GiB RTX 5090</text>
+<text x="819" y="614" font-size="13" fill="#646A73">向每元素字节宽度开刀 → 交棒 ZTL-21 量化</text>
+<text x="40" y="676" font-size="12" fill="#646A73">来源：本篇第 1～5 章贯穿账单（容量与流量实算，利用率与耗时为假设读数；H100 SXM5 80 GiB, 3.35 TB/s；对比朴素路径、FA-3+Chunkwise 与 Split-K 完全体）</text>
+</svg>

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 590" width="1200" height="590" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif'>
+<rect x="0" y="0" width="1200" height="590" rx="16" fill="#FAFBFD" stroke="#DEE0E3"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold">右移掩码严格对有效回答词求和，关 LoRA 加分块词表优化显存</text>
+<text x="40" y="92" font-size="14" fill="#646A73">上方为错位切片与零一掩码契约；下方演示 2B 拼接前向、零额外参考显存与手算四数值对账</text>
+<text x="40" y="142" font-size="15" fill="#1F2329" font-weight="bold">序列级错位对齐铁律：shift_logits = logits[:, :-1, :] 逐位置预测 shift_labels = labels[:, 1:]</text>
+<text x="203" y="182" font-size="14" fill="#1F2329" text-anchor="end">拼接输入 input_ids</text>
+<rect x="215" y="160" width="945" height="34" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="215" y="163" width="265" height="28" rx="4" fill="#F2F3F5" stroke="#DEE0E3" stroke-width="1"/>
+<text x="347" y="182" font-size="12" fill="#646A73" text-anchor="middle">共享 Prompt x (2 词)</text>
+<rect x="480" y="163" width="454" height="28" rx="4" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="706" y="182" font-size="12" fill="#245BDB" text-anchor="middle">有效回答词 y_1..y_k + EOS</text>
+<rect x="933" y="163" width="227" height="28" rx="4" fill="#F2F3F5" stroke="#DEE0E3" stroke-width="1"/>
+<text x="1047" y="182" font-size="12" fill="#646A73" text-anchor="middle">右侧 Pad 补齐区</text>
+<text x="203" y="228" font-size="14" fill="#1F2329" text-anchor="end">右移目标 shift_labels</text>
+<rect x="215" y="206" width="945" height="34" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="215" y="209" width="170" height="28" rx="4" fill="#F2F3F5" stroke="#DEE0E3" stroke-width="1"/>
+<text x="300" y="228" font-size="12" fill="#646A73" text-anchor="middle">填 −100 屏蔽</text>
+<rect x="385" y="209" width="548" height="28" rx="4" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="659" y="228" font-size="12" fill="#245BDB" text-anchor="middle">对齐目标 y_1..y_k + 首颗 EOS</text>
+<rect x="933" y="209" width="227" height="28" rx="4" fill="#F2F3F5" stroke="#DEE0E3" stroke-width="1"/>
+<text x="1047" y="228" font-size="12" fill="#646A73" text-anchor="middle">填 −100 屏蔽</text>
+<text x="203" y="274" font-size="14" fill="#1F2329" text-anchor="end">归约掩码 loss_mask</text>
+<rect x="215" y="252" width="945" height="34" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="215" y="255" width="170" height="28" rx="4" fill="#F2F3F5" stroke="#DEE0E3" stroke-width="1"/>
+<text x="300" y="274" font-size="12" fill="#646A73" text-anchor="middle">乘 0 剔除</text>
+<rect x="385" y="255" width="548" height="28" rx="4" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="659" y="274" font-size="12" fill="#2EA121" text-anchor="middle">乘 1 后沿序列维 .sum(dim=-1)</text>
+<rect x="933" y="255" width="227" height="28" rx="4" fill="#F2F3F5" stroke="#DEE0E3" stroke-width="1"/>
+<text x="1047" y="274" font-size="12" fill="#646A73" text-anchor="middle">乘 0 剔除</text>
+<rect x="40" y="314" width="356" height="144" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="56" y="344" font-size="16" fill="#1F2329" font-weight="bold">① 策略侧 2B 拼接 + 分块词表</text>
+<text x="56" y="372" font-size="13" fill="#646A73">正负拼成 [2B, S] 跑单次策略前向</text>
+<text x="56" y="394" font-size="13" fill="#646A73">248,320 词表按 256 词分块规约</text>
+<text x="56" y="416" font-size="13" fill="#646A73">输出头缓冲显著优化</text>
+<text x="56" y="438" font-size="13" fill="#646A73">手算例：π_w = −4.20，π_l = −6.70</text>
+<rect x="422" y="314" width="356" height="144" rx="12" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1"/>
+<text x="438" y="344" font-size="16" fill="#1F2329" font-weight="bold">② 参考侧零额外权重两招</text>
+<text x="438" y="372" font-size="13" fill="#646A73">招式 A：disable_adapter() 关旁路</text>
+<text x="438" y="394" font-size="13" fill="#646A73">招式 B：开训前离线预存 ref_logps</text>
+<text x="438" y="416" font-size="13" fill="#646A73">立省第 2 颗 54 GB 基座与 50% 前向</text>
+<text x="438" y="438" font-size="13" fill="#646A73">手算例：ref_w = −5.00，ref_l = −6.00</text>
+<rect x="804" y="314" width="356" height="144" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="820" y="344" font-size="16" fill="#1F2329" font-weight="bold">③ 隐式边际与损失手算核验</text>
+<text x="820" y="372" font-size="13" fill="#646A73">对数比 Δ_w = +0.80，Δ_l = −0.70</text>
+<text x="820" y="394" font-size="13" fill="#646A73">取 β = 0.20 得 r_w=+0.16, r_l=−0.14</text>
+<text x="820" y="416" font-size="13" fill="#646A73">隐式边际 m = +0.30 ＞ 0（acc=1.0）</text>
+<text x="820" y="438" font-size="13" fill="#646A73">单对损失 −ln σ(0.30) = 0.55436</text>
+<polyline points="400,386 418,386" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="408,380 418,386 408,392" fill="#8F959E"/>
+<polyline points="782,386 800,386" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="790,380 800,386 790,392" fill="#8F959E"/>
+<rect x="40" y="482" width="1120" height="49" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="56" y="510" font-size="15" fill="#1F2329">实现铁律：标准 DPO 必须对有效回答词求总和（Sum）；误求均值会让每条回答等效温度变成 β/|y|，当场破坏配分函数 Z(x) 相消的闭式根基。</text>
+<text x="40" y="566" font-size="12" fill="#646A73">来源：Rafailov et al. (2023) 闭式解、TRL DPOTrainer 源码与超大词表显存实算</text>
+</svg>

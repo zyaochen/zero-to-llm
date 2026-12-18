@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="1200" height="700" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif'>
+<rect x="0" y="0" width="1200" height="700" rx="16" fill="#FAFBFD" stroke="#DEE0E3"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold">uint32 打包吃满 100% 窗口槽位，注意力掩码与线性态清零双线防串味</text>
+<text x="40" y="92" font-size="14" fill="#646A73">对比 S = 4096 组批布局；2026 混合架构在 EOS 边界必须同时隔离全局注意力并重置 GDN / KDA 循环状态</text>
+<text x="40" y="150" font-size="15" fill="#1F2329" font-weight="bold">反例：按最长文档补 PAD（短网页中位数约 1K，超四成至六成矩阵乘空烧填充符）</text>
+<text x="138" y="186" font-size="14" fill="#1F2329" text-anchor="end">补齐行 0</text>
+<rect x="150" y="166" width="1010" height="30" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="150" y="169" width="715" height="24" rx="4" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="508" y="186" font-size="12" fill="#245BDB" text-anchor="middle">Doc A 菜谱</text>
+<rect x="865" y="169" width="295" height="24" rx="4" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1"/>
+<text x="1013" y="186" font-size="12" fill="#D46B08" text-anchor="middle">PAD 空算</text>
+<text x="138" y="226" font-size="14" fill="#1F2329" text-anchor="end">补齐行 1</text>
+<rect x="150" y="206" width="1010" height="30" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="150" y="209" width="291" height="24" rx="4" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="295" y="226" font-size="12" fill="#245BDB" text-anchor="middle">Doc B 代码</text>
+<rect x="441" y="209" width="719" height="24" rx="4" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1"/>
+<text x="800" y="226" font-size="12" fill="#D46B08" text-anchor="middle">PAD 空转浪费（白烧 Tensor Core）</text>
+<text x="40" y="270" font-size="15" fill="#1F2329" font-weight="bold">正解：uint32 memmap 紧密打包 + EOS 双重边界隔离（100% 有效词元，零跨篇串味）</text>
+<text x="138" y="306" font-size="14" fill="#1F2329" text-anchor="end">打包行 0</text>
+<rect x="150" y="286" width="1010" height="30" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="150" y="289" width="434" height="24" rx="4" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="367" y="306" font-size="12" fill="#2EA121" text-anchor="middle">Doc 1 + EOS [清零 S_t]</text>
+<rect x="584" y="289" width="385" height="24" rx="4" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="776" y="306" font-size="12" fill="#245BDB" text-anchor="middle">Doc 2 + EOS [清零 S_t]</text>
+<rect x="969" y="289" width="191" height="24" rx="4" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="1064" y="306" font-size="12" fill="#2EA121" text-anchor="middle">Doc 3 前半段</text>
+<text x="138" y="346" font-size="14" fill="#1F2329" text-anchor="end">打包行 1</text>
+<rect x="150" y="326" width="1010" height="30" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="150" y="329" width="306" height="24" rx="4" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="303" y="346" font-size="12" fill="#2EA121" text-anchor="middle">Doc 3 后半段 + EOS [清零 S_t]</text>
+<rect x="456" y="329" width="704" height="24" rx="4" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="808" y="346" font-size="12" fill="#245BDB" text-anchor="middle">Doc 4 长篇数理推导 + EOS</text>
+<line x1="150" y1="282" x2="150" y2="360" stroke="#DEE0E3" stroke-width="1" stroke-dasharray="6 4"/>
+<text x="150" y="378" font-size="12" fill="#646A73" text-anchor="middle">0 tok</text>
+<line x1="655" y1="282" x2="655" y2="360" stroke="#DEE0E3" stroke-width="1" stroke-dasharray="6 4"/>
+<text x="655" y="378" font-size="12" fill="#646A73" text-anchor="middle">2048 tok</text>
+<line x1="1160" y1="282" x2="1160" y2="360" stroke="#DEE0E3" stroke-width="1" stroke-dasharray="6 4"/>
+<text x="1160" y="378" font-size="12" fill="#646A73" text-anchor="middle">4096 tok</text>
+<rect x="40" y="406" width="359" height="144" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="56" y="436" font-size="16" fill="#1F2329" font-weight="bold">① 离线 uint32 memmap 零拷贝</text>
+<text x="56" y="464" font-size="13" fill="#646A73">词表＜65536 方可用 uint16（2 B/词）</text>
+<text x="56" y="486" font-size="13" fill="#646A73">DeepSeek-V3 (129K) 与 Qwen3.8 (248,320) 必选</text>
+<text x="56" y="508" font-size="13" fill="#646A73">uint32</text>
+<text x="56" y="530" font-size="13" fill="#646A73">OS 页缓存按需映射，TB 级语料常驻内存近乎为零</text>
+<rect x="421" y="406" width="359" height="144" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="437" y="436" font-size="16" fill="#1F2329" font-weight="bold">② 全局注意力层隔离（16 GQA / 24 MLA）</text>
+<text x="437" y="464" font-size="13" fill="#646A73">传入文档累积边界 cu_seqlens 构造块对角因果掩码</text>
+<text x="437" y="486" font-size="13" fill="#646A73">充要条件：(j ≤ i) 且 (doc_id[i] == doc_id[j]</text>
+<text x="437" y="508" font-size="13" fill="#646A73">)</text>
+<text x="437" y="530" font-size="13" fill="#646A73">每跨过 EOS 将篇内 RoPE position_ids 归零重启</text>
+<rect x="801" y="406" width="359" height="166" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="817" y="436" font-size="16" fill="#1F2329" font-weight="bold">③ 线性循环层隔离（48 GDN / 69 KDA）</text>
+<text x="817" y="464" font-size="13" fill="#646A73">硬拼不重置会让前篇菜谱顺递推状态污染后篇代码</text>
+<text x="817" y="486" font-size="13" fill="#646A73">遇 EOS 边界触发 reset_mask：状态矩阵 S_t 乘零</text>
+<text x="817" y="508" font-size="13" fill="#646A73">清盘</text>
+<text x="817" y="530" font-size="13" fill="#646A73">同步清空因果短卷积 conv1d（如 kernel=4）滑窗</text>
+<text x="817" y="552" font-size="13" fill="#646A73">历史</text>
+<rect x="40" y="592" width="1120" height="49" rx="12" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1"/>
+<text x="56" y="620" font-size="15" fill="#1F2329">2026 混合架构铁律：只给全局注意力加 cu_seqlens 而漏给 GDN/KDA 传状态重置掩码，残余矩阵 S_t 仍会跨文档串味并拉垮长链代码收敛。</text>
+<text x="40" y="676" font-size="12" fill="#646A73">来源：Krell et al. (2021)、FlexAttention、Qwen3.8-27B (248K 词表 / 48 GDN) 与 Kimi K3 (69 KDA) 规范</text>
+</svg>

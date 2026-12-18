@@ -16,7 +16,7 @@
 - <b>长期记忆写入须绑定客观证据与过期时间（TTL），严禁未核实猜测写回全局库引发记忆投毒。</b>工作记忆随工单销毁，跨会话情景日志只读归档。沉淀至全局经验库的规则必须附带探针恢复证据或人工审批。这能防止单次幻觉跨工单传染[[8]](https://arxiv.org/abs/2307.03172)[[9]](https://arxiv.org/abs/2310.08560)。
 - <b>执行环境须关进无外网只读沙箱隔离子轨迹，并按含人工兜底的“单次成功解决成本”审计账单。</b>子 Agent 在独立窗口消化万词日志，仅向主编排器回传百字结论。子令牌同时严防困惑副手越权。纳入失败重试与二线兜底工时后，`Oncall-Agent v2` 将解决率推至 `84.5%`，单次成功解决总成本从 `$20.17` 降至 `$1.82`[[10]](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/)[[11]](https://gvisor.dev/docs/architecture_guide/security/)[[12]](https://opentelemetry.io/docs/specs/semconv/gen-ai/)。
 
-![四根缰绳驯服自主排障循环，单次解决成本直降九成](assets/29-agent/fig-01.png)
+![四根缰绳驯服自主排障循环，单次解决成本直降九成](assets/29-agent/fig-01.svg)
 
 <b>📎 与系列其他文档的分工</b>：位置编码下标与思考预算见 [ZTL-09｜模型｜让模型知道顺序](./09-position.md) 与 [ZTL-18｜后训练｜多想一会儿是否值得](./18-test-time-compute.md)，前缀缓存与混合池定价见 [ZTL-23｜系统｜把模型部署成服务](./23-serving.md) 与 [ZTL-24｜系统｜长上下文与混合专家怎样改变账单](./24-long-context-moe.md)，检索、忠实度与工具网关见第 25～27 篇（含 [ZTL-26｜工程｜让回答有可追溯的依据](./26-grounding.md) 与 [ZTL-27｜工程｜提示、路由与工具边界](./27-prompt-routing-tools.md)）。
 
@@ -58,7 +58,7 @@ N_{\text{in}}(T) = T \cdot S_0 + \sum_{t=1}^{T}(T - t + 1)\Delta s_t = \Theta(T^
 
 2026 年三大开源旗舰为此做了针对性设计。单卡主力 `Qwen3.8-27B` 支持开启 `preserve_thinking=True` 在工具调用间完整保留推理脉络[[15]](https://huggingface.co/Qwen/Qwen3.8-27B/blob/main/config.json)。长程旗舰延续前代的大规模智能体工具调用数据合成管线[[16]](https://arxiv.org/abs/2507.20534)，采用 2.8T 混合专家架构，擅长百万上下文多假设规划[[17]](https://arxiv.org/abs/2607.24653)。`DeepSeek-V4` 则为只追加前缀提供缓存折扣[[7]](https://arxiv.org/abs/2606.19348)。后续各章将分别对照展开。
 
-![单步 95% 串 12 步跌剩 54%，常规工单须归工作流](assets/29-agent/fig-02.png)
+![单步 95% 串 12 步跌剩 54%，常规工单须归工作流](assets/29-agent/fig-02.svg)
 
 > 💡 <b>常见误区：缺乏客观环境探针，却让模型在循环里“自我反思挑错”，结果越改越错。</b>
 >
@@ -99,17 +99,18 @@ Yao 等人提出的 <b>ReAct（Reasoning and Acting）</b> 定义了标准交互
 - <b>第二级：规范化重复动作指纹检测。</b>执行前先剔除 `req_id` 等瞬态字段，再将工具名与按键序重排的 JSON 拼成标准串计算 `SHA-256` 指纹。连续 2 次同参撞墙或连续 3 步工具报错时当场阻断请求，注入纠偏提示强制换路。若再发同一指纹则立即熔断。
 - <b>第三级：半途结构化交接（Graceful Partial Handoff）。</b>任一熔断触发时严禁直接抛 500 白屏。状态机清空工具列表，强制模型汇总已查明事实、卡住报错点与建议接手命令，生成结构化交接单[[2]](https://github.com/humanlayer/12-factor-agents)。
 
-![三级刚性熔断配半途交接，根治同参死撞 25 轮事故](assets/29-agent/fig-03.png)
+![三级刚性熔断配半途交接，根治同参死撞 25 轮事故](assets/29-agent/fig-03.svg)
 
 ### 2.2 受控 ReAct 状态机与三级熔断可运行代码
 
-下方代码落地了显式状态图、规范化指纹判重与半途结构化交接。我们同时输入正常轨迹与遭遇 `403` 权限墙的异常轨迹验证效果：
+下方代码落地了显式状态图、规范化指纹判重与半途结构化交接，并在 `200` 场确定性值班工单仿真环境（62% 可独立闭环、23% 撞 `403` RBAC 权限墙、15% 上游瞬态抖动或超时死胡同）中配对对比无控 25 步 ReAct 与三级熔断受控状态机：
 
 *带步数预算硬顶、规范化动作指纹拦截与半途结构化交接的受控 ReAct 状态机*
 
 ```python
 import hashlib
 import json
+import random
 
 PRICE = {"miss": 2.00, "hit": 0.20, "out": 8.00}  # 美元 / 百万词元
 
@@ -118,73 +119,137 @@ def action_fingerprint(tool: str, args: dict) -> str:
     canonical = json.dumps(clean, sort_keys=True, separators=(",", ":"))
     return hashlib.sha256(f"{tool}:{canonical}".encode()).hexdigest()[:12]
 
-def run_controlled_react(steps, s0_tok=3600, t_max=10, usd_cap=0.35):
+def simulate_episode(ep: dict, controlled: bool, s0_tok: int = 3600, t_max: int = 10, usd_cap: float = 0.35) -> dict:
+    """在统一排障环境中运行单次 ReAct 轨迹：对比无控 25 步硬顶 vs 三级熔断受控状态机"""
+    limit = t_max if controlled else 25
     seen_fp, consec_err, verified_facts = {}, 0, []
-    cost_usd, ctx_tok, prev_delta = 0.0, s0_tok, 0
-    for t in range(1, t_max + 1):
-        tool, args, out_tok, obs_tok, ok, summary = steps[min(t - 1, len(steps) - 1)]
+    cost_usd, ctx_tok, prev_delta, nudged_pivot = 0.0, s0_tok, 0, False
+    kind = ep["kind"]
+
+    for t in range(1, limit + 1):
+        # 根据故障场景生成当前步工具调用（RBAC 墙下模型会反复换 req_id 与乱序键重试）
+        if kind == "resolvable":
+            if t == 1:
+                tool, args, out_tok, obs_tok, ok, summary = ("query_apm", {"svc": ep["svc"], "win": "5m"}, 210, 260, True, f"{ep['svc']} P99=4.8s, db-proxy 504")
+            elif t == 2 and ep["one_flake"]:
+                tool, args, out_tok, obs_tok, ok, summary = ("kubectl_logs_ptr", {"pod": "db-proxy-2", "req_id": f"f{t}"}, 190, 180, False, "503 transient api-server timeout")
+            elif t < ep["need_turns"]:
+                tool, args, out_tok, obs_tok, ok, summary = ("read_span", {"path": "/workspace/obs2.log", "s": 200 * t, "e": 200 * t + 40}, 190, ep["obs_sz"], True, f"span#{t} PoolExhausted maxIdle=200")
+            else:
+                tool, args, out_tok, obs_tok, ok, summary = ("finish_diagnosis", {}, 250, 0, True, f"{ep['svc']} retry leak exhausted 200 conn pool")
+        elif kind == "rbac_blocked":
+            if t == 1:
+                tool, args, out_tok, obs_tok, ok, summary = ("query_apm", {"svc": "auth-svc", "win": "5m"}, 200, 240, True, "auth-svc 403 spike after key-rot-v4")
+            elif nudged_pivot and ep["can_pivot"]:
+                tool, args, out_tok, obs_tok, ok, summary = ("finish_diagnosis", {}, 240, 0, True, "pivoted to audit-log: key-rot-v4 kid mismatch")
+            else:
+                args = ({"ns": "prod", "name": "jwt-key", "req_id": f"r{t}"} if t % 2 == 0
+                        else {"name": "jwt-key", "ns": "prod", "req_id": f"r{t}", "trace_ts": 1700 + t})
+                tool, out_tok, obs_tok, ok, summary = ("read_k8s_secret", 190, 320, False, "403 Forbidden RBAC")
+        else:  # transient_or_deadend
+            if t == 1:
+                tool, args, out_tok, obs_tok, ok, summary = ("query_apm", {"svc": "settle-gw", "win": "15m"}, 220, ep["obs_sz"], True, "settle-gw queue depth spike")
+            elif ep["recovers"] and t == ep["need_turns"]:
+                tool, args, out_tok, obs_tok, ok, summary = ("finish_diagnosis", {}, 260, 0, True, "upstream shard rebalance stalled")
+            elif ep["recovers"] and t < ep["need_turns"]:
+                tool, args, out_tok, obs_tok, ok, summary = ("query_metrics", {"shard": t}, 210, ep["obs_sz"], t % 2 == 0, "metrics timeout" if t % 2 else f"shard#{t} lag 9s")
+            else:
+                tool, args, out_tok, obs_tok, ok, summary = ("dump_heap_stats", {"node": f"n{t % 2}"}, 260, ep["obs_sz"], False, "504 telemetry backend timeout")
+
         hit_tok = ctx_tok if t > 1 else 0
         miss_tok = s0_tok if t == 1 else prev_delta
         cost_usd += (miss_tok * PRICE["miss"] + hit_tok * PRICE["hit"] + out_tok * PRICE["out"]) / 1e6
+
         if tool == "finish_diagnosis":
             return {"status": "RESOLVED", "turns": t, "usd": round(cost_usd, 4), "diagnosis": summary}
-        # 第一级熔断：抵达 T_max=10 或累计成本触及 85% 警戒线，转入半途交接
-        if t == t_max or cost_usd >= 0.85 * usd_cap:
-            return {"status": "PARTIAL_HANDOFF", "turns": t, "usd": round(cost_usd, 4),
-                    "facts": verified_facts[:3], "blocked_by": "budget_or_step_cap",
-                    "human_cmd": "kubectl top pod -n prod && check upstream envoy"}
-        # 第二级熔断：规范化指纹判重 + 连续报错计数
-        fp = action_fingerprint(tool, args)
-        seen_fp[fp] = seen_fp.get(fp, 0) + 1
-        consec_err = 0 if ok else consec_err + 1
-        if seen_fp[fp] >= 2 or consec_err >= 3:
-            if seen_fp[fp] >= 3 or consec_err >= 3:
-                # 第三级兜底：清空工具表，输出半途结构化交接单而非抛 500 白屏
+
+        if controlled:
+            # 第一级熔断：步数预算硬顶或累计成本触及 85% 警戒线
+            if t == t_max or cost_usd >= 0.85 * usd_cap:
                 return {"status": "PARTIAL_HANDOFF", "turns": t, "usd": round(cost_usd, 4),
-                        "facts": verified_facts[:3], "blocked_by": f"{tool}: {summary}",
-                        "human_cmd": "kubectl auth can-i get secrets -n prod --as=sre-oncall"}
-            obs_tok = 140  # 第 2 次同参撞墙：拦截调用，注入 140 词纠偏提示强制换路
+                        "facts": verified_facts[:3], "blocked_by": "budget_or_step_cap",
+                        "human_cmd": "kubectl top pod -n prod && check upstream envoy"}
+            # 第二级熔断：规范化动作指纹判重 + 连续报错计数
+            fp = action_fingerprint(tool, args)
+            seen_fp[fp] = seen_fp.get(fp, 0) + 1
+            consec_err = 0 if ok else consec_err + 1
+            if seen_fp[fp] >= 2 or consec_err >= 3:
+                if seen_fp[fp] >= 3 or consec_err >= 3:
+                    # 第三级兜底：清空工具表，输出半途结构化交接单而非抛 500 白屏
+                    cmd = ("kubectl auth can-i get secrets -n prod --as=sre-oncall" if kind == "rbac_blocked"
+                           else "kubectl logs -n prod deploy/settle-gw --tail=200")
+                    return {"status": "PARTIAL_HANDOFF", "turns": t, "usd": round(cost_usd, 4),
+                            "facts": verified_facts[:3], "blocked_by": f"{tool}: {summary}",
+                            "human_cmd": cmd, "dup_fp": fp}
+                obs_tok, nudged_pivot = 140, True  # 第 2 次同指纹撞墙：拦截调用并注入 140 词纠偏提示
+            elif ok:
+                verified_facts.append(summary)
         elif ok:
             verified_facts.append(summary)
+
         prev_delta = out_tok + obs_tok
         ctx_tok += prev_delta
+    return {"status": "RUNAWAY_500", "turns": limit, "usd": round(cost_usd, 4), "facts": verified_facts[:2]}
 
-trace_ok = [
-    ("query_apm", {"svc": "pay-gw", "win": "5m"}, 220, 260, True, "pay-gw P99=4.8s, db-proxy 504"),
-    ("kubectl_logs_ptr", {"pod": "db-proxy-2"}, 190, 210, True, "saved /workspace/obs2.log, 37 PoolExhausted"),
-    ("read_span", {"path": "/workspace/obs2.log", "s": 410, "e": 445}, 180, 320, True, "maxIdle=200 leaked on retry"),
-    ("finish_diagnosis", {}, 260, 0, True, "db-proxy retry leak exhausted 200 conn pool"),
-]
-trace_403 = [
-    ("query_apm", {"svc": "auth-svc", "win": "5m"}, 200, 240, True, "auth-svc 403 spike after key-rot-v4"),
-    ("read_k8s_secret", {"ns": "prod", "name": "jwt-key", "req_id": "r1"}, 180, 120, False, "403 Forbidden RBAC"),
-    ("read_k8s_secret", {"name": "jwt-key", "ns": "prod", "req_id": "r2"}, 180, 120, False, "403 Forbidden RBAC"),
-    ("read_k8s_secret", {"ns": "prod", "name": "jwt-key", "req_id": "r3"}, 180, 120, False, "403 Forbidden RBAC"),
-]
-for name, trace in (("正常定位", trace_ok), ("熔断交接", trace_403)):
-    r = run_controlled_react(trace)
-    print(f"{name}: status={r['status']} turns={r['turns']} usd={r['usd']}")
-    for k in ("diagnosis", "facts", "blocked_by", "human_cmd"):
-        if k in r:
-            print(f"  {k}: {r[k]}")
+# 生成 200 场确定性值班工单（62% 可独立闭环，23% 撞 RBAC 权限墙，15% 瞬态抖动/上游超时死胡同）
+rng = random.Random(2026)
+episodes = []
+for i in range(200):
+    u = rng.random()
+    if u < 0.62:
+        episodes.append({"id": i, "kind": "resolvable", "svc": "pay-gw", "one_flake": rng.random() < 0.18,
+                         "need_turns": rng.randint(4, 6), "obs_sz": rng.randint(240, 480)})
+    elif u < 0.85:
+        episodes.append({"id": i, "kind": "rbac_blocked", "can_pivot": rng.random() < 0.25, "obs_sz": 320})
+    else:
+        episodes.append({"id": i, "kind": "transient_or_deadend", "recovers": rng.random() < 0.45,
+                         "need_turns": rng.randint(4, 6), "obs_sz": rng.randint(1400, 3200)})
+
+def summarize(tag: str, controlled: bool):
+    outs = [simulate_episode(ep, controlled) for ep in episodes]
+    n = len(outs)
+    res_pct = 100.0 * sum(r["status"] == "RESOLVED" for r in outs) / n
+    ho_pct = 100.0 * sum(r["status"] == "PARTIAL_HANDOFF" for r in outs) / n
+    run_cnt = sum(r["status"] == "RUNAWAY_500" for r in outs)
+    costs = sorted(r["usd"] for r in outs)
+    mean_t = sum(r["turns"] for r in outs) / n
+    print(f"{tag:22s} | 闭环:{res_pct:5.1f}% | 交接:{ho_pct:4.1f}% | 失控500:{run_cnt:2d}/{n} | "
+          f"均步:{mean_t:4.1f} | P50:${costs[n//2]:.4f} P95:${costs[int(0.95*n)]:.4f} | 200单总费:${sum(costs):.2f}")
+    return outs
+
+raw_outs = summarize("无控 ReAct (25步硬顶)", controlled=False)
+ctl_outs = summarize("受控 ReAct (三级熔断)", controlled=True)
+raw_run = sum(r["status"] == "RUNAWAY_500" for r in raw_outs)
+ctl_run = sum(r["status"] == "RUNAWAY_500" for r in ctl_outs)
+print(f"失控循环阻断率: {100.0 * (raw_run - ctl_run) / max(raw_run, 1):.1f}% | "
+      f"200单总成本净省: {100.0 * (1.0 - sum(r['usd'] for r in ctl_outs) / sum(r['usd'] for r in raw_outs)):.1f}%")
+
+# 抽样打印 1 条闭环工单与 1 条 RBAC 熔断交接工单
+s_ok = next(r for ep, r in zip(episodes, ctl_outs) if ep["kind"] == "resolvable" and r["status"] == "RESOLVED")
+s_ho = next(r for ep, r in zip(episodes, ctl_outs) if ep["kind"] == "rbac_blocked" and r["status"] == "PARTIAL_HANDOFF")
+print(f"样本[正常定位]: status={s_ok['status']} turns={s_ok['turns']} usd={s_ok['usd']} | {s_ok['diagnosis']}")
+print(f"样本[熔断交接]: status={s_ho['status']} turns={s_ho['turns']} usd={s_ho['usd']} fp={s_ho['dup_fp']}")
+print(f"  facts={s_ho['facts']} | blocked_by={s_ho['blocked_by']}")
+print(f"  human_cmd={s_ho['human_cmd']}")
 ```
 
 *输出*
 
 ```text
-正常定位: status=RESOLVED turns=4 usd=0.0195
-  diagnosis: db-proxy retry leak exhausted 200 conn pool
-熔断交接: status=PARTIAL_HANDOFF turns=4 usd=0.0178
-  facts: ['auth-svc 403 spike after key-rot-v4']
-  blocked_by: read_k8s_secret: 403 Forbidden RBAC
-  human_cmd: kubectl auth can-i get secrets -n prod --as=sre-oncall
+无控 ReAct (25步硬顶)       | 闭环: 70.0% | 交接: 0.0% | 失控500:60/200 | 均步:11.0 | P50:$0.0271 P95:$0.3341 | 200单总费:$14.05
+受控 ReAct (三级熔断)        | 闭环: 75.5% | 交接:24.5% | 失控500: 0/200 | 均步: 4.7 | P50:$0.0234 P95:$0.0393 | 200单总费:$4.89
+失控循环阻断率: 100.0% | 200单总成本净省: 65.2%
+样本[正常定位]: status=RESOLVED turns=6 usd=0.0279 | pay-gw retry leak exhausted 200 conn pool
+样本[熔断交接]: status=PARTIAL_HANDOFF turns=4 usd=0.0186 fp=1ac178134aa8
+  facts=['auth-svc 403 spike after key-rot-v4'] | blocked_by=read_k8s_secret: 403 Forbidden RBAC
+  human_cmd=kubectl auth can-i get secrets -n prod --as=sre-oncall
 ```
 
-逐段拆解上方状态机代码与两条模拟轨迹，三级熔断器的协同保护机制清晰可辨：
+逐段拆解上方状态机代码与 `200` 场配对蒙特卡洛结果，三级熔断器的协同保护机制清晰可辨：
 
-- <b>规范化动作指纹无视键乱序与请求号伪装。</b>在 `trace_403` 第 2～4 步中，模型每次更换瞬态字段 `req_id` 并对调 `ns` 与 `name` 的字典顺序。`action_fingerprint` 先剥离瞬态键再按 `sort_keys=True` 压缩哈希，三步算出完全一致的 12 位指纹，彻底堵住语法变体绕过漏洞。
-- <b>两振警告加三振交接避免一刀切误杀。</b>第 3 步同指纹计数达 `seen_fp == 2` 时，状态机并未草率终止，而是跳过真实接口调用并注入 `140` 词纠偏提示逼模型换路探查。直到第 4 步模型执迷不悟触发 `seen_fp >= 3`（同时满足连续报错 `consec_err >= 3`），才正式切入熔断出口。
-- <b>增量缓存计费守住分毫预算。</b>循环内每步仅对上一轮新增尾块 `prev_delta` 按未命中价 `$2.00/1M` 计费，历史前缀 `ctx_tok` 全享 1 折缓存价 `$0.20/1M`。因此正常 4 步定位仅耗 `$0.0195`，权限受阻轨迹也在第 4 步 `$0.0178` 处干净止损并保住首步查明的告警线索。
+- <b>规范化动作指纹无视键乱序与请求号伪装。</b>在 `rbac_blocked` 场景第 2～4 步中，模型每次更换瞬态字段 `req_id` / `trace_ts` 并对调 `ns` 与 `name` 键序。`action_fingerprint` 先剥离瞬态键再按 `sort_keys=True` 压缩哈希，三步算出完全一致的 12 位指纹 `1ac178134aa8`，彻底堵住语法变体绕过漏洞。
+- <b>两振纠偏加三振交接反抬闭环率并清零失控。</b>第 3 步同指纹计数达 `seen_fp == 2` 时，状态机注入 `140` 词纠偏提示引导模型换路查审计日志，将 `200` 单闭环率从无控态的 `70.0%` 反升至 `75.5%`；无法换路的 `24.5%` 则在第 4 步干净输出 `PARTIAL_HANDOFF`，将无控态 `60/200` 场 25 步失控死循环 `100.0%` 阻断。
+- <b>增量缓存计费与长尾费用压降。</b>循环内每步仅对上一轮新增尾块 `prev_delta` 按未命中价 `$2.00/1M` 计费，历史前缀 `ctx_tok` 全享 1 折缓存价 `$0.20/1M`。受控状态机将均步从 `11.0` 步压至 `4.7` 步、P95 单费从 `$0.3341` 压至 `$0.0393`，`200` 单总费从 `$14.05` 降至 `$4.89`（净省 `65.2%`），且在权限受阻样本第 4 步 `$0.0186` 处保住首步查明的告警线索。
 
 ### 2.3 半途交接单的数据契约与止损价值
 
@@ -234,7 +299,7 @@ S_t = (I - \beta_t k_t k_t^\top)\mathrm{Diag}(\alpha_t)S_{t-1} + \beta_t k_t v_t
 - <b>只追加与 75% 水位线定界分块折叠。</b>清除头部动态时间戳并固定工具表顺序。未达活跃窗口预算 <b>`75%` 水位线（`36K`）</b>前，全程严守只追加。触线时一次性把前序轮次压成定界摘要块开启新段，并剥离已结案的旧思考块[[5]](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)[[15]](https://huggingface.co/Qwen/Qwen3.8-27B/blob/main/config.json)。
 - <b>工作记忆与长期记忆隔离防投毒。</b>参照 `MemGPT` 分层思想[[9]](https://arxiv.org/abs/2310.08560)，严格隔离单工单工作记忆、只读情景轨迹与全局经验库。长期库写入**必须绑定客观恢复证据及 `TTL` 过期时间**，严禁未核实猜测直写全局库。
 
-![删首轮滑窗砸穿前缀缓存，外部化加分块折叠救回九成](assets/29-agent/fig-04.png)
+![删首轮滑窗砸穿前缀缓存，外部化加分块折叠救回九成](assets/29-agent/fig-04.svg)
 
 ### 3.3 10 轮前缀块哈希模拟与对比
 
@@ -358,7 +423,7 @@ C_{\text{resolve}} = \frac{\mathbb{E}[C_{\text{trace}}] + (1 - P_{\text{resolve}
 
 代入现场参数对账更为直观。`v0` 抛 500 白屏时工程师从零盲查耗 18 分钟，按资深 SRE 工时折合 $`C_{\text{human-escalation}} = 18.00\text{ USD}`$。配齐第 2 章半途交接单后，工程师带着前序事实接手仅需 9 分钟。人工兜底单价先行减半至 $`9.00\text{ USD}`$。
 
-![只读沙箱隔离主从轨迹，单次成功解决成本直降九成](assets/29-agent/fig-05.png)
+![只读沙箱隔离主从轨迹，单次成功解决成本直降九成](assets/29-agent/fig-05.svg)
 
 ### 4.3 `Oncall-Agent` 从 `v0` 到 `v2` 的四笔账逆转
 
@@ -382,7 +447,7 @@ C_{\text{resolve}} = \frac{\mathbb{E}[C_{\text{trace}}] + (1 - P_{\text{resolve}
 
 顺着 `Oncall-Agent` 从首周失控到稳健投产的实战主线，我们把抽象的智能体编排还原成了四笔精确可算的工程硬账。下图将整个 L6 应用与 Agent 工程层五篇（第 25～29 篇）的能力衔接链，连同 `Oncall-Agent` 三代演进读数汇总为一张总账单，作为投产**留证据**的准入基线[[1]](https://www.anthropic.com/research/building-effective-agents)[[12]](https://opentelemetry.io/docs/specs/semconv/gen-ai/)：
 
-![L6 应用工程五篇合龙，Oncall-Agent 四笔账全面逆转达标](assets/29-agent/fig-06.png)
+![L6 应用工程五篇合龙，Oncall-Agent 四笔账全面逆转达标](assets/29-agent/fig-06.svg)
 
 ### 5.1 📌 核对清单
 

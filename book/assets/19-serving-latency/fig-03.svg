@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 650" width="1200" height="650" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif'>
+<rect x="0" y="0" width="1200" height="650" rx="16" fill="#FAFBFD" stroke="#DEE0E3"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold">加大批度能喂饱线性层算力，却救不了独立请求的 KV 与状态带宽</text>
+<text x="40" y="92" font-size="14" fill="#646A73">横条为单张 H100 上案例模型解码各组件的算术强度（FLOPs/B）；红虚线为 H100 脊点 295</text>
+<text x="258" y="174" font-size="14" fill="#1F2329" text-anchor="end">GDN 定长态读写 (FP32)</text>
+<rect x="270" y="156" width="458" height="26" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="270" y="156" width="4" height="26" rx="4" fill="#F54A45" stroke="#F54A45" stroke-width="1"/>
+<text x="282" y="174" font-size="13" fill="#646A73">1 FLOPs/B  约 0.75 FLOPs/B，每路 144MiB 原地读写不可共享</text>
+<text x="258" y="215" font-size="14" fill="#1F2329" text-anchor="end">全局 KV 读 (案例模型 BF16)</text>
+<rect x="270" y="197" width="458" height="26" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="270" y="197" width="6" height="26" rx="4" fill="#F54A45" stroke="#F54A45" stroke-width="1"/>
+<text x="284" y="215" font-size="13" fill="#646A73">6 FLOPs/B  恒为 2g/b_kv = 6，随 B 放大完全不涨</text>
+<text x="258" y="256" font-size="14" fill="#1F2329" text-anchor="end">全局 KV 读 (案例模型 FP8)</text>
+<rect x="270" y="238" width="458" height="26" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="270" y="238" width="11" height="26" rx="4" fill="#F54A45" stroke="#F54A45" stroke-width="1"/>
+<text x="289" y="256" font-size="13" fill="#646A73">12 FLOPs/B  量化翻倍至 12，仍距脊点差 24 倍（MLA 吸收可破百）</text>
+<text x="258" y="297" font-size="14" fill="#1F2329" text-anchor="end">线性层权重投影 B = 1</text>
+<rect x="270" y="279" width="458" height="26" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="270" y="279" width="4" height="26" rx="4" fill="#8F959E" stroke="#8F959E" stroke-width="1"/>
+<text x="282" y="297" font-size="13" fill="#646A73">1 FLOPs/B  搬 54 GB 权重耗 16.12 ms，张量核 99.7% 空转</text>
+<text x="258" y="338" font-size="14" fill="#1F2329" text-anchor="end">线性层权重投影 B = 32</text>
+<rect x="270" y="320" width="458" height="26" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="270" y="320" width="30" height="26" rx="4" fill="#3370FF" stroke="#3370FF" stroke-width="1"/>
+<text x="308" y="338" font-size="13" fill="#646A73">31.6 FLOPs/B  线性层仍 16.13 ms，整机总吞吐提升 21.7 倍</text>
+<text x="258" y="379" font-size="14" fill="#1F2329" text-anchor="end">线性层权重投影 B = 64</text>
+<rect x="270" y="361" width="458" height="26" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="270" y="361" width="59" height="26" rx="4" fill="#3370FF" stroke="#3370FF" stroke-width="1"/>
+<text x="337" y="379" font-size="13" fill="#646A73">62.4 FLOPs/B  8K 上下文独立缓存耗时 16.03 ms 追平权重搬运</text>
+<text x="258" y="420" font-size="14" fill="#1F2329" text-anchor="end">线性层权重投影 B = 256</text>
+<rect x="270" y="402" width="458" height="26" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="270" y="402" width="222" height="26" rx="4" fill="#34C724" stroke="#34C724" stroke-width="1"/>
+<text x="500" y="420" font-size="13" fill="#646A73">232.7 FLOPs/B  逼近 H100 脊点，免费午餐区收尾</text>
+<text x="258" y="461" font-size="14" fill="#1F2329" text-anchor="end">线性层权重投影 B = 512</text>
+<rect x="270" y="443" width="458" height="26" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="270" y="443" width="407" height="26" rx="4" fill="#34C724" stroke="#34C724" stroke-width="1"/>
+<text x="685" y="461" font-size="13" fill="#646A73">426.7 FLOPs/B  越过脊点转算力受限，继续堆并发只会拉长 TPOT</text>
+<line x1="551" y1="148" x2="551" y2="477" stroke="#F98E8B" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="551" y="142" font-size="12" fill="#D83931" text-anchor="middle">H100 脊点 295</text>
+<rect x="40" y="501" width="1120" height="82" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="56" y="532" font-size="18" fill="#1F2329" font-weight="bold">第二堵硬墙定律</text>
+<text x="56" y="562" font-size="15" fill="#646A73">核心边界：共享权重遵循 AI ≈ B 白拿吞吐；但无公共前缀的 GQA KV（正比于 B·S）与 GDN 循环态（正比于 B）彼此私有，共同筑起第二堵带宽与容量硬墙。</text>
+<text x="40" y="626" font-size="12" fill="#646A73">来源：NVIDIA H100 (989 TFLOPS / 3.35 TB/s) 与案例模型 (d=5120, 16层GQA g=6, 48层GDN) 实算</text>
+</svg>

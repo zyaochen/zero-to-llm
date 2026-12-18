@@ -1,4 +1,8 @@
 # ZTL-19｜系统｜判断慢在哪，以及请求怎样排队 · 分块混批 + 异步重叠离散事件模拟器与单卡 H100 案例模型线上排障三阶段对账脚本
+import random
+
+POOL_MIB, GDN_SLOT_MIB, GPU_USD_H = 26_240.0, 144.0, 3.00
+
 def sim_step_scheduler(chunk_budget=None, async_overlap=False):
     decodes = [16] * 12                       # 12 路在线流式 Decode，各剩 16 词待吐
     prefill_rem, arrived = 0, False
@@ -32,20 +36,101 @@ def sim_step_scheduler(chunk_budget=None, async_overlap=False):
             last_emit.append(t_ms)
     return round(t_ms, 1), round(max_itl, 1)
 
+def sim_serving_stage(chunk_budget, async_overlap, unified, kv_kib, aligned_ckpt=False, seed=42, horizon_ms=60_000.0):
+    rng = random.Random(seed)
+    # 60s 混合压测流 (9.0 req/s: 85% 多轮代码对话 + 15% 带 24K 公共规则头的 32K 审阅单)
+    arrivals, t = [], 0.0
+    while t < horizon_ms:
+        t += rng.expovariate(9.0 / 1000.0)
+        is_long = rng.random() < 0.15
+        kv_len = (8192 if aligned_ckpt else 32768) if is_long else rng.randint(4096, 8192)
+        p_rem = (8192 if aligned_ckpt else 32768) if is_long else rng.randint(1024, 2048)
+        arrivals.append({"t_arr": t, "kv_len": kv_len, "p_rem": p_rem, "o_len": rng.randint(220, 290),
+                         "emitted": 0, "t_first": None, "last": None})
+
+    def mem_ok(reqs, margin=1.0):
+        st = len(reqs) * GDN_SLOT_MIB
+        kv = sum((r["kv_len"] + r["emitted"]) * kv_kib / 1024.0 for r in reqs)
+        if unified:
+            return (st + kv) <= POOL_MIB * margin
+        return st <= POOL_MIB * 0.22 * margin and kv <= POOL_MIB * 0.78 * margin
+
+    t_ms, idx, wait, active = 0.0, 0, [], []
+    itls, tpots, good_toks, preempts = [], [], 0, 0
+    cpu_bubble = 0.0 if async_overlap else 2.4
+    admit_margin = 0.85 if unified else 1.00  # 统一池留 15% 水位防增长溢出；死池吃满直至抢占
+
+    while t_ms < horizon_ms:
+        while idx < len(arrivals) and arrivals[idx]["t_arr"] <= t_ms:
+            wait.append(arrivals[idx]); idx += 1
+        wait = [r for r in wait if r["emitted"] > 0 or (t_ms - r["t_arr"]) < 2500.0]
+        while wait and mem_ok(active + [wait[0]], admit_margin):
+            active.append(wait.pop(0))
+        if not active:
+            t_ms = arrivals[idx]["t_arr"] if idx < len(arrivals) else horizon_ms
+            continue
+
+        # 显存随解码增长溢出：驱逐最晚在途解码单回等待队尾，等待空槽并全量重算上下文
+        while active and not mem_ok(active, 1.0):
+            dec_idx = next((j for j in range(len(active) - 1, -1, -1) if active[j]["emitted"] > 0), len(active) - 1)
+            vic = active.pop(dec_idx)
+            vic["p_rem"] = vic["kv_len"] + vic["emitted"]
+            wait.append(vic); preempts += 1
+
+        prefilling = [r for r in active if r["p_rem"] > 0]
+        decoding = [r for r in active if r["p_rem"] == 0]
+        if chunk_budget is None and prefilling:
+            p_tok, d_run = prefilling[0]["p_rem"], []
+            prefilling[0]["p_rem"] = 0
+        else:
+            d_run = decoding
+            raw_b = max(0, (chunk_budget or 0) - len(d_run))
+            budget = (raw_b // 64) * 64 or raw_b
+            p_tok = 0
+            for r in prefilling:
+                take = min(r["p_rem"], budget - p_tok)
+                r["p_rem"] -= take; p_tok += take
+                if p_tok >= budget:
+                    break
+
+        gpu_ms = (0.0146 * p_tok if (p_tok > 0 and not d_run) else
+                  max(16.2 + 0.08 * len(d_run), 0.0098 * p_tok + 1.1) if p_tok > 0 else
+                  16.2 + 0.11 * len(d_run))
+        t_ms += gpu_ms + cpu_bubble
+
+        done = []
+        for r in d_run:
+            if r["t_first"] is None:
+                r["t_first"] = t_ms
+            else:
+                itls.append(t_ms - r["last"])
+            r["last"] = t_ms; r["emitted"] += 1
+            if r["emitted"] >= r["o_len"]:
+                done.append(r)
+        for r in done:
+            active.remove(r)
+            ttft, tpot = r["t_first"] - r["t_arr"], (t_ms - r["t_first"]) / max(r["o_len"] - 1, 1)
+            tpots.append(tpot)
+            if ttft <= 2500.0 and tpot <= 35.0:
+                good_toks += r["o_len"]
+
+    pct = lambda arr, q: sorted(arr)[int(q * (len(arr) - 1))] if arr else 0.0
+    good_tps = good_toks / (horizon_ms / 1000.0)
+    usd_m = GPU_USD_H / (good_tps * 3600.0 / 1e6) if good_tps > 0 else 99.99
+    return preempts, pct(itls, 0.99), pct(tpots, 0.99), good_tps, usd_m
+
 for tag, cb, ov in [("故障基线: Prefill-First + 同步排批", None, False),
                     ("仅开分块: Chunked 2048 + 同步排批",  2048, False),
                     ("分块+重叠: Chunked 2048 + 异步重叠", 2048, True)]:
     tot, itl = sim_step_scheduler(cb, ov)
     print(f"{tag:32s} | 批次完工:{tot:6.1f}ms | 老用户 max_ITL:{itl:5.1f}ms")
 
-# 三阶段验收账单: 下列 P99 / 抢占 / Goodput 为假设读数（示意，非实测）
-GPU_USD_H = 3.00
-STAGES = [
-    ("故障态: 整块Prefill+预划死池+BF16",        520.0, 480.8, 38,  440),
-    ("阶段一: 仅开2048分块+异步重叠(仍满池抢占)",  88.4,  28.5, 16, 1520),
-    ("投产态: 分块重叠+统一双向池+FP8+对齐检查点", 23.8,  23.6,  0, 2260),
+STAGE_CFGS = [
+    ("故障态: 整块Prefill+预划死池+BF16",        None, False, False, 64, False),
+    ("阶段一: 仅开2048分块+异步重叠(仍满池抢占)", 2048,  True, False, 64, False),
+    ("投产态: 分块重叠+统一双向池+FP8+对齐检查点", 2048,  True,  True, 32,  True),
 ]
-for name, tpot, itl, pre, good_tps in STAGES:
-    usd_m = GPU_USD_H / (good_tps * 3600 / 1e6)
-    print(f"{name:38s} | 抢占:{pre:2d}/分 | P99_ITL:{itl:5.1f}ms | "
-          f"P99_TPOT:{tpot:5.1f}ms | Goodput:{good_tps:4d} tok/s | ${usd_m:.2f}/M")
+for name, cb, ov, uni, kv, ck in STAGE_CFGS:
+    pre, p99_itl, p99_tpot, good_tps, usd_m = sim_serving_stage(cb, ov, uni, kv, ck)
+    print(f"{name:38s} | 抢占:{pre:2d}/分 | P99_ITL:{p99_itl:5.1f}ms | "
+          f"P99_TPOT:{p99_tpot:5.1f}ms | Goodput:{good_tps:4.0f} tok/s | ${usd_m:.2f}/M")

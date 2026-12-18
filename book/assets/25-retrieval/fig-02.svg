@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 770" width="1200" height="770" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif'>
+<rect x="0" y="0" width="1200" height="770" rx="16" fill="#FAFBFD" stroke="#DEE0E3"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold">锁定全库相关集分母 |Rq|，离线标尺拆出 V0 漏检的三座大山</text>
+<text x="40" y="92" font-size="14" fill="#646A73">上方在网关工单 q* 上手算核对四项检索指标（|Rq|=4，k=5），下方定位 V0 基线 202 道漏检错题死因</text>
+<rect x="40" y="134" width="1120" height="100" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="56" y="164" font-size="16" fill="#1F2329" font-weight="bold">单题手算基准：工单 q*“PaymentGateway v3.2 报 ERR-5042 读超时且怕重试多扣钱”（全库标注相关集 |Rq| = 4）</text>
+<text x="56" y="192" font-size="13" fill="#646A73">Top-5 返回序列：[1: pg_v32_err5042(rel=2), 2: pg_v31_old(0), 3: pg_v32_pool(1), 4: order_db(0), 5: pg_v32_ttl(1)]，漏掉幂等主规范 pg_v32_idemp(2)</text>
+<text x="56" y="214" font-size="13" fill="#646A73">分母锁死 |Rq|=4 核算：Recall@5 = 3/4 = 75.0%  |  Precision@5 = 3/5 = 60.0%  |  RR@5 = 1.000  |  NDCG@5 = 0.6674</text>
+<rect x="40" y="254" width="1120" height="41" rx="0" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="52" y="278" font-size="13" fill="#1F2329" font-weight="bold">离线评测标尺</text>
+<text x="247" y="278" font-size="13" fill="#1F2329" font-weight="bold">分子与分母严格契约</text>
+<text x="593" y="278" font-size="13" fill="#1F2329" font-weight="bold">V0 基线实测（N=500）</text>
+<text x="839" y="278" font-size="13" fill="#1F2329" font-weight="bold">常见误用陷阱与防呆判据</text>
+<rect x="40" y="294" width="1120" height="58" rx="0" fill="#FFF5EB" stroke="#DEE0E3" stroke-width="1"/>
+<text x="52" y="318" font-size="13" fill="#1F2329" font-weight="bold">Recall@5
+（前 5 召回率）</text>
+<text x="247" y="318" font-size="13" fill="#1F2329">分子：前 5 命中相关区间数
+分母：全库标准相关区间</text>
+<text x="247" y="339" font-size="13" fill="#1F2329">数 |Rq|</text>
+<text x="593" y="318" font-size="13" fill="#1F2329">54.0% ± 2.4%
+（440 有据题漏</text>
+<text x="593" y="339" font-size="13" fill="#1F2329">202 题）</text>
+<text x="839" y="318" font-size="13" fill="#1F2329">严禁拿 k 当分母；严禁混入 |Rq|=0 引发除零</text>
+<rect x="40" y="352" width="1120" height="58" rx="0" fill="#F5F6F7" stroke="#DEE0E3" stroke-width="1"/>
+<text x="52" y="376" font-size="13" fill="#1F2329" font-weight="bold">Precision@5
+（前 5 准确</text>
+<text x="52" y="397" font-size="13" fill="#1F2329" font-weight="bold">率）</text>
+<text x="247" y="376" font-size="13" fill="#1F2329">分子：前 5 命中相关区间数
+分母：固定送模窗口槽位</text>
+<text x="247" y="397" font-size="13" fill="#1F2329">数 k=5</text>
+<text x="593" y="376" font-size="13" fill="#1F2329">多数槽位是陪跑噪声</text>
+<text x="839" y="376" font-size="13" fill="#1F2329">|Rq|=1 单证题满分仅 20%，不可作主考核靶标</text>
+<rect x="40" y="410" width="1120" height="58" rx="0" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1"/>
+<text x="52" y="434" font-size="13" fill="#1F2329" font-weight="bold">NDCG@5 / MRR@5
+（排序质</text>
+<text x="52" y="455" font-size="13" fill="#1F2329" font-weight="bold">量标尺）</text>
+<text x="247" y="434" font-size="13" fill="#1F2329">按 log2(i+1) 折损多级增益并除以理想上限 IDCG@5</text>
+<text x="593" y="434" font-size="13" fill="#1F2329">看相关证据是否排在前二</text>
+<text x="839" y="434" font-size="13" fill="#1F2329">检验核心参数解（rel=2）有没稳居前二槽位</text>
+<rect x="40" y="468" width="1120" height="58" rx="0" fill="#F5F6F7" stroke="#DEE0E3" stroke-width="1"/>
+<text x="52" y="492" font-size="13" fill="#1F2329" font-weight="bold">EmptyBlockRate
+（无答案</text>
+<text x="52" y="513" font-size="13" fill="#1F2329" font-weight="bold">拦截率）</text>
+<text x="247" y="492" font-size="13" fill="#1F2329">分子：精排阈值清空返回题数
+分母：库外无答案总题数</text>
+<text x="247" y="513" font-size="13" fill="#1F2329">（60 题）</text>
+<text x="593" y="492" font-size="13" fill="#1F2329">0.0%
+（无阈值兜底，题题硬塞 5 片）</text>
+<text x="839" y="492" font-size="13" fill="#1F2329">必须剥离单算，替下游生成侧拒答门禁守好前哨</text>
+<text x="40" y="550" font-size="15" fill="#1F2329" font-weight="bold">V0 漏检 202 道有据错题死因分流（按失守首因互斥归类）</text>
+<rect x="40" y="562" width="460" height="32" rx="4" fill="#FF8800" stroke="#FFFFFF" stroke-width="2"/>
+<rect x="500" y="562" width="405" height="32" rx="4" fill="#3370FF" stroke="#FFFFFF" stroke-width="2"/>
+<rect x="905" y="562" width="255" height="32" rx="4" fill="#34C724" stroke="#FFFFFF" stroke-width="2"/>
+<line x1="270" y1="596" x2="270" y2="606" stroke="#FFBA6B" stroke-width="1"/>
+<text x="154" y="620" font-size="13" fill="#D46B08">硬切丢主语断表格（第2章攻克） 83 题</text>
+<text x="154" y="638" font-size="12" fill="#646A73">41%</text>
+<line x1="703" y1="596" x2="703" y2="606" stroke="#82A7FC" stroke-width="1"/>
+<text x="593" y="620" font-size="13" fill="#245BDB">错误码向量混淆（第3章攻克） 73 题</text>
+<text x="593" y="638" font-size="12" fill="#646A73">36%</text>
+<line x1="1032" y1="596" x2="1032" y2="606" stroke="#8EE085" stroke-width="1"/>
+<text x="923" y="620" font-size="13" fill="#2EA121">多跳单向量粗排（第4章攻克） 46 题</text>
+<text x="923" y="638" font-size="12" fill="#646A73">23%</text>
+<rect x="40" y="660" width="1120" height="49" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="56" y="689" font-size="15" fill="#1F2329">诊断定论：端到端 48.0% 的病根不在 Qwen3-32B 推理弱，而在进模型前就丢了 46% 的真证据；三座大山正是第 2～4 章的破案施工单。</text>
+<text x="40" y="746" font-size="12" fill="#646A73">来源：Järvelin &amp; Kekäläinen NDCG (2002) 与企业支付网关 500 题冻结评测集 V0 诊断假设读数（教学案例，非实测）</text>
+</svg>

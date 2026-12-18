@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="1200" height="600" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif'>
+<rect x="0" y="0" width="1200" height="600" rx="16" fill="#FAFBFD" stroke="#DEE0E3"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold">一把信息论标尺四次变形，打通 2026 三大架构全生命周期</text>
+<text x="40" y="92" font-size="14" fill="#646A73">从盲猜熵上限到安全交叉熵、跨词表 BPB 与双向 KL，前章暴露的新矛盾直接驱动后章破局</text>
+<rect x="40" y="132" width="357" height="122" rx="12" fill="#FFFFFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="56" y="162" font-size="16" fill="#1F2329" font-weight="bold">大词表模型（＞20万维）</text>
+<text x="56" y="190" font-size="13" fill="#646A73">第 0 步盲猜上限 ≈ 12.42 nats</text>
+<text x="56" y="212" font-size="13" fill="#646A73">单步 PPL 表面偏高，折算 UTF-8 BPB 真实领先</text>
+<text x="56" y="234" font-size="13" fill="#646A73">前向 KL 承接大模型软标签全峰知识蒸馏</text>
+<rect x="421" y="132" width="357" height="144" rx="12" fill="#FFFFFF" stroke="#FFBA6B" stroke-width="1"/>
+<text x="437" y="162" font-size="16" fill="#1F2329" font-weight="bold">中等词表模型（10~13万维）</text>
+<text x="437" y="190" font-size="13" fill="#646A73">第 0 步盲猜上限 ≈ 11.77 nats</text>
+<text x="437" y="212" font-size="13" fill="#646A73">多层 Transformer 预训练靠平移 LogSumExp 根除</text>
+<text x="437" y="234" font-size="13" fill="#646A73">下溢</text>
+<text x="437" y="256" font-size="13" fill="#646A73">强化学习借反向 KL 与 k3 估计器锁住推理主峰</text>
+<rect x="803" y="132" width="357" height="122" rx="12" fill="#FFFFFF" stroke="#8EE085" stroke-width="1"/>
+<text x="819" y="162" font-size="16" fill="#1F2329" font-weight="bold">超大规模 MoE 对齐模型</text>
+<text x="819" y="190" font-size="13" fill="#646A73">90+ 层混合注意力架构</text>
+<text x="819" y="212" font-size="13" fill="#646A73">百万长窗评测靠重叠滑窗与 -100 掩码防失真</text>
+<text x="819" y="234" font-size="13" fill="#646A73">大规模 RL 反向 KL 严防策略滑入两峰间胡话死区</text>
+<polyline points="219,280 219,300" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="213,290 219,300 225,290" fill="#8F959E"/>
+<polyline points="600,280 600,300" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="594,290 600,300 606,290" fill="#8F959E"/>
+<polyline points="981,280 981,300" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="975,290 981,300 987,290" fill="#8F959E"/>
+<rect x="40" y="306" width="262" height="122" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<circle cx="69" cy="329" r="13" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1.5"/>
+<text x="69" y="334" font-size="13" fill="#245BDB" font-weight="bold" text-anchor="middle">1</text>
+<text x="88" y="335" font-size="16" fill="#1F2329" font-weight="bold">第1章 算盲猜上限</text>
+<text x="56" y="363" font-size="13" fill="#646A73">自信息与香农熵定天花板：大词表模型</text>
+<text x="56" y="385" font-size="13" fill="#646A73">首步≈12.42 nats｜悬念：BF16下log</text>
+<text x="56" y="407" font-size="13" fill="#646A73">(0)炸毁训练</text>
+<polyline points="308,366 320,366" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="310,360 320,366 310,372" fill="#8F959E"/>
+<rect x="326" y="306" width="262" height="122" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<circle cx="355" cy="329" r="13" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1.5"/>
+<text x="355" y="334" font-size="13" fill="#245BDB" font-weight="bold" text-anchor="middle">2</text>
+<text x="374" y="335" font-size="16" fill="#1F2329" font-weight="bold">第2章 安全交叉熵</text>
+<text x="342" y="363" font-size="13" fill="#646A73">立目标：单热化为-ln q_y，平移</text>
+<text x="342" y="385" font-size="13" fill="#646A73">LogSumExp根除下溢｜悬念：大词表</text>
+<text x="342" y="407" font-size="13" fill="#646A73">PPL表面偏高之谜</text>
+<polyline points="594,366 606,366" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="596,360 606,366 596,372" fill="#8F959E"/>
+<rect x="612" y="306" width="262" height="122" rx="12" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1"/>
+<circle cx="641" cy="329" r="13" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1.5"/>
+<text x="641" y="334" font-size="13" fill="#D46B08" font-weight="bold" text-anchor="middle">3</text>
+<text x="660" y="335" font-size="16" fill="#1F2329" font-weight="bold">第3章 跨词表BPB</text>
+<text x="628" y="363" font-size="13" fill="#646A73">测实际/找瓶颈/做取舍：除以UTF-8字</text>
+<text x="628" y="385" font-size="13" fill="#646A73">节数戳破PPL假象｜悬念：软分布监督</text>
+<text x="628" y="407" font-size="13" fill="#646A73">谁放左边</text>
+<polyline points="880,366 892,366" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="882,360 892,366 882,372" fill="#8F959E"/>
+<rect x="898" y="306" width="262" height="122" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<circle cx="927" cy="329" r="13" fill="#E4FAE1" stroke="#8EE085" stroke-width="1.5"/>
+<text x="927" y="334" font-size="13" fill="#2EA121" font-weight="bold" text-anchor="middle">4</text>
+<text x="946" y="335" font-size="16" fill="#1F2329" font-weight="bold">第4章 双向KL分野</text>
+<text x="914" y="363" font-size="13" fill="#646A73">前向KL保全峰蒸馏，反向KL配k3估计器</text>
+<text x="914" y="385" font-size="13" fill="#646A73">锁住强化学习主峰</text>
+<polyline points="600,431 600,451" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="594,441 600,451 606,441" fill="#8F959E"/>
+<rect x="40" y="457" width="1120" height="82" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<circle cx="69" cy="482" r="13" fill="#E4FAE1" stroke="#8EE085" stroke-width="1.5"/>
+<text x="69" y="487" font-size="13" fill="#2EA121" font-weight="bold" text-anchor="middle">5</text>
+<text x="88" y="488" font-size="18" fill="#1F2329" font-weight="bold">第 5 章 跨架构损失总账与留证据：无污染评测断言、8 项上线核对清单与 5 道定量自测题</text>
+<text x="56" y="518" font-size="14" fill="#646A73">末尾交棒悬念：标量损失 L_CE 怎样穿过大词表模型的投影头与深层注意力架构算回百亿参数梯度 → ZTL-04</text>
+<text x="40" y="576" font-size="12" fill="#646A73">来源：本篇双层主线设计；核对主流模型官方规格</text>
+</svg>

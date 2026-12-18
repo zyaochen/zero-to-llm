@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 610" width="1200" height="610" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif'>
+<rect x="0" y="0" width="1200" height="610" rx="16" fill="#FAFBFD" stroke="#DEE0E3"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold">独立头宽喂满硬件分块，分组共享把键值缓存从 MHA 直砍八成以上</text>
+<text x="40" y="92" font-size="14" fill="#646A73">上方对比两代旗舰打破 d_model/H_q 束缚的扩张投影，下方核算单层每词缓存元素缩减比</text>
+<rect x="40" y="132" width="547" height="122" rx="12" fill="#FFFFFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="56" y="162" font-size="16" fill="#1F2329" font-weight="bold">Qwen3-32B（纯 GQA 8:1 基线，64 层全全局）</text>
+<text x="56" y="190" font-size="13" fill="#646A73">隐藏维 d_model=5120，若套旧式 5120/64=80 会拖慢内核分块</text>
+<text x="56" y="212" font-size="13" fill="#646A73">显式锁死独立 head_dim=128：64Q 扩张至 8192，8KV 压至 1024</text>
+<text x="56" y="234" font-size="13" fill="#646A73">每 8 个查询头在片上寄存器共享 1 组 KV，整网 256 KiB/tok</text>
+<rect x="613" y="132" width="547" height="122" rx="12" fill="#FFFFFF" stroke="#8EE085" stroke-width="1"/>
+<text x="629" y="162" font-size="16" fill="#1F2329" font-weight="bold">Qwen3.8-27B（全局 Gated GQA 层，6:1 共享 × 16 层）</text>
+<text x="629" y="190" font-size="13" fill="#646A73">隐藏维同为 5120，显式将全局层单头宽翻倍至 head_dim=256</text>
+<text x="629" y="212" font-size="13" fill="#646A73">24Q 扩张至 6144（另配 6144 维输出门控），4KV 维持 1024 维</text>
+<text x="629" y="234" font-size="13" fill="#646A73">单全局层缓存同为 2048 元素，配合 3:1 混合整网仅 64 KiB/tok</text>
+<text x="40" y="282" font-size="15" fill="#1F2329" font-weight="bold">单层每词元需驻留 HBM 的键值元素总数对比（以 64 头 × 128 维同规模基准对照）</text>
+<text x="303" y="320" font-size="14" fill="#1F2329" text-anchor="end">经典 MHA (64Q / 64KV × 128)</text>
+<rect x="315" y="302" width="442" height="26" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="315" y="302" width="442" height="26" rx="4" fill="#FF8800" stroke="#FF8800" stroke-width="1"/>
+<text x="765" y="320" font-size="13" fill="#646A73">16384 元素  100% 基线（64 层 BF16 达 2048 KiB/tok）</text>
+<text x="303" y="362" font-size="14" fill="#1F2329" text-anchor="end">Qwen3-32B GQA (64Q / 8KV × 128)</text>
+<rect x="315" y="344" width="442" height="26" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="315" y="344" width="55" height="26" rx="4" fill="#3370FF" stroke="#3370FF" stroke-width="1"/>
+<text x="378" y="362" font-size="13" fill="#646A73">2048 元素  直降 87.5%（8:1 共享，整网 256 KiB/tok）</text>
+<text x="303" y="404" font-size="14" fill="#1F2329" text-anchor="end">Qwen3.8 全局层 (24Q / 4KV × 256)</text>
+<rect x="315" y="386" width="442" height="26" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="315" y="386" width="55" height="26" rx="4" fill="#34C724" stroke="#34C724" stroke-width="1"/>
+<text x="378" y="404" font-size="13" fill="#646A73">2048 元素  6:1 共享宽头（仅 16 层全局，整网 64 KiB/tok）</text>
+<text x="303" y="446" font-size="14" fill="#1F2329" text-anchor="end">极端 MQA (64Q / 1KV × 128)</text>
+<rect x="315" y="428" width="442" height="26" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="315" y="428" width="7" height="26" rx="4" fill="#8F959E" stroke="#8F959E" stroke-width="1"/>
+<text x="330" y="446" font-size="13" fill="#646A73">256 元素  省 98.4%，但百亿模型全头挤单键易伤细粒度检索</text>
+<rect x="40" y="478" width="1120" height="73" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="56" y="506" font-size="15" fill="#1F2329">工程红线：模型加载必须优先读取显式 head_dim 字段；生产推理用原生分组内核（enable_gqa=True），严禁在 HBM 物理 repeat_interleave 复制 8 份</text>
+<text x="56" y="530" font-size="15" fill="#1F2329">缓存。</text>
+<text x="40" y="586" font-size="12" fill="#646A73">来源：Ainslie et al. GQA (2023)、Qwen3-32B 与 Qwen3.8-27B 官方 config.json 规格核算</text>
+</svg>

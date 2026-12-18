@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 710" width="1200" height="710" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif'>
+<rect x="0" y="0" width="1200" height="710" rx="16" fill="#FAFBFD" stroke="#DEE0E3"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold">正解进了 Top-5 仍答错：网关 215 条失守断言拆出三大病灶</text>
+<text x="40" y="92" font-size="14" fill="#646A73">上方界定上下文忠实度与 ALCE 标尺（N=500 题，1000 条原子断言），下方定位 G0 基线 215 条失守断言与跨架构诱因</text>
+<rect x="40" y="134" width="1120" height="100" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="56" y="164" font-size="16" fill="#1F2329" font-weight="bold">标尺铁律：事实性（世界先验真伪）≠ 上下文忠实度（仅由入窗证据严格蕴含）；挂标率 99.1% 掩盖了大量失守断言</text>
+<text x="56" y="192" font-size="13" fill="#646A73">衔接上一篇终点：Recall@5 = 89.0%，但 17.6%（88 题）端到端错题中整整一半（8.8%，44 题）正解已进窗或属漏网超纲却生成失守</text>
+<text x="56" y="214" font-size="13" fill="#646A73">ALCE 三大核心标尺：引文召回率 Rec_cite（断言被挂标并集蕴含占比）| 引文精确率 Prec_cite（留一法必要角标占比）| 超纲拒答 F1_abs</text>
+<rect x="40" y="254" width="1120" height="41" rx="0" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="52" y="278" font-size="13" fill="#1F2329" font-weight="bold">生成失守三宗罪</text>
+<text x="260" y="278" font-size="13" fill="#1F2329" font-weight="bold">失守占比（215 条）</text>
+<text x="442" y="278" font-size="13" fill="#1F2329" font-weight="bold">支付网关工单 q* 真实翻车现场</text>
+<text x="813" y="278" font-size="13" fill="#1F2329" font-weight="bold">2026 前沿长窗架构为何裸拼照样中招</text>
+<rect x="40" y="294" width="1120" height="58" rx="0" fill="#FFF5EB" stroke="#DEE0E3" stroke-width="1"/>
+<text x="52" y="318" font-size="13" fill="#1F2329" font-weight="bold">病灶一：跨块串扰
+（张冠李戴）</text>
+<text x="260" y="318" font-size="13" fill="#1F2329">99 条（46.0%）
+对应 20</text>
+<text x="260" y="339" font-size="13" fill="#1F2329">道错题</text>
+<text x="442" y="318" font-size="13" fill="#1F2329">v3.1 废弃公告卡在首段，v3.2 正解淹没在第 3 段；模型</text>
+<text x="442" y="339" font-size="13" fill="#1F2329">把 v3.1 的 5000ms 超时安到 v3.2 头上</text>
+<text x="813" y="318" font-size="13" fill="#1F2329">无 XML 边界时，GDN/KDA 状态擦除与 CSA 块压缩混融</text>
+<text x="813" y="339" font-size="13" fill="#1F2329">相邻段落主语（第 2 章攻克）</text>
+<rect x="40" y="352" width="1120" height="58" rx="0" fill="#F5F6F7" stroke="#DEE0E3" stroke-width="1"/>
+<text x="52" y="376" font-size="13" fill="#1F2329" font-weight="bold">病灶二：超纲强答
+（无据硬编）</text>
+<text x="260" y="376" font-size="13" fill="#1F2329">67 条（31.2%）
+对应 14</text>
+<text x="260" y="397" font-size="13" fill="#1F2329">道错题</text>
+<text x="442" y="376" font-size="13" fill="#1F2329">漏过 τ=0.15 的 13.3% 边缘超纲单或半超纲题，模型顺从</text>
+<text x="442" y="397" font-size="13" fill="#1F2329">助人惯性硬编 gwctl 限流命令</text>
+<text x="813" y="376" font-size="13" fill="#1F2329">SFT 偏好对齐强奖详尽作答；直答模式缺预检缓冲，参数</text>
+<text x="813" y="397" font-size="13" fill="#1F2329">先验压倒空缺上下文（第 3 章攻克）</text>
+<rect x="40" y="410" width="1120" height="58" rx="0" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1"/>
+<text x="52" y="434" font-size="13" fill="#1F2329" font-weight="bold">病灶三：角标洗白
+（真标假推</text>
+<text x="52" y="455" font-size="13" fill="#1F2329" font-weight="bold">论）</text>
+<text x="260" y="434" font-size="13" fill="#1F2329">49 条（22.8%）
+对应 10</text>
+<text x="260" y="455" font-size="13" fill="#1F2329">道错题</text>
+<text x="442" y="434" font-size="13" fill="#1F2329">句尾工整挂上 [1] 骗过正则；点开 [1] 原文写“连接池上</text>
+<text x="442" y="455" font-size="13" fill="#1F2329">限 200”，回答却偷换为“重试上限 200”</text>
+<text x="813" y="434" font-size="13" fill="#1F2329">自回归先吐错词再就近抓同主题切片补标圆谎；表面挂标</text>
+<text x="813" y="455" font-size="13" fill="#1F2329">检查零语义辨识力（第 4 章攻克）</text>
+<text x="40" y="490" font-size="15" fill="#1F2329" font-weight="bold">G0 基线 215 条不忠实原子断言互斥归因（总审计池 M=1000 条，初始忠实度 78.5%）</text>
+<rect x="40" y="502" width="516" height="32" rx="4" fill="#FF8800" stroke="#FFFFFF" stroke-width="2"/>
+<rect x="556" y="502" width="349" height="32" rx="4" fill="#3370FF" stroke="#FFFFFF" stroke-width="2"/>
+<rect x="905" y="502" width="255" height="32" rx="4" fill="#34C724" stroke="#FFFFFF" stroke-width="2"/>
+<line x1="298" y1="536" x2="298" y2="546" stroke="#FFBA6B" stroke-width="1"/>
+<text x="173" y="560" font-size="13" fill="#D46B08">跨版本张冠李戴 46%（第2章攻克） 99 条</text>
+<text x="173" y="578" font-size="12" fill="#646A73">46%</text>
+<line x1="730" y1="536" x2="730" y2="546" stroke="#82A7FC" stroke-width="1"/>
+<text x="612" y="560" font-size="13" fill="#245BDB">边缘超纲强答 31%（第3章攻克） 67 条</text>
+<text x="612" y="578" font-size="12" fill="#646A73">31%</text>
+<line x1="1032" y1="536" x2="1032" y2="546" stroke="#8EE085" stroke-width="1"/>
+<text x="920" y="560" font-size="13" fill="#2EA121">假角标洗白 23%（第4章攻克） 49 条</text>
+<text x="920" y="578" font-size="12" fill="#646A73">23%</text>
+<rect x="40" y="600" width="1120" height="49" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="56" y="629" font-size="15" fill="#1F2329">诊断定论：换上百万级原生长窗底座并不能自动消除幻觉；裸文本拼装、讨好型解码与缺位核验才是第 2～4 章必须定点清除的病根。</text>
+<text x="40" y="686" font-size="12" fill="#646A73">来源：Rashkin et al. AIS (2023)、Gao et al. ALCE (2023) 与支付网关排障库 G0 基线（Qwen3.8-27B 裸拼提示词）假设读数（教学案例，非实测）</text>
+</svg>

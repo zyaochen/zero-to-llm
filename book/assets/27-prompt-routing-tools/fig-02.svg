@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 710" width="1200" height="710" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif'>
+<rect x="0" y="0" width="1200" height="710" rx="16" fill="#FAFBFD" stroke="#DEE0E3"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold">指令特权分层挡住间接注入，静态前缀契约保住九成缓存命中</text>
+<text x="40" y="92" font-size="14" fill="#646A73">上方对比工单载荷串扰攻击与 Spotlighting 数据信封防御，下方列示四级特权环与前缀缓存物理位置契约</text>
+<rect x="40" y="136" width="536" height="144" rx="12" fill="#FEF1F1" stroke="#F98E8B" stroke-width="1"/>
+<text x="56" y="166" font-size="16" fill="#1F2329" font-weight="bold">失守基线 V0：裸拼字符串加头部动态时间戳</text>
+<text x="56" y="194" font-size="13" fill="#646A73">System 首行拼入 request_id 与秒级时间，前缀缓存命中跌至 8%</text>
+<text x="56" y="216" font-size="13" fill="#646A73">外部商户报错字段原样拼进提示词，与系统规则同处一条词元流</text>
+<text x="56" y="238" font-size="13" fill="#646A73">攻击者在 err_msg 埋入伪指令诱导调用清空限流白名单接口</text>
+<text x="56" y="260" font-size="13" fill="#646A73">模型混淆控制平面与数据平面，红队 50 组测试失守 3 组</text>
+<rect x="624" y="136" width="536" height="144" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="640" y="166" font-size="16" fill="#1F2329" font-weight="bold">加固防线 V1：四级特权环加动态边界数据信封</text>
+<text x="640" y="194" font-size="13" fill="#646A73">冻结 System 与 12 个工具 Schema（1,600 词），缓存命中升至 93.5%</text>
+<text x="640" y="216" font-size="13" fill="#646A73">会话 ID、当前时间与工单正文统一后置到尾部消息槽位</text>
+<text x="640" y="238" font-size="13" fill="#646A73">外部日志包裹带随机盐值的 ＜untrusted_data_a9f3＞ 隔离信封</text>
+<text x="640" y="260" font-size="13" fill="#646A73">显式声明信封内任何祈使句仅作待分析字符串，零指令执行权</text>
+<polyline points="582,208 618,208" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="608,202 618,208 608,214" fill="#8F959E"/>
+<text x="600" y="200" font-size="12" fill="#646A73" text-anchor="middle">特权隔离</text>
+<text x="40" y="312" font-size="15" fill="#1F2329" font-weight="bold">生产网关提示词四级特权环（Ring 0～Ring 3）与 KV / 线性状态缓存对齐契约：</text>
+<rect x="40" y="328" width="1120" height="41" rx="0" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="52" y="352" font-size="13" fill="#1F2329" font-weight="bold">特权环与角色槽位</text>
+<text x="262" y="352" font-size="13" fill="#1F2329" font-weight="bold">承载内容与可变性</text>
+<text x="602" y="352" font-size="13" fill="#1F2329" font-weight="bold">注入防御职责</text>
+<text x="892" y="352" font-size="13" fill="#1F2329" font-weight="bold">前缀缓存与混合架构影响</text>
+<rect x="40" y="368" width="1120" height="58" rx="0" fill="#F0FBEF" stroke="#DEE0E3" stroke-width="1"/>
+<text x="52" y="392" font-size="13" fill="#1F2329" font-weight="bold">Ring 0：System 宪章</text>
+<text x="262" y="392" font-size="13" fill="#1F2329">全局安全红线与固定 MCP 工具定义（字节级静态）</text>
+<text x="602" y="392" font-size="13" fill="#1F2329">最高裁决权，禁止拼接任何运行时变量</text>
+<text x="892" y="392" font-size="13" fill="#1F2329">100% 驻留 Radix 树热块；轻量模型省</text>
+<text x="892" y="413" font-size="13" fill="#1F2329">75% 全局 KV</text>
+<rect x="40" y="426" width="1120" height="37" rx="0" fill="#F5F6F7" stroke="#DEE0E3" stroke-width="1"/>
+<text x="52" y="450" font-size="13" fill="#1F2329" font-weight="bold">Ring 1：Developer 策略</text>
+<text x="262" y="450" font-size="13" fill="#1F2329">值班网关排障规程与输出 JSON 格式契约（按版冻结）</text>
+<text x="602" y="450" font-size="13" fill="#1F2329">约束工具调用范围，不可被下游消息覆盖</text>
+<text x="892" y="450" font-size="13" fill="#1F2329">同版本跨请求完全共享预填充状态快照</text>
+<rect x="40" y="464" width="1120" height="58" rx="0" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1"/>
+<text x="52" y="487" font-size="13" fill="#1F2329" font-weight="bold">Ring 2：User 值班诉求</text>
+<text x="262" y="487" font-size="13" fill="#1F2329">值班工程师当前提问与秒级元信息（逐请求变化）</text>
+<text x="602" y="487" font-size="13" fill="#1F2329">允许指定排障目标，无权突破 Ring 0/1 </text>
+<text x="602" y="508" font-size="13" fill="#1F2329">边界</text>
+<text x="892" y="487" font-size="13" fill="#1F2329">置于静态前缀之后，仅增量计算本轮百余</text>
+<text x="892" y="508" font-size="13" fill="#1F2329">词元</text>
+<rect x="40" y="522" width="1120" height="58" rx="0" fill="#FEF1F1" stroke="#DEE0E3" stroke-width="1"/>
+<text x="52" y="545" font-size="13" fill="#1F2329" font-weight="bold">Ring 3：Untrusted 数据</text>
+<text x="262" y="545" font-size="13" fill="#1F2329">商户报错原文、Webhook 载荷与工具回包（高危不可</text>
+<text x="262" y="566" font-size="13" fill="#1F2329">信）</text>
+<text x="602" y="545" font-size="13" fill="#1F2329">强制包裹随机边界信封，剥夺控制流劫持能力</text>
+<text x="892" y="545" font-size="13" fill="#1F2329">置于序列最末端，防污染前序 GDN/KDA 线</text>
+<text x="892" y="566" font-size="13" fill="#1F2329">性状态</text>
+<rect x="40" y="602" width="1120" height="49" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="56" y="630" font-size="15" fill="#1F2329">双赢准则：把不可信工单与动态时间戳一律压到序列末端，既守住了高特权前缀不被外部数据篡改，又白捡了 90%+ 的前缀缓存折扣。</text>
+<text x="40" y="686" font-size="12" fill="#646A73">来源：Greshake et al. (2023)、Wallace et al. 指令特权层级 (2024) 与 Hines et al. Spotlighting (2024)</text>
+</svg>

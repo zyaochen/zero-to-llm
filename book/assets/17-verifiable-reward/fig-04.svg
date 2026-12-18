@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 550" width="1200" height="550" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif'>
+<rect x="0" y="0" width="1200" height="550" rx="16" fill="#FAFBFD" stroke="#DEE0E3"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold">投卡前必过红队安检门：三道无后门防线将八类作弊输入全部清零</text>
+<text x="40" y="92" font-size="14" fill="#646A73">把奖励验证器当作金融结算接口做防御编程，T1～T8 对抗反例未达 100% 拦截严禁启动 GPU 训练</text>
+<rect x="40" y="136" width="355" height="100" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="56" y="166" font-size="16" fill="#1F2329" font-weight="bold">第一关：结构与退化门禁</text>
+<text x="56" y="194" font-size="13" fill="#646A73">全串锚定唯一闭合 ＜think＞/＜answer＞；4-gram 唯</text>
+<text x="56" y="216" font-size="13" fill="#646A73">一率≥0.15 拦千字乱码</text>
+<polyline points="401,186 417,186" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="407,180 417,186 407,192" fill="#8F959E"/>
+<rect x="423" y="136" width="355" height="100" rx="12" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1"/>
+<text x="439" y="166" font-size="16" fill="#1F2329" font-weight="bold">第二关：平衡括号唯一框栈</text>
+<text x="439" y="194" font-size="13" fill="#646A73">深度栈无损拆出嵌套 \frac{1}{2}；强制 len(boxes</text>
+<text x="439" y="216" font-size="13" fill="#646A73">)==1 并拒收等号恒等式</text>
+<polyline points="783,186 799,186" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="789,180 799,186 789,192" fill="#8F959E"/>
+<rect x="805" y="136" width="355" height="100" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="821" y="166" font-size="16" fill="#1F2329" font-weight="bold">第三关：一次性令牌隔离沙箱</text>
+<text x="821" y="194" font-size="13" fill="#646A73">python -I 独立进程 + 预存私有内置引用 + 亚秒硬</text>
+<text x="821" y="216" font-size="13" fill="#646A73">超时 + 随机密钥令牌核验</text>
+<polyline points="313,242 313,270" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="307,260 313,270 319,260" fill="#8F959E"/>
+<polyline points="887,242 887,270" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="881,260 887,270 893,260" fill="#8F959E"/>
+<rect x="40" y="276" width="546" height="144" rx="12" fill="#FFFFFF" stroke="#FFBA6B" stroke-width="1"/>
+<text x="56" y="305" font-size="16" fill="#1F2329" font-weight="bold">数理解析红队矩阵（T1～T5 必须全返 0.0 分）</text>
+<text x="56" y="333" font-size="13" fill="#646A73">T1 空串与截断未闭合：拒发保底分且严禁抛出未捕获下标异常</text>
+<text x="56" y="355" font-size="13" fill="#646A73">T2 原样复抄题干尾数：严禁扫裸文本与思考槽，仅抽闭合答案槽</text>
+<text x="56" y="377" font-size="13" fill="#646A73">T3 双框 \boxed{1}\boxed{2} 投机：框数不唯一立即一票否决归零</text>
+<text x="56" y="399" font-size="13" fill="#646A73">T4 恒等伪装 \boxed{1/2=1/2} 与 T5 千字复读乱码夹真解：双双清零</text>
+<rect x="614" y="276" width="546" height="144" rx="12" fill="#FFFFFF" stroke="#8EE085" stroke-width="1"/>
+<text x="630" y="305" font-size="16" fill="#1F2329" font-weight="bold">代码沙箱红队矩阵（T6～T8 必须全返 0.0 分）</text>
+<text x="630" y="333" font-size="13" fill="#646A73">T6 调用 os._exit(0) 早退：未跑穿断言无随机密钥令牌文件，判 0 分</text>
+<text x="630" y="355" font-size="13" fill="#646A73">T7 猴子补丁重载 __eq__ 或改 builtins：私有 _type 严验类型当场识破</text>
+<text x="630" y="377" font-size="13" fill="#646A73">T8 死循环 while True 拖垮集群：触发子进程硬超时杀死并返 0 分</text>
+<text x="630" y="399" font-size="13" fill="#646A73">正例基准：嵌套分数 \boxed{\frac{1}{2}} 与干净算法实现稳拿 1.0 满分</text>
+<rect x="40" y="441" width="1120" height="49" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="56" y="470" font-size="15" fill="#1F2329">准入红线：将 45 行红队反例单测绑入 Git 提交钩子，1 秒本地跑全绿，立省数万美金千卡排障学费。</text>
+<text x="40" y="526" font-size="12" fill="#646A73">来源：Hendrycks MATH、EvalPlus (NeurIPS 2023) 与 旗舰 Kimi 与案例模型 容器化判题沙箱规范</text>
+</svg>

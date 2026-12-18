@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 710" width="1200" height="710" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif'>
+<rect x="0" y="0" width="1200" height="710" rx="16" fill="#FAFBFD" stroke="#DEE0E3"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold">三大旗舰配齐并行草稿与状态回滚，单流提速逾 3 倍且高峰吞吐零损</text>
+<text x="40" y="92" font-size="14" fill="#646A73">上方按第 3 章脚本的步时假设拆 100 词墙钟时间（ms）；下方为 2026 三大代表谱系生产投机解码定案总表</text>
+<text x="40" y="146" font-size="15" fill="#1F2329" font-weight="bold">V0 标准解码：吐 100 词耗 1800 ms（TPOT = 18.0 ms，卡在 HBM 带宽墙）</text>
+<rect x="40" y="158" width="1120" height="32" rx="4" fill="#FF8800" stroke="#FFFFFF" stroke-width="2"/>
+<line x1="600" y1="192" x2="600" y2="202" stroke="#FFBA6B" stroke-width="1"/>
+<text x="483" y="216" font-size="13" fill="#D46B08">100 次整模型权重读取与调度 1800 ms</text>
+<text x="483" y="234" font-size="12" fill="#646A73">100%</text>
+<text x="40" y="274" font-size="15" fill="#1F2329" font-weight="bold">V3 块扩散草稿（接受 4.80 词）：吐 100 词约 563 ms（TPOT = 5.62 ms，提速 3.20x）</text>
+<rect x="40" y="286" width="244" height="32" rx="4" fill="#34C724" stroke="#FFFFFF" stroke-width="2"/>
+<rect x="284" y="286" width="106" height="32" rx="4" fill="#3370FF" stroke="#FFFFFF" stroke-width="2"/>
+<line x1="162" y1="320" x2="162" y2="330" stroke="#8EE085" stroke-width="1"/>
+<text x="84" y="344" font-size="13" fill="#2EA121">20.8 轮并行验证 392 ms</text>
+<text x="84" y="362" font-size="12" fill="#646A73">70%</text>
+<line x1="337" y1="320" x2="337" y2="374" stroke="#82A7FC" stroke-width="1"/>
+<text x="248" y="388" font-size="13" fill="#245BDB">20.8 次块草稿 171 ms</text>
+<text x="248" y="406" font-size="12" fill="#646A73">30%</text>
+<rect x="40" y="434" width="1120" height="41" rx="0" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="52" y="459" font-size="13" fill="#1F2329" font-weight="bold">2026 旗舰模型谱系</text>
+<text x="262" y="459" font-size="13" fill="#1F2329" font-weight="bold">主力无损草稿器架构</text>
+<text x="532" y="459" font-size="13" fill="#1F2329" font-weight="bold">单流接受长度与加速实效</text>
+<text x="842" y="459" font-size="13" fill="#1F2329" font-weight="bold">状态回退与高并发门禁配置</text>
+<rect x="40" y="475" width="1120" height="58" rx="0" fill="#F0FBEF" stroke="#DEE0E3" stroke-width="1"/>
+<text x="52" y="498" font-size="13" fill="#1F2329" font-weight="bold">Qwen3.8-27B (48 GDN + 16</text>
+<text x="52" y="519" font-size="13" fill="#1F2329" font-weight="bold">GQA)</text>
+<text x="262" y="498" font-size="13" fill="#1F2329">块扩散草稿 块扩散 (抽 5 层并行猜 8</text>
+<text x="262" y="519" font-size="13" fill="#1F2329">词) / 内置 MTP</text>
+<text x="532" y="498" font-size="13" fill="#1F2329">块扩散草稿 均接 4.80 词 (超 MTP 4.28)，</text>
+<text x="532" y="519" font-size="13" fill="#1F2329">提速 2.7～3.4x，TPOT 5.62ms</text>
+<text x="842" y="498" font-size="13" fill="#1F2329">16 层 GQA 减游标 + 48 层 GDN ReplaySSM；配</text>
+<text x="842" y="519" font-size="13" fill="#1F2329">B＞32 熔断</text>
+<rect x="40" y="533" width="1120" height="58" rx="0" fill="#F0F4FF" stroke="#DEE0E3" stroke-width="1"/>
+<text x="52" y="556" font-size="13" fill="#1F2329" font-weight="bold">DeepSeek-V3 / V4 (MLA /</text>
+<text x="52" y="577" font-size="13" fill="#1F2329" font-weight="bold">CSA)</text>
+<text x="262" y="556" font-size="13" fill="#1F2329">预训练原生顺序 MTP 头 (共享词表与输</text>
+<text x="262" y="577" font-size="13" fill="#1F2329">出投影)</text>
+<text x="532" y="556" font-size="13" fill="#1F2329">第二词接受率 85%～90%，TPS 约 1.8x（V3</text>
+<text x="532" y="577" font-size="13" fill="#1F2329">报告）</text>
+<text x="842" y="556" font-size="13" fill="#1F2329">MLA/CSA 潜向量追加池直接回拨指针；链式放宽至</text>
+<text x="842" y="577" font-size="13" fill="#1F2329">B≤48</text>
+<rect x="40" y="591" width="1120" height="58" rx="0" fill="#F0FBEF" stroke="#DEE0E3" stroke-width="1"/>
+<text x="52" y="614" font-size="13" fill="#1F2329" font-weight="bold">Kimi K3 (2.8T, 69 KDA +</text>
+<text x="52" y="635" font-size="13" fill="#1F2329" font-weight="bold">24 MLA)</text>
+<text x="262" y="614" font-size="13" fill="#1F2329">MLA 同构并行草稿 DSpark (单步猜 7</text>
+<text x="262" y="635" font-size="13" fill="#1F2329">词)</text>
+<text x="532" y="614" font-size="13" fill="#1F2329">代码接 4.73 词 / 创作 2.61 词；GB300</text>
+<text x="532" y="635" font-size="13" fill="#1F2329">TP16 达 3.14x (370 t/s)</text>
+<text x="842" y="614" font-size="13" fill="#1F2329">69 层 KDA 强制启 ReplaySSM (512KB→16KB) +</text>
+<text x="842" y="635" font-size="13" fill="#1F2329">高熵自适应步长</text>
+<text x="40" y="686" font-size="12" fill="#646A73">来源：汇总 Qwen3.8-27B 块扩散草稿 (2026-08)、DeepSeek-V3/V4 MTP 与 vLLM Kimi K3 DSpark 公开读数；上方步时为假设</text>
+</svg>

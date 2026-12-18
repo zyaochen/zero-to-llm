@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 660" width="1200" height="660" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif'>
+<rect x="0" y="0" width="1200" height="660" rx="16" fill="#FAFBFD" stroke="#DEE0E3"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold">网关问答 G0 到 G3 总收口：单卡 H100 忠实度达 96.8% 且端到端达标 93.6%</text>
+<text x="40" y="92" font-size="14" fill="#646A73">条形为 N=500 冻结集（1000 条原子断言）实测生成忠实度（红虚线为 95% 投产门禁），下方归档四笔工程账定案</text>
+<text x="323" y="172" font-size="14" fill="#1F2329" text-anchor="end">G0 基线：裸文本顺排 + 自由挂标直答</text>
+<rect x="335" y="152" width="533" height="28" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="335" y="152" width="418" height="28" rx="4" fill="#8F959E" stroke="#8F959E" stroke-width="1"/>
+<text x="761" y="172" font-size="13" fill="#646A73">78.5%  张冠李戴频发 | 端到端 82.4%</text>
+<text x="323" y="218" font-size="14" fill="#1F2329" text-anchor="end">G1 编排：XML 版本信封 + U 型首尾重排</text>
+<rect x="335" y="198" width="533" height="28" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="335" y="198" width="460" height="28" rx="4" fill="#3370FF" stroke="#3370FF" stroke-width="1"/>
+<text x="803" y="218" font-size="13" fill="#646A73">86.4%  跨版本串扰砍掉七成</text>
+<text x="323" y="264" font-size="14" fill="#1F2329" text-anchor="end">G2 契约：三态拒答出口 + 100 词短思考</text>
+<rect x="335" y="244" width="533" height="28" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="335" y="244" width="493" height="28" rx="4" fill="#3370FF" stroke="#3370FF" stroke-width="1"/>
+<text x="836" y="264" font-size="13" fill="#646A73">92.6%  半超纲拒答达 93.5%</text>
+<text x="323" y="310" font-size="14" fill="#1F2329" text-anchor="end">G3 定案：两阶段确定性 + 0.5B NLI 闸门</text>
+<rect x="335" y="290" width="533" height="28" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="335" y="290" width="516" height="28" rx="4" fill="#34C724" stroke="#34C724" stroke-width="1"/>
+<text x="859" y="310" font-size="13" fill="#646A73">96.8%  +4.2pt 端到端 93.6% | P95 655ms</text>
+<line x1="841" y1="144" x2="841" y2="326" stroke="#F98E8B" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="841" y="138" font-size="12" fill="#D83931" text-anchor="middle">投产硬门禁 95%</text>
+<rect x="40" y="360" width="357" height="144" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="56" y="390" font-size="16" fill="#1F2329" font-weight="bold">显存账（单张 80GiB H100 全栈共生）</text>
+<text x="56" y="418" font-size="13" fill="#646A73">Qwen3.8-27B BF16 权重占 54.0 GB</text>
+<text x="56" y="440" font-size="13" fill="#646A73">64 KiB/tok 混合 KV 池常驻 16.0 GB</text>
+<text x="56" y="462" font-size="13" fill="#646A73">精排 1.12 GB + MiniCheck 1.00 GB</text>
+<text x="56" y="484" font-size="13" fill="#646A73">总占约 72.1 GB，较 4 卡基线省 75% 卡</text>
+<rect x="421" y="360" width="357" height="144" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="437" y="390" font-size="16" fill="#1F2329" font-weight="bold">时延与成本账（内网服务端 P95）</text>
+<text x="437" y="418" font-size="13" fill="#646A73">检索精排 47ms + 预填 101ms (中前缀缓存)</text>
+<text x="437" y="440" font-size="13" fill="#646A73">短思 180ms + 正文 287ms + NLI 40ms</text>
+<text x="437" y="462" font-size="13" fill="#646A73">总端到端 P95 = 655 ms（≤800ms 红线）</text>
+<text x="437" y="484" font-size="13" fill="#646A73">千次问答 $0.28（较 4 卡旧底座降 28%）</text>
+<rect x="803" y="360" width="357" height="144" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="819" y="390" font-size="16" fill="#1F2329" font-weight="bold">防退化证据包与交棒边界</text>
+<text x="819" y="418" font-size="13" fill="#646A73">全量落盘 doc_id / span / sha256 / 蕴含分</text>
+<text x="819" y="440" font-size="13" fill="#646A73">源手册改版致哈希漂移时前端亮黄牌</text>
+<text x="819" y="462" font-size="13" fill="#646A73">公网网关抖动标未实测（线上持续埋点）</text>
+<text x="819" y="484" font-size="13" fill="#646A73">读写外部 API 与防注入交棒 ZTL-27</text>
+<rect x="40" y="524" width="1120" height="73" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="56" y="552" font-size="15" fill="#1F2329">RAG 前后半程收官定论：上一篇把真凭实据找进 Top-5（89.0%），本篇用信封重排、短思拒答与两阶核验守住生成忠实度（96.8%），两篇合力锁死可信问答闭</text>
+<text x="56" y="576" font-size="15" fill="#1F2329">环。</text>
+<text x="40" y="636" font-size="12" fill="#646A73">来源：第 1～5 章企业支付网关排障库 RAG 后半程 G0-＞G3 演进总账（单张 80GiB H100 同卡部署 Qwen3.8-27B + Reranker + MiniCheck）</text>
+</svg>

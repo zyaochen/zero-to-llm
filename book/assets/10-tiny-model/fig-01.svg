@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="1200" height="600" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif'>
+<rect x="0" y="0" width="1200" height="600" rx="16" fill="#FAFBFD" stroke="#DEE0E3"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold">按 1:1 混合基因总装 MiniQwen3.8，十秒单批冒烟守住百卡投训大门</text>
+<text x="40" y="92" font-size="14" fill="#646A73">以缩比复刻案例模型为主轴，横向对齐某 MLA 模型与某万亿 MoE，五章因果咬合打通 L2 收官战</text>
+<rect x="40" y="132" width="357" height="144" rx="12" fill="#FFFFFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="56" y="162" font-size="16" fill="#1F2329" font-weight="bold">案例模型（本篇 1:1 缩比原型）</text>
+<text x="56" y="190" font-size="13" fill="#646A73">64层 = 16组 [3×GDN + 1×Gated GQA] 宏循环</text>
+<text x="56" y="212" font-size="13" fill="#646A73">SwiGLU 占主干 70.27%（17.11B），词表 248,320</text>
+<text x="56" y="234" font-size="13" fill="#646A73">解耦</text>
+<text x="56" y="256" font-size="13" fill="#646A73">全局 KV 仅 64 KiB/tok，内置 1 层原生 MTP 头</text>
+<rect x="421" y="132" width="357" height="144" rx="12" fill="#FFFFFF" stroke="#FFBA6B" stroke-width="1"/>
+<text x="437" y="162" font-size="16" fill="#1F2329" font-weight="bold">某 MLA 模型（潜空间 + 细粒度 MoE）</text>
+<text x="437" y="190" font-size="13" fill="#646A73">671B 总参 / 37B 激活：MLA 潜空间缓存 + 256选8</text>
+<text x="437" y="212" font-size="13" fill="#646A73">专家</text>
+<text x="437" y="234" font-size="13" fill="#646A73">逾 95% 总参数沉淀于 MoE 前馈层，内置 MTP 头</text>
+<text x="437" y="256" font-size="13" fill="#646A73">高效缓存压缩与记忆解耦，实现显著推理优化</text>
+<rect x="803" y="132" width="357" height="122" rx="12" fill="#FFFFFF" stroke="#8EE085" stroke-width="1"/>
+<text x="819" y="162" font-size="16" fill="#1F2329" font-weight="bold">某万亿 MoE（深度 MoE 混合 + 深度残差）</text>
+<text x="819" y="190" font-size="13" fill="#646A73">2.8T 参数，93层 = 69层 KDA + 24层 Gated MLA</text>
+<text x="819" y="212" font-size="13" fill="#646A73">Block AttnRes 跨 8 块动态路由根治百层信号稀释</text>
+<text x="819" y="234" font-size="13" fill="#646A73">混合线性缓存与定长状态，支持超长文本上下文</text>
+<polyline points="219,280 219,300" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="213,290 219,300 225,290" fill="#8F959E"/>
+<polyline points="600,280 600,300" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="594,290 600,300 606,290" fill="#8F959E"/>
+<polyline points="981,280 981,300" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="975,290 981,300 987,290" fill="#8F959E"/>
+<rect x="40" y="306" width="262" height="122" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<circle cx="69" cy="329" r="13" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1.5"/>
+<text x="69" y="334" font-size="13" fill="#245BDB" font-weight="bold" text-anchor="middle">1</text>
+<text x="88" y="335" font-size="16" fill="#1F2329" font-weight="bold">第1章 混合残差主干</text>
+<text x="56" y="363" font-size="13" fill="#646A73">立目标：恒宽(B,S,d)传送带配16×(</text>
+<text x="56" y="385" font-size="13" fill="#646A73">3GDN+1GQA)与final_norm｜悬念：谁</text>
+<text x="56" y="407" font-size="13" fill="#646A73">吞了七成参数</text>
+<polyline points="308,366 320,366" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="310,360 320,366 310,372" fill="#8F959E"/>
+<rect x="326" y="306" width="262" height="122" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<circle cx="355" cy="329" r="13" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1.5"/>
+<text x="355" y="334" font-size="13" fill="#245BDB" font-weight="bold" text-anchor="middle">2</text>
+<text x="374" y="335" font-size="16" fill="#1F2329" font-weight="bold">第2章 SwiGLU与清点</text>
+<text x="342" y="363" font-size="13" fill="#646A73">算上限：双路SiLU门控对齐256倍数，</text>
+<text x="342" y="385" font-size="13" fill="#646A73">逐项闭合26.90B与5.39M｜悬念：3步</text>
+<text x="342" y="407" font-size="13" fill="#646A73">归零假收敛</text>
+<polyline points="594,366 606,366" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="596,360 606,366 596,372" fill="#8F959E"/>
+<rect x="612" y="306" width="262" height="122" rx="12" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1"/>
+<circle cx="641" cy="329" r="13" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1.5"/>
+<text x="641" y="334" font-size="13" fill="#D46B08" font-weight="bold" text-anchor="middle">3</text>
+<text x="660" y="335" font-size="16" fill="#1F2329" font-weight="bold">第3章 首尾生死三行</text>
+<text x="628" y="363" font-size="13" fill="#646A73">找瓶颈/做取舍：右移错位切片、词表解</text>
+<text x="628" y="385" font-size="13" fill="#646A73">耦、1/√2L缩放与95行MiniQwen38</text>
+<text x="628" y="407" font-size="13" fill="#646A73">源码</text>
+<polyline points="880,366 892,366" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="882,360 892,366 882,372" fill="#8F959E"/>
+<rect x="898" y="306" width="262" height="122" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<circle cx="927" cy="329" r="13" fill="#E4FAE1" stroke="#8EE085" stroke-width="1.5"/>
+<text x="927" y="334" font-size="13" fill="#2EA121" font-weight="bold" text-anchor="middle">4</text>
+<text x="946" y="335" font-size="16" fill="#1F2329" font-weight="bold">第4章 十秒点火验车</text>
+<text x="914" y="363" font-size="13" fill="#646A73">测实际：核验L0≈lnV、全网零死梯度与</text>
+<text x="914" y="385" font-size="13" fill="#646A73">50步破0.05，秒级排障四类病态曲线</text>
+<polyline points="600,431 600,451" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="594,441 600,451 606,441" fill="#8F959E"/>
+<rect x="40" y="457" width="1120" height="82" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<circle cx="69" cy="482" r="13" fill="#E4FAE1" stroke="#8EE085" stroke-width="1.5"/>
+<text x="69" y="487" font-size="13" fill="#2EA121" font-weight="bold" text-anchor="middle">5</text>
+<text x="88" y="488" font-size="18" fill="#1F2329" font-weight="bold">第 5 章 L2 全栈张量流合龙与留证据：沉淀 07 分词 → 08 注意力 → 09 旋转 → 10 总装毕业总图与 8 项准入清单</text>
+<text x="56" y="518" font-size="14" fill="#646A73">附 5 道含案例模型精算与故障判案的自测解析；发动机点火通关后正式交棒 L3 首篇 ZTL-11 迎战 TB 级脏语料预训练</text>
+<text x="40" y="576" font-size="12" fill="#646A73">来源：本篇双层强主线设计；核对案例模型、某 MLA 模型与某万亿 MoE 官方架构配置</text>
+</svg>

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 530" width="1200" height="530" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif'>
+<rect x="0" y="0" width="1200" height="530" rx="16" fill="#FAFBFD" stroke="#DEE0E3"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold">三态拒答契约配 100 词短思考预检，半超纲拒答准确率跃升至 93.5%</text>
+<text x="40" y="92" font-size="14" fill="#646A73">上方为三态归因出口路由，下方对比单卡 H100 上 Qwen3.8-27B 非思考直答与低档短思考（reasoning_effort=low）时延账</text>
+<rect x="40" y="136" width="357" height="122" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="56" y="166" font-size="16" fill="#1F2329" font-weight="bold">态一：answered（全据直答）</text>
+<text x="56" y="194" font-size="13" fill="#646A73">判据：版本一致且全部子问均有据</text>
+<text x="56" y="216" font-size="13" fill="#646A73">动作：逐句挂载 [id] 输出完整方案</text>
+<text x="56" y="238" font-size="13" fill="#646A73">版本一致、子问全部有据时才走此出口</text>
+<rect x="421" y="136" width="357" height="122" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="437" y="166" font-size="16" fill="#1F2329" font-weight="bold">态二：partial_abstain（半超纲）</text>
+<text x="437" y="194" font-size="13" fill="#646A73">判据：仅前半问有据，后半问缺条款</text>
+<text x="437" y="216" font-size="13" fill="#646A73">动作：答有据部分 + 填 missing_aspect</text>
+<text x="437" y="238" font-size="13" fill="#646A73">半超纲拒答率：从 64.0% 拉至 93.5%</text>
+<rect x="803" y="136" width="357" height="122" rx="12" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1"/>
+<text x="819" y="166" font-size="16" fill="#1F2329" font-weight="bold">态三：abstain（全超纲闭嘴）</text>
+<text x="819" y="194" font-size="13" fill="#646A73">判据：版本不符（仅 v3.1）或全无关</text>
+<text x="819" y="216" font-size="13" fill="#646A73">动作：严禁猜命令，声明缺口转人工</text>
+<text x="819" y="238" font-size="13" fill="#646A73">漏网 13.3% 库外单幻觉率压降至 1.2%</text>
+<text x="40" y="292" font-size="15" fill="#1F2329" font-weight="bold">单卡 H100 解码时延与归因质量对账：非思考直答 vs 低档短思考预检（配合原生 MTP 块扩散加速）</text>
+<text x="283" y="333" font-size="14" fill="#1F2329" text-anchor="end">非思考直答 (thinking=False)</text>
+<rect x="295" y="310" width="865" height="36" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="295" y="312" width="154" height="30" rx="4" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="372" y="333" font-size="12" fill="#245BDB" text-anchor="middle">预填充 3K</text>
+<rect x="449" y="312" width="383" height="30" rx="4" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1"/>
+<text x="641" y="333" font-size="12" fill="#D46B08" text-anchor="middle">直吐正文 -＞ 半超纲拒答仅 64.0%</text>
+<text x="283" y="385" font-size="14" fill="#1F2329" text-anchor="end">G2 短思预检 (effort=low)</text>
+<rect x="295" y="362" width="865" height="36" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="295" y="364" width="154" height="30" rx="4" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="372" y="385" font-size="12" fill="#245BDB" text-anchor="middle">预填充 3K</text>
+<rect x="449" y="364" width="222" height="30" rx="4" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<rect x="672" y="364" width="383" height="30" rx="4" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="863" y="385" font-size="12" fill="#245BDB" text-anchor="middle">受控正文 -＞ 达 93.5%</text>
+<rect x="40" y="420" width="1120" height="49" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="56" y="448" font-size="15" fill="#1F2329">取舍精髓：无需开启上千词长思维链；在 ＜think＞ 内限定三步归因核查（对版本 / 查冲突 / 判缺口），仅花 +180 ms 即锁死 G2 忠实度 92.6%。</text>
+<text x="40" y="506" font-size="12" fill="#646A73">来源：Kadavath et al. (2022)、DeepSeek-R1 (2025)、Qwen3.8-27B 弹性思考档位与支付网关半超纲测试集假设读数（教学案例，非实测）</text>
+</svg>

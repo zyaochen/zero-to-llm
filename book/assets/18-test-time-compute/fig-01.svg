@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="1200" height="600" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif'>
+<rect x="0" y="0" width="1200" height="600" rx="16" fill="#FAFBFD" stroke="#DEE0E3"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold">百万混合流量全开长思考致账单涨五倍，弹性分档倒省六成</text>
+<text x="40" y="92" font-size="14" fill="#646A73">围绕日均百万请求线上延迟与账单危机一案到底，锚定 2026 三大前沿架构打通 L4 压轴收官战</text>
+<rect x="40" y="132" width="357" height="144" rx="12" fill="#FFFFFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="56" y="162" font-size="16" fill="#1F2329" font-weight="bold">Qwen3.8-27B（弹性思考旗舰）</text>
+<text x="56" y="190" font-size="13" fill="#646A73">48层GDN定长态(144MiB)+16层GQA(64KiB/词)</text>
+<text x="56" y="212" font-size="13" fill="#646A73">原生 enable_thinking 与 low/medium/xhigh </text>
+<text x="56" y="234" font-size="13" fill="#646A73">三档</text>
+<text x="56" y="256" font-size="13" fill="#646A73">支持跨轮 preserve_thinking 防 Agent 重复重推</text>
+<rect x="421" y="132" width="357" height="122" rx="12" fill="#FFFFFF" stroke="#FFBA6B" stroke-width="1"/>
+<text x="437" y="162" font-size="16" fill="#1F2329" font-weight="bold">DeepSeek-R1 / V4（潜空间+RLVR）</text>
+<text x="437" y="190" font-size="13" fill="#646A73">R1 靠确定性 RLVR 激发万词 ＜think＞ 原位回溯</text>
+<text x="437" y="212" font-size="13" fill="#646A73">61层 MLA 压至 68.6 KiB/词，撑起长链高并发</text>
+<text x="437" y="234" font-size="13" fill="#646A73">叠块压缩与固定态显著压降每词显存需求</text>
+<rect x="803" y="132" width="357" height="122" rx="12" fill="#FFFFFF" stroke="#8EE085" stroke-width="1"/>
+<text x="819" y="162" font-size="16" fill="#1F2329" font-weight="bold">Kimi K3 / k1.5（KDA混合+控长RL）</text>
+<text x="819" y="190" font-size="13" fill="#646A73">K3 MoE：KDA与MLA混合架构</text>
+<text x="819" y="212" font-size="13" fill="#646A73">Block AttnRes 跨块路由稳住 93 层深网长程推理</text>
+<text x="819" y="234" font-size="13" fill="#646A73">k1.5 同对奖短罚长 RL 源头削减三至五成废话词</text>
+<polyline points="219,280 219,300" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="213,290 219,300 225,290" fill="#8F959E"/>
+<polyline points="600,280 600,300" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="594,290 600,300 606,290" fill="#8F959E"/>
+<polyline points="981,280 981,300" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="975,290 981,300 987,290" fill="#8F959E"/>
+<rect x="40" y="306" width="264" height="122" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<circle cx="69" cy="329" r="13" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1.5"/>
+<text x="69" y="334" font-size="13" fill="#245BDB" font-weight="bold" text-anchor="middle">1</text>
+<text x="88" y="335" font-size="16" fill="#1F2329" font-weight="bold">第1章 双轴物理账单</text>
+<text x="56" y="363" font-size="13" fill="#646A73">立目标：全开16K致P95飙42.1s；拆串</text>
+<text x="56" y="385" font-size="13" fill="#646A73">行回溯与并行前缀KV账｜悬念：Pass@</text>
+<text x="56" y="407" font-size="13" fill="#646A73">16难兑现</text>
+<polyline points="310,366 320,366" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="310,360 320,366 310,372" fill="#8F959E"/>
+<rect x="326" y="306" width="264" height="122" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<circle cx="354" cy="329" r="13" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1.5"/>
+<text x="354" y="334" font-size="13" fill="#245BDB" font-weight="bold" text-anchor="middle">2</text>
+<text x="374" y="335" font-size="16" fill="#1F2329" font-weight="bold">第2章 覆盖选中鸿沟</text>
+<text x="342" y="363" font-size="13" fill="#646A73">看穿边界：导出Codex无偏Pass@k；证</text>
+<text x="342" y="385" font-size="13" fill="#646A73">45%共性错解下投票必败｜悬念：过思与</text>
+<text x="342" y="407" font-size="13" fill="#646A73">返工两难</text>
+<polyline points="595,366 605,366" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="595,360 605,366 595,372" fill="#8F959E"/>
+<rect x="611" y="306" width="264" height="122" rx="12" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1"/>
+<circle cx="640" cy="329" r="13" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1.5"/>
+<text x="640" y="334" font-size="13" fill="#D46B08" font-weight="bold" text-anchor="middle">3</text>
+<text x="659" y="335" font-size="16" fill="#1F2329" font-weight="bold">第3章 对数饱和拐点</text>
+<text x="627" y="363" font-size="13" fill="#646A73">算上限/找瓶颈：剖析对数收益剪刀差；</text>
+<text x="627" y="385" font-size="13" fill="#646A73">详解Qwen3.8分档、跨轮保留与＜</text>
+<text x="627" y="407" font-size="13" fill="#646A73">/think＞收束</text>
+<polyline points="880,366 890,366" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="880,360 890,366 880,372" fill="#8F959E"/>
+<rect x="896" y="306" width="264" height="122" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<circle cx="926" cy="329" r="13" fill="#E4FAE1" stroke="#8EE085" stroke-width="1.5"/>
+<text x="926" y="334" font-size="13" fill="#2EA121" font-weight="bold" text-anchor="middle">4</text>
+<text x="944" y="335" font-size="16" fill="#1F2329" font-weight="bold">第4章 百万流量逆转</text>
+<text x="912" y="363" font-size="13" fill="#646A73">测实际/做取舍：三级路由+沙箱单测早</text>
+<text x="912" y="385" font-size="13" fill="#646A73">停，P95压回8.9s、准确率+0.6%、账</text>
+<text x="912" y="407" font-size="13" fill="#646A73">单省61.2%</text>
+<polyline points="600,431 600,451" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="594,441 600,451 606,441" fill="#8F959E"/>
+<rect x="40" y="457" width="1120" height="82" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<circle cx="69" cy="482" r="13" fill="#E4FAE1" stroke="#8EE085" stroke-width="1.5"/>
+<text x="69" y="487" font-size="13" fill="#2EA121" font-weight="bold" text-anchor="middle">5</text>
+<text x="88" y="488" font-size="18" fill="#1F2329" font-weight="bold">第 5 章 L4 后训练层全栈合龙与留证据：沉淀 ZTL-13～18 六篇能力跃迁总账、8 项门禁与 5 道定量自测</text>
+<text x="56" y="518" font-size="14" fill="#646A73">算清该想多少词后，掀开 TTFT 与 t_token 常数的引擎黑盒盖子，正式交棒 L5 推理系统首篇 ZTL-19 管住百路并发队列</text>
+<text x="40" y="576" font-size="12" fill="#646A73">来源：本篇双层强主线设计；核对 Qwen3.8-27B、DeepSeek-R1/V4 与 Kimi K3 官方架构与推理配置</text>
+</svg>

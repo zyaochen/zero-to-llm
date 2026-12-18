@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" width="1200" height="620" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif'>
+<rect x="0" y="0" width="1200" height="620" rx="16" fill="#FAFBFD" stroke="#DEE0E3"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold">Qwen3.8-27B 栈顶词表冲出 65.1 GB 尖峰，分块融合直压至 0.51 GB</text>
+<text x="40" y="92" font-size="14" fill="#646A73">微批词元 N=32,768 下三大模型输出头 FP32 峰值缓冲对比，以及 C=512 流式分块融合破局收益</text>
+<rect x="40" y="132" width="548" height="122" rx="12" fill="#FFFFFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="56" y="162" font-size="16" fill="#1F2329" font-weight="bold">数学融合：LogSumExp 求导消去奇点化为 p − y</text>
+<text x="56" y="190" font-size="13" fill="#646A73">分开求导需乘 -y_i/p_i 与 V×V 雅可比，极小概率下当场除零溢出</text>
+<text x="56" y="212" font-size="13" fill="#646A73">合并为 -z_y + ln Σ exp(z_j) 后，梯度恒为 p − y，分量落在 [-1, 1]</text>
+<text x="56" y="234" font-size="13" fill="#646A73">各维梯度代数和恒为 0，免物化 248,320×248,320 百亿元素方阵</text>
+<rect x="612" y="132" width="548" height="122" rx="12" fill="#FFFFFF" stroke="#8EE085" stroke-width="1"/>
+<text x="628" y="162" font-size="16" fill="#1F2329" font-weight="bold">系统分块：沿词元切 C=512 微块即算即覆写</text>
+<text x="628" y="190" font-size="13" fill="#646A73">瓶颈：Qwen3.8 词表扩至 248,320，全量双份 FP32 缓冲吞掉 65.10 GB</text>
+<text x="628" y="212" font-size="13" fill="#646A73">利用词元维解耦可加性，每次仅算 (512, 248320) 微块并原地转写 G_c</text>
+<text x="628" y="234" font-size="13" fill="#646A73">当场累加 dW_head += G_c^T X_c，缓冲缩减 128 倍且梯度逐位等价</text>
+<text x="258" y="306" font-size="14" fill="#1F2329" text-anchor="end">Qwen3.8-27B 朴素双缓冲</text>
+<rect x="270" y="288" width="560" height="26" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="270" y="288" width="521" height="26" rx="4" fill="#F54A45" stroke="#F54A45" stroke-width="1"/>
+<text x="799" y="306" font-size="13" fill="#646A73">65.10 GB  V=248,320｜单卡 H100 直接 OOM 暴毙</text>
+<text x="258" y="346" font-size="14" fill="#1F2329" text-anchor="end">Qwen3.8-27B 原地复用</text>
+<rect x="270" y="328" width="560" height="26" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="270" y="328" width="391" height="26" rx="4" fill="#F54A45" stroke="#F54A45" stroke-width="1"/>
+<text x="669" y="346" font-size="13" fill="#646A73">48.82 GB  BF16 输出 + 单份 FP32 仍超单卡余量</text>
+<text x="258" y="386" font-size="14" fill="#1F2329" text-anchor="end">Qwen3-32B 朴素双缓冲</text>
+<rect x="270" y="368" width="560" height="26" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="270" y="368" width="319" height="26" rx="4" fill="#3370FF" stroke="#3370FF" stroke-width="1"/>
+<text x="597" y="386" font-size="13" fill="#646A73">39.83 GB  V=151,936｜吞掉近半张 80GiB H100</text>
+<text x="258" y="426" font-size="14" fill="#1F2329" text-anchor="end">DeepSeek-V3 朴素双缓冲</text>
+<rect x="270" y="408" width="560" height="26" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="270" y="408" width="271" height="26" rx="4" fill="#3370FF" stroke="#3370FF" stroke-width="1"/>
+<text x="549" y="426" font-size="13" fill="#646A73">33.89 GB  V=129,280｜超出单卡常规激活预算</text>
+<text x="258" y="466" font-size="14" fill="#1F2329" text-anchor="end">Qwen3.8-27B 分块 C=512</text>
+<rect x="270" y="448" width="560" height="26" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="270" y="448" width="4" height="26" rx="4" fill="#34C724" stroke="#34C724" stroke-width="1"/>
+<text x="282" y="466" font-size="13" fill="#646A73">0.51 GB  65.10 GB 降到 0.51 GB，缩减 128 倍</text>
+<line x1="518" y1="280" x2="518" y2="482" stroke="#F98E8B" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="518" y="274" font-size="12" fill="#D83931" text-anchor="middle">H100 装 54GB 权重后余量 ~31 GB</text>
+<rect x="40" y="504" width="1120" height="49" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="56" y="532" font-size="15" fill="#1F2329">破局定论：大词表模型严禁全量物化 FP32 Logits；分块融合把 65.10 GB 雷区拆成 0.51 GB 微波纹。</text>
+<text x="40" y="596" font-size="12" fill="#646A73">来源：Liger-Kernel (2024) 与 Cut Cross-Entropy (2024)；本篇第 2 章三大模型字节精算脚本</text>
+</svg>

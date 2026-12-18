@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 710" width="1200" height="710" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif'>
+<rect x="0" y="0" width="1200" height="710" rx="16" fill="#FAFBFD" stroke="#DEE0E3"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold">W4A16 反量化只省解码带宽，细粒度原生 FP8 才提双端吞吐</text>
+<text x="40" y="92" font-size="14" fill="#646A73">左栏为仅权重量化（W4A16）寄存器反量化通路；右栏为权活同量（细粒度 FP8 / NVFP4）原生低比特算力通路</text>
+<rect x="40" y="132" width="540" height="446" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1"/>
+<text x="56" y="163" font-size="18" fill="#1F2329" font-weight="bold">通路一：Weight-only W4A16（AWQ / GPTQ + Marlin）</text>
+<rect x="60" y="182" width="500" height="100" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="76" y="212" font-size="16" fill="#1F2329" font-weight="bold">HBM 显存搬运（权重流量大幅降低）</text>
+<text x="76" y="240" font-size="13" fill="#646A73">主干权重存 INT4 (4.156b)，激活全程保持 BF16/FP16</text>
+<text x="76" y="262" font-size="13" fill="#646A73">Qwen3.8-27B 单步读权重从 54.0 GB 骤降至 15.43 GB</text>
+<polyline points="310,286 310,318" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="304,308 310,318 316,308" fill="#8F959E"/>
+<text x="322" y="306" font-size="12" fill="#646A73">打包 int32 读入寄存器</text>
+<rect x="60" y="324" width="500" height="100" rx="12" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1"/>
+<text x="76" y="353" font-size="16" fill="#1F2329" font-weight="bold">CUDA 寄存器即时反量化（On-the-fly Dequant）</text>
+<text x="76" y="381" font-size="13" fill="#646A73">位掩码移位还原高精度：W_fp16 = (W_int4 − z) × s</text>
+<text x="76" y="403" font-size="13" fill="#646A73">多出额外 ALU 解包指令，争抢流处理器发射槽位</text>
+<polyline points="310,427 310,459" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="304,449 310,459 316,449" fill="#8F959E"/>
+<text x="322" y="447" font-size="12" fill="#646A73">仍按 16-bit 乘加</text>
+<rect x="60" y="465" width="500" height="100" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="76" y="495" font-size="16" fill="#1F2329" font-weight="bold">FP16/BF16 Tensor Core（H100 峰值 989 TFLOPS）</text>
+<text x="76" y="523" font-size="13" fill="#646A73">M=1 小并发 Decode（带宽受限）：实测吐字飙升 2.6×～3.0×</text>
+<text x="76" y="545" font-size="13" fill="#646A73">M=4096 长文 Prefill（算力受限）：上限未变，得不到加速</text>
+<rect x="620" y="132" width="540" height="446" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1"/>
+<text x="636" y="163" font-size="18" fill="#1F2329" font-weight="bold">通路二：权活同量细粒度 FP8（及 Blackwell NVFP4）</text>
+<rect x="640" y="182" width="500" height="100" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="656" y="212" font-size="16" fill="#1F2329" font-weight="bold">细粒度微块在线缩放（流量砍半 ~50% / 四分之一）</text>
+<text x="656" y="240" font-size="13" fill="#646A73">DeepSeek-V3 / Qwen3.8-FP8：128×128 权重块配 FP32 刻度</text>
+<text x="656" y="262" font-size="13" fill="#646A73">激活在线按 1×128 连续通道 tile 动态缩放到 FP8 E4M3</text>
+<polyline points="890,286 890,318" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="884,308 890,318 896,308" fill="#8F959E"/>
+<text x="902" y="306" font-size="12" fill="#646A73">双路低比特直通</text>
+<rect x="640" y="324" width="500" height="100" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="656" y="353" font-size="16" fill="#1F2329" font-weight="bold">免 FP16 还原直喂低比特矩阵硬件单元</text>
+<text x="656" y="381" font-size="13" fill="#646A73">直接发射 Hopper wgmma FP8 或 Blackwell NVFP4 指令</text>
+<text x="656" y="403" font-size="13" fill="#646A73">每算完 128 通道提升至 FP32 累加，彻底根除截断与下溢</text>
+<polyline points="890,427 890,459" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="884,449 890,459 896,449" fill="#8F959E"/>
+<text x="902" y="447" font-size="12" fill="#646A73">原生低精度乘加</text>
+<rect x="640" y="465" width="500" height="100" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="656" y="495" font-size="16" fill="#1F2329" font-weight="bold">FP8 / FP4 Tensor Core（H100 翻倍至 1979 TFLOPS）</text>
+<text x="656" y="523" font-size="13" fill="#646A73">Decode 阶段：权重与 KV 同步瘦身，吞吐与并发翻倍</text>
+<text x="656" y="545" font-size="13" fill="#646A73">32K 长文 Prefill：算力屋顶翻倍，首字延迟 TTFT 直降近四成</text>
+<rect x="40" y="598" width="1120" height="48" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="56" y="626" font-size="14" fill="#1F2329">破案结论：W4A16 在 32K Prefill 反慢 8% 绝非算子写坏，只因 Tensor Core 算力未涨却多了反量化税；双端提速必选原生细粒度 FP8 或 NVFP4。</text>
+<text x="40" y="686" font-size="12" fill="#646A73">来源：Lin et al. AWQ (2024)、NVIDIA H100/Blackwell 架构白皮书与 DeepSeek-V3 Technical Report (2024)</text>
+</svg>

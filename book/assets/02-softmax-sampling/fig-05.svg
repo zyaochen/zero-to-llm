@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" width="1200" height="520" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif'>
+<rect x="0" y="0" width="1200" height="520" rx="16" fill="#FAFBFD" stroke="#DEE0E3"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold">500 题单次采样 ±4.3% 噪声吞没微调信号，Avg@K 加同题配对才辨真伪</text>
+<text x="40" y="92" font-size="14" fill="#646A73">对比各评测方式的双侧 95% 置信半宽（1.96×SE），以待裁决的 +0.80% 涨点为显著性红线</text>
+<text x="283" y="170" font-size="14" fill="#1F2329" text-anchor="end">AIME N=30 单次</text>
+<rect x="295" y="152" width="500" height="26" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="295" y="152" width="462" height="26" rx="4" fill="#FF8800" stroke="#FF8800" stroke-width="1"/>
+<text x="765" y="170" font-size="13" fill="#646A73">±14.31%  （对错 1 题即跳，无法比微调增益）</text>
+<text x="283" y="211" font-size="14" fill="#1F2329" text-anchor="end">MATH-500 N=500 单次</text>
+<rect x="295" y="193" width="500" height="26" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="295" y="193" width="138" height="26" rx="4" fill="#FF8800" stroke="#FF8800" stroke-width="1"/>
+<text x="441" y="211" font-size="13" fill="#646A73">±4.29%  （±4.29% 噪声是 +0.80% 信号的 5.4 倍）</text>
+<text x="283" y="252" font-size="14" fill="#1F2329" text-anchor="end">MATH-500 Avg@16 + 配对</text>
+<rect x="295" y="234" width="500" height="26" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="295" y="234" width="24" height="26" rx="4" fill="#3370FF" stroke="#3370FF" stroke-width="1"/>
+<text x="327" y="252" font-size="13" fill="#646A73">±0.75%  （第 4 章蒙特卡洛模拟输出 ±0.75%）</text>
+<line x1="321" y1="144" x2="321" y2="268" stroke="#F98E8B" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="321" y="138" font-size="12" fill="#D83931" text-anchor="middle">待判涨点 0.80%</text>
+<rect x="40" y="292" width="548" height="100" rx="12" fill="#FFFFFF" stroke="#FFBA6B" stroke-width="1"/>
+<text x="56" y="322" font-size="16" fill="#1F2329" font-weight="bold">为什么单次跑分必出假阳性：SE 按 1/√N 极慢衰减</text>
+<text x="56" y="350" font-size="13" fill="#646A73">MATH-500（p̂=0.60）单版 SE=2.19%，两版独立差值显著线高达 6.07%</text>
+<text x="56" y="372" font-size="13" fill="#646A73">想靠硬扩题库把误差压到 1/4，人工标注题量必须暴涨 16 倍（8,000 题）</text>
+<rect x="612" y="292" width="548" height="100" rx="12" fill="#FFFFFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="628" y="322" font-size="16" fill="#1F2329" font-weight="bold">前沿报告标配解法：Avg@16 / Avg@64 + 同题配对差</text>
+<text x="628" y="350" font-size="13" fill="#646A73">每题独立采样 K=16 或 64 次求通过率均值，单题抽样方差直降 K 倍</text>
+<text x="628" y="372" font-size="13" fill="#646A73">两模型在同题上相减 d_i = ȳ_{B,i} - ȳ_{A,i}，精准抵消题目间固有难度方差</text>
+<rect x="40" y="412" width="1120" height="49" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="56" y="440" font-size="15" fill="#1F2329">评测铁律：严禁混淆降方差指标 Avg@64（单次实力均值）与耗 64 倍算力的投票指标 Maj@64 / Pass@64。</text>
+<text x="40" y="496" font-size="12" fill="#646A73">来源：Miller (2024) arXiv:2411.00640；主流模型在 AIME / MATH-500 评测规范实算</text>
+</svg>

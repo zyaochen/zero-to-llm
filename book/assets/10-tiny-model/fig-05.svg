@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 550" width="1200" height="550" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif'>
+<rect x="0" y="0" width="1200" height="550" rx="16" fill="#FAFBFD" stroke="#DEE0E3"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold">单批冒烟能拦下三类故障，漏写 final_norm 却能溜过去</text>
+<text x="40" y="92" font-size="14" fill="#646A73">本机 CPU 实跑：健康主干与四类人为故障各跑 50 步（B=2, S=17, V=4096, AdamW lr=4e-3）</text>
+<rect x="40" y="130" width="1120" height="42" rx="0" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="52" y="156" font-size="14" fill="#1F2329" font-weight="bold">送检模型</text>
+<text x="312" y="156" font-size="14" fill="#1F2329" font-weight="bold">第 0 步</text>
+<text x="430" y="156" font-size="14" fill="#1F2329" font-weight="bold">第 2 步</text>
+<text x="547" y="156" font-size="14" fill="#1F2329" font-weight="bold">第 10 步</text>
+<text x="664" y="156" font-size="14" fill="#1F2329" font-weight="bold">第 50 步</text>
+<text x="781" y="156" font-size="14" fill="#1F2329" font-weight="bold">续写</text>
+<text x="872" y="156" font-size="14" fill="#1F2329" font-weight="bold">结论</text>
+<rect x="40" y="172" width="1120" height="38" rx="0" fill="#F0FBEF" stroke="#DEE0E3" stroke-width="1"/>
+<text x="52" y="196" font-size="14" fill="#1F2329" font-weight="bold">健康主干</text>
+<text x="312" y="196" font-size="14" fill="#1F2329">8.3279</text>
+<text x="430" y="196" font-size="14" fill="#1F2329">4.8963</text>
+<text x="547" y="196" font-size="14" fill="#1F2329">0.0249</text>
+<text x="664" y="196" font-size="14" fill="#1F2329">0.0</text>
+<text x="781" y="196" font-size="14" fill="#1F2329">100%</text>
+<text x="872" y="196" font-size="14" fill="#1F2329">三门禁通过</text>
+<rect x="40" y="210" width="1120" height="38" rx="0" fill="#F5F6F7" stroke="#DEE0E3" stroke-width="1"/>
+<text x="52" y="234" font-size="14" fill="#1F2329" font-weight="bold">病态1 漏写右移</text>
+<text x="312" y="234" font-size="14" fill="#1F2329">8.3316</text>
+<text x="430" y="234" font-size="14" fill="#1F2329">5.0583</text>
+<text x="547" y="234" font-size="14" fill="#1F2329">0.0178</text>
+<text x="664" y="234" font-size="14" fill="#1F2329">0.0</text>
+<text x="781" y="234" font-size="14" fill="#1F2329">0%</text>
+<text x="872" y="234" font-size="14" fill="#1F2329">门禁三：续写拆穿假收敛</text>
+<rect x="40" y="248" width="1120" height="38" rx="0" fill="#FFF5EB" stroke="#DEE0E3" stroke-width="1"/>
+<text x="52" y="272" font-size="14" fill="#1F2329" font-weight="bold">病态2 漏 final_norm</text>
+<text x="312" y="272" font-size="14" fill="#1F2329">8.3162</text>
+<text x="430" y="272" font-size="14" fill="#1F2329">7.5855</text>
+<text x="547" y="272" font-size="14" fill="#1F2329">0.0009</text>
+<text x="664" y="272" font-size="14" fill="#1F2329">0.0</text>
+<text x="781" y="272" font-size="14" fill="#1F2329">100%</text>
+<text x="872" y="272" font-size="14" fill="#1F2329">未拦下（盲区）</text>
+<rect x="40" y="286" width="1120" height="38" rx="0" fill="#F5F6F7" stroke="#DEE0E3" stroke-width="1"/>
+<text x="52" y="310" font-size="14" fill="#1F2329" font-weight="bold">病态3 普通 list 存层</text>
+<text x="312" y="310" font-size="14" fill="#1F2329">未开训</text>
+<text x="430" y="310" font-size="14" fill="#1F2329"></text>
+<text x="547" y="310" font-size="14" fill="#1F2329"></text>
+<text x="664" y="310" font-size="14" fill="#1F2329"></text>
+<text x="781" y="310" font-size="14" fill="#1F2329"></text>
+<text x="872" y="310" font-size="14" fill="#1F2329">门禁二：参数未注册</text>
+<rect x="40" y="324" width="1120" height="38" rx="0" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1"/>
+<text x="52" y="348" font-size="14" fill="#1F2329" font-weight="bold">病态4 学习率 0.2</text>
+<text x="312" y="348" font-size="14" fill="#1F2329"></text>
+<text x="430" y="348" font-size="14" fill="#1F2329"></text>
+<text x="547" y="348" font-size="14" fill="#1F2329"></text>
+<text x="664" y="348" font-size="14" fill="#1F2329">2.1745</text>
+<text x="781" y="348" font-size="14" fill="#1F2329"></text>
+<text x="872" y="348" font-size="14" fill="#1F2329">门禁三：损失未跌破 0.05</text>
+<rect x="40" y="384" width="1120" height="106" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="56" y="415" font-size="18" fill="#1F2329" font-weight="bold">读法</text>
+<text x="56" y="445" font-size="15" fill="#646A73">首步损失看 ln V = 8.3178，续写看是否逐字还原；属性扫描拦普通 list。漏写 final_norm 与多头合并漏换轴在 4 层小模型上都能过关，要靠代码审查和</text>
+<text x="56" y="469" font-size="15" fill="#646A73">因果前缀不变性单测补位。</text>
+<text x="40" y="526" font-size="12" fill="#646A73">来源：本篇第 4 章 verify_mini_qwen38 实跑输出（torch 固定种子）</text>
+</svg>

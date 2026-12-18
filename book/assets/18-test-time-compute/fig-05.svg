@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 610" width="1200" height="610" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif'>
+<rect x="0" y="0" width="1200" height="610" rx="16" fill="#FAFBFD" stroke="#DEE0E3"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold">三级弹性路由配单测早停，压回延迟并净省 61.2% 日账单</text>
+<text x="40" y="92" font-size="14" fill="#646A73">上方为日均 100 万混合请求的 Qwen3.8-27B 分档路由架构，下方对比四套方案的单日账单、P95 延迟与准确率</text>
+<rect x="40" y="132" width="357" height="122" rx="12" fill="#FFFFFF" stroke="#8EE085" stroke-width="1"/>
+<text x="56" y="162" font-size="16" fill="#1F2329" font-weight="bold">65% L1 简单问答抽取</text>
+<text x="56" y="190" font-size="13" fill="#646A73">路由至 enable_thinking=False</text>
+<text x="56" y="212" font-size="13" fill="#646A73">思考 0 词｜首字答案 0.14 s</text>
+<text x="56" y="234" font-size="13" fill="#646A73">免过度思考绕晕，准确率 94.2%</text>
+<rect x="421" y="132" width="357" height="122" rx="12" fill="#FFFFFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="437" y="162" font-size="16" fill="#1F2329" font-weight="bold">25% L2 常规分析归因</text>
+<text x="437" y="190" font-size="13" fill="#646A73">effort=medium｜上限 2,048 词</text>
+<text x="437" y="212" font-size="13" fill="#646A73">预留 128 词强插 ＜/think＞ 收束</text>
+<text x="437" y="234" font-size="13" fill="#646A73">零截断空答，准确率守住 84.2%</text>
+<rect x="803" y="132" width="357" height="122" rx="12" fill="#FFFFFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="819" y="162" font-size="16" fill="#1F2329" font-weight="bold">10% L3 硬核代码数理</text>
+<text x="819" y="190" font-size="13" fill="#646A73">effort=xhigh + 沙箱单测验证早停</text>
+<text x="819" y="212" font-size="13" fill="#646A73">候选一过单测立即终止剩余轨迹</text>
+<text x="819" y="234" font-size="13" fill="#646A73">L3 准确率从 83.4% 跃升至 88.1%</text>
+<text x="40" y="288" font-size="15" fill="#1F2329" font-weight="bold">单日百万请求四套方案实测账单对决（右侧附全局 P95 首字答案延迟与综合/L3 准确率）</text>
+<text x="203" y="334" font-size="14" fill="#1F2329" text-anchor="end">V0 禁思考基线</text>
+<rect x="215" y="316" width="444" height="26" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="215" y="316" width="83" height="26" rx="4" fill="#8F959E" stroke="#8F959E" stroke-width="1"/>
+<text x="306" y="334" font-size="13" fill="#646A73">971.5 美元/日  P95: 0.1s｜综合 84.48%（L3 仅 51.5% 不及格）</text>
+<text x="203" y="376" font-size="14" fill="#1F2329" text-anchor="end">A 故障全开 16K</text>
+<rect x="215" y="358" width="444" height="26" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="215" y="358" width="416" height="26" rx="4" fill="#F54A45" stroke="#F54A45" stroke-width="1"/>
+<text x="639" y="376" font-size="13" fill="#646A73">4873.5 美元/日  P95: 42.1s｜综合 90.49%（日费暴涨 5.02 倍）</text>
+<text x="203" y="418" font-size="14" fill="#1F2329" text-anchor="end">B 全量硬砍 1K</text>
+<rect x="215" y="400" width="444" height="26" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="215" y="400" width="165" height="26" rx="4" fill="#3370FF" stroke="#3370FF" stroke-width="1"/>
+<text x="388" y="418" font-size="13" fill="#646A73">1937.5 美元/日  P95: 6.9s｜综合 85.06%（未闭合空答致 L3 崩至 52.0%）</text>
+<text x="203" y="460" font-size="14" fill="#1F2329" text-anchor="end">C 弹性路由+早停</text>
+<rect x="215" y="442" width="444" height="26" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="215" y="442" width="161" height="26" rx="4" fill="#34C724" stroke="#34C724" stroke-width="1"/>
+<text x="384" y="460" font-size="13" fill="#646A73">1890.7 美元/日  P95: 8.9s｜综合 91.09%（反升 +0.60%，账单净省 61.2%）</text>
+<line x1="386" y1="308" x2="386" y2="476" stroke="#F98E8B" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="386" y="302" font-size="12" fill="#D83931" text-anchor="middle">单日成本预算红线 $2,000</text>
+<rect x="40" y="500" width="1120" height="48" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="56" y="527" font-size="14" fill="#1F2329">四笔账逆转铁证：0.5B 轻量路由（日耗仅 $25、4 ms）替 65% 流量关掉空转，Qwen3.8 峰值显存压至 696.8 MiB（较 32B 省 68.5%）</text>
+<text x="40" y="586" font-size="12" fill="#646A73">来源：本篇第 4 章百万级混合流量思考预算 ROI 对账模拟器实测输出（输入 $0.50/M，输出 $2.00/M）</text>
+</svg>

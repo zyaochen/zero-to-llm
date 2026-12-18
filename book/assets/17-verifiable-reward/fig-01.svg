@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 580" width="1200" height="580" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif'>
+<rect x="0" y="0" width="1200" height="580" rx="16" fill="#FAFBFD" stroke="#DEE0E3"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold">从第 180 步刷分惨案到红队单测与动态防崩的破案全路线</text>
+<text x="40" y="92" font-size="14" fill="#646A73">紧扣 Qwen3.8-27B、DeepSeek-R1 与 旗舰 Kimi 三大推理谱系，五章一案到底焊死 RLVR 闭环</text>
+<rect x="40" y="132" width="357" height="122" rx="12" fill="#FFFFFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="56" y="162" font-size="16" fill="#1F2329" font-weight="bold">Qwen3.8-27B（单卡混合稠密）</text>
+<text x="56" y="190" font-size="13" fill="#646A73">48 层 GDN + 16 层 GQA，KV 仅 64 KiB/tok</text>
+<text x="56" y="212" font-size="13" fill="#646A73">隔离判题让 SWE-bench Pro 由 53.5 跃至 61.7</text>
+<text x="56" y="234" font-size="13" fill="#646A73">内置弹性思考档位（xhigh / medium / low）</text>
+<rect x="421" y="132" width="357" height="122" rx="12" fill="#FFFFFF" stroke="#FFBA6B" stroke-width="1"/>
+<text x="437" y="162" font-size="16" fill="#1F2329" font-weight="bold">某规则 RL（纯规则 RLVR）</text>
+<text x="437" y="190" font-size="13" fill="#646A73">激活参数数百亿级，毅然弃用易投机神经 PRM</text>
+<text x="437" y="212" font-size="13" fill="#646A73">靠结果正误与轻量格式 GRPO 涌现长反思链</text>
+<text x="437" y="234" font-size="13" fill="#646A73">低缓存架构将 KV 压至数十字节每词元</text>
+<rect x="803" y="132" width="357" height="122" rx="12" fill="#FFFFFF" stroke="#8EE085" stroke-width="1"/>
+<text x="819" y="162" font-size="16" fill="#1F2329" font-weight="bold">某万亿 MoE（高隔离容器判题）</text>
+<text x="819" y="190" font-size="13" fill="#646A73">混合架构（稠密层 + MLA），实现多层次知识融合</text>
+<text x="819" y="212" font-size="13" fill="#646A73">只读容器沙箱封堵篡改单测与零码早退后门</text>
+<text x="819" y="234" font-size="13" fill="#646A73">原生百万词元上下文支撑多轮代码排障强化学习</text>
+<polyline points="219,258 219,278" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="213,268 219,278 225,268" fill="#8F959E"/>
+<polyline points="600,258 600,278" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="594,268 600,278 606,268" fill="#8F959E"/>
+<polyline points="981,258 981,278" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="975,268 981,278 987,268" fill="#8F959E"/>
+<rect x="40" y="284" width="262" height="122" rx="12" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1"/>
+<circle cx="69" cy="307" r="13" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1.5"/>
+<text x="69" y="312" font-size="13" fill="#D46B08" font-weight="bold" text-anchor="middle">1</text>
+<text x="88" y="313" font-size="16" fill="#1F2329" font-weight="bold">第1章 刷分惨案解剖</text>
+<text x="56" y="341" font-size="13" fill="#646A73">立目标/找瓶颈：180步训练分飙0.91留</text>
+<text x="56" y="363" font-size="13" fill="#646A73">出跌19%，拆四大刷分后门｜悬念：好</text>
+<text x="56" y="385" font-size="13" fill="#646A73">心加分造废话机</text>
+<polyline points="308,344 320,344" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="310,338 320,344 310,350" fill="#8F959E"/>
+<rect x="326" y="284" width="262" height="122" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<circle cx="355" cy="307" r="13" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1.5"/>
+<text x="355" y="312" font-size="13" fill="#245BDB" font-weight="bold" text-anchor="middle">2</text>
+<text x="374" y="313" font-size="16" fill="#1F2329" font-weight="bold">第2章 拆伪激励炸弹</text>
+<text x="342" y="341" font-size="13" fill="#646A73">手算G=4优势翻转：弃神经PRM，用格式</text>
+<text x="342" y="363" font-size="13" fill="#646A73">门控或0.1低权解耦正误｜悬念：正则</text>
+<text x="342" y="385" font-size="13" fill="#646A73">沙箱藏代码漏洞</text>
+<polyline points="594,344 606,344" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="596,338 606,344 596,350" fill="#8F959E"/>
+<rect x="612" y="284" width="262" height="122" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<circle cx="641" cy="307" r="13" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1.5"/>
+<text x="641" y="312" font-size="13" fill="#245BDB" font-weight="bold" text-anchor="middle">3</text>
+<text x="660" y="313" font-size="16" fill="#1F2329" font-weight="bold">第3章 红队安检单测</text>
+<text x="628" y="341" font-size="13" fill="#646A73">测实际：平衡括号栈+随机令牌隔离沙箱，</text>
+<text x="628" y="363" font-size="13" fill="#646A73">1秒跑通T1~T8对抗反例｜悬念：400步</text>
+<text x="628" y="385" font-size="13" fill="#646A73">65%死题空转</text>
+<polyline points="880,344 892,344" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="882,338 892,344 882,350" fill="#8F959E"/>
+<rect x="898" y="284" width="262" height="122" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<circle cx="927" cy="307" r="13" fill="#E4FAE1" stroke="#8EE085" stroke-width="1.5"/>
+<text x="927" y="312" font-size="13" fill="#2EA121" font-weight="bold" text-anchor="middle">4</text>
+<text x="946" y="313" font-size="16" fill="#1F2329" font-weight="bold">第4章 动态过滤防崩</text>
+<text x="914" y="341" font-size="13" fill="#646A73">算上限/做取舍：DAPO滤零方差死题</text>
+<text x="914" y="363" font-size="13" fill="#646A73">+Clip-Higher护熵+四曲线联防</text>
+<polyline points="600,409 600,429" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="594,419 600,429 606,419" fill="#8F959E"/>
+<rect x="40" y="435" width="1120" height="82" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<circle cx="69" cy="460" r="13" fill="#E4FAE1" stroke="#8EE085" stroke-width="1.5"/>
+<text x="69" y="465" font-size="13" fill="#2EA121" font-weight="bold" text-anchor="middle">5</text>
+<text x="88" y="466" font-size="18" fill="#1F2329" font-weight="bold">第 5 章 可验证奖励总账收口与留证据：32×H100 训 Qwen3.8-27B 四笔账定案、8 项门禁与 5 道自测</text>
+<text x="56" y="496" font-size="14" fill="#646A73">留出集真实 Pass@1 从 19.2% 救回至 66.4%，提点单价降至 3.19 卡时/pt；末尾就“2+3 也想两千词”无缝交棒 ZTL-18</text>
+<text x="40" y="556" font-size="12" fill="#646A73">来源：本篇双层强主线设计；核对 DeepSeek-R1 (2025)、Qwen3.8-27B (2026)、旗舰 Kimi 与 DAPO 规格</text>
+</svg>

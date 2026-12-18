@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="1200" height="600" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif'>
+<rect x="0" y="0" width="1200" height="600" rx="16" fill="#FAFBFD" stroke="#DEE0E3"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold">从 Qwen3-32B 到 2026 三大旗舰，位置编码与百万窗口工程总账表</text>
+<text x="40" y="92" font-size="14" fill="#646A73">对齐旋转维度占比、基频标定、线性层隐式顺序与 1M 窗口扩窗参数，一表锁死上线核查契约</text>
+<rect x="40" y="132" width="1120" height="41" rx="0" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="52" y="157" font-size="13" fill="#1F2329" font-weight="bold">代表模型</text>
+<text x="212" y="157" font-size="13" fill="#1F2329" font-weight="bold">全局层旋转维度</text>
+<text x="432" y="157" font-size="13" fill="#1F2329" font-weight="bold">基频与混合层顺序机制</text>
+<text x="677" y="157" font-size="13" fill="#1F2329" font-weight="bold">原生窗口与扩窗方案</text>
+<text x="922" y="157" font-size="13" fill="#1F2329" font-weight="bold">长窗 KV 与部署要点</text>
+<rect x="40" y="173" width="1120" height="58" rx="0" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1"/>
+<text x="52" y="196" font-size="13" fill="#1F2329" font-weight="bold">Qwen3-32B
+（2025</text>
+<text x="52" y="217" font-size="13" fill="#1F2329" font-weight="bold">纯GQA基线）</text>
+<text x="212" y="196" font-size="13" fill="#1F2329">head_dim=128 全旋转
+（64 对</text>
+<text x="212" y="217" font-size="13" fill="#1F2329">复平面，100%）</text>
+<text x="432" y="196" font-size="13" fill="#1F2329">rope_theta = 1,000,000
+全 64</text>
+<text x="432" y="217" font-size="13" fill="#1F2329">层均靠 RoPE 显式记序</text>
+<text x="677" y="196" font-size="13" fill="#1F2329">原生 32K → YaRN 128K
+（factor=</text>
+<text x="677" y="217" font-size="13" fill="#1F2329">4, mscale=1.1386）</text>
+<text x="922" y="196" font-size="13" fill="#1F2329">256 KiB/tok；128K 占 32 GiB
+1M</text>
+<text x="922" y="217" font-size="13" fill="#1F2329">理论高达 256 GiB，需多卡TP</text>
+<rect x="40" y="231" width="1120" height="79" rx="0" fill="#F0F4FF" stroke="#DEE0E3" stroke-width="1"/>
+<text x="52" y="254" font-size="13" fill="#1F2329" font-weight="bold">Qwen3.8-27B
+（2026</text>
+<text x="52" y="275" font-size="13" fill="#1F2329" font-weight="bold">单卡混合旗舰）</text>
+<text x="212" y="254" font-size="13" fill="#1F2329">head_dim=256 转前 64 维
+（</text>
+<text x="212" y="275" font-size="13" fill="#1F2329">25% M-RoPE [11,11,10]）</text>
+<text x="432" y="254" font-size="13" fill="#1F2329">全局层 rope_theta = 10,000,000</text>
+<text x="432" y="275" font-size="13" fill="#1F2329">48 层 GDN 靠 kernel=4 卷积+</text>
+<text x="432" y="296" font-size="13" fill="#1F2329">门控</text>
+<text x="677" y="254" font-size="13" fill="#1F2329">原生 262K → YaRN 1M
+（factor=4</text>
+<text x="677" y="275" font-size="13" fill="#1F2329">, 15高+7斜坡+10低）</text>
+<text x="922" y="254" font-size="13" fill="#1F2329">64 KiB/tok（直降 75%.）
+262K 单</text>
+<text x="922" y="275" font-size="13" fill="#1F2329">卡 H100 可装.1M 配 FP8 KV</text>
+<rect x="40" y="310" width="1120" height="79" rx="0" fill="#FFF5EB" stroke="#DEE0E3" stroke-width="1"/>
+<text x="52" y="333" font-size="13" fill="#1F2329" font-weight="bold">DeepSeek-V3 / V4</text>
+<text x="52" y="354" font-size="13" fill="#1F2329" font-weight="bold">（潜空间稀疏旗舰）</text>
+<text x="212" y="333" font-size="13" fill="#1F2329">qk_rope_head_dim = 64
+（</text>
+<text x="212" y="354" font-size="13" fill="#1F2329">128 头共享单条解耦 k^R）</text>
+<text x="432" y="333" font-size="13" fill="#1F2329">主 RoPE base = 10,000
+512 维潜</text>
+<text x="432" y="354" font-size="13" fill="#1F2329">向量零 RoPE 保矩阵吸收</text>
+<text x="677" y="333" font-size="13" fill="#1F2329">V4 原生 64K → YaRN 1M
+（factor</text>
+<text x="677" y="354" font-size="13" fill="#1F2329">=16, mscale=1.2773）</text>
+<text x="922" y="333" font-size="13" fill="#1F2329">V3 为 68.6 KiB/tok；V4 叠块压缩</text>
+<text x="922" y="354" font-size="13" fill="#1F2329">（compress_theta=160K）+ DP注</text>
+<text x="922" y="375" font-size="13" fill="#1F2329">意力</text>
+<rect x="40" y="389" width="1120" height="79" rx="0" fill="#F0FBEF" stroke="#DEE0E3" stroke-width="1"/>
+<text x="52" y="412" font-size="13" fill="#1F2329" font-weight="bold">Kimi K3
+（2.8T 万</text>
+<text x="52" y="433" font-size="13" fill="#1F2329" font-weight="bold">亿混合旗舰）</text>
+<text x="212" y="412" font-size="13" fill="#1F2329">24 层 MLA 设 64 维解耦键
+69</text>
+<text x="212" y="433" font-size="13" fill="#1F2329">层 KDA 零旋转维度</text>
+<text x="432" y="412" font-size="13" fill="#1F2329">KDA 靠短卷积 + 逐通道衰减门 α_t</text>
+<text x="432" y="433" font-size="13" fill="#1F2329">跨层配 Block AttnRes 防稀释</text>
+<text x="677" y="412" font-size="13" fill="#1F2329">原生支撑 1,048,576（1M）
+全局</text>
+<text x="677" y="433" font-size="13" fill="#1F2329">MLA 锚定超远距精确召回</text>
+<text x="922" y="412" font-size="13" fill="#1F2329">24 层 MLA 仅 27.0 KiB/tok
++</text>
+<text x="922" y="433" font-size="13" fill="#1F2329">207 MiB 定长状态，低显存下 1M 推</text>
+<text x="922" y="454" font-size="13" fill="#1F2329">理可行</text>
+<rect x="40" y="490" width="1120" height="49" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="56" y="519" font-size="15" fill="#1F2329">演进总括：64 维局部/解耦旋转已成注意力层黄金刻度，千万基频与 YaRN 分频温度联手打通百万上下文。</text>
+<text x="40" y="576" font-size="12" fill="#646A73">来源：本篇第 1～4 章核算汇总；核对 Qwen3-32B、Qwen3.8-27B、DeepSeek-V3/V4 与 Kimi K3 官方配置</text>
+</svg>

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 480" width="1200" height="480" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif'>
+<rect x="0" y="0" width="1200" height="480" rx="16" fill="#FAFBFD" stroke="#DEE0E3"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold">三探针解耦救活百秒冷启动，队列硬上限配 429 阻断超时雪崩</text>
+<text x="40" y="92" font-size="14" fill="#646A73">上图对比 140s 容器冷启动探针时序；下图展示流式断连即刻回收与 24 QPS 洪峰准入背压</text>
+<text x="203" y="157" font-size="14" fill="#1F2329" text-anchor="end">误配短存活探针</text>
+<rect x="215" y="134" width="945" height="36" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="215" y="137" width="315" height="30" rx="4" fill="#FEF1F1" stroke="#F98E8B" stroke-width="1"/>
+<text x="372" y="157" font-size="12" fill="#D83931" text-anchor="middle">拉权重+编译至60s遭SIGKILL</text>
+<rect x="540" y="137" width="315" height="30" rx="4" fill="#FEF1F1" stroke="#F98E8B" stroke-width="1"/>
+<text x="698" y="157" font-size="12" fill="#D83931" text-anchor="middle">重启再杀 CrashLoopBackOff</text>
+<rect x="866" y="137" width="294" height="30" rx="4" fill="#FEF1F1" stroke="#F98E8B" stroke-width="1"/>
+<text x="1013" y="157" font-size="12" fill="#D83931" text-anchor="middle">无限死循环零产出</text>
+<text x="203" y="207" font-size="14" fill="#1F2329" text-anchor="end">startup+就绪探针</text>
+<rect x="215" y="184" width="945" height="36" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="215" y="187" width="236" height="30" rx="4" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="333" y="207" font-size="12" fill="#245BDB" text-anchor="middle">拉取权重 45s</text>
+<rect x="451" y="187" width="210" height="30" rx="4" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="556" y="207" font-size="12" fill="#245BDB" text-anchor="middle">编译算子 40s</text>
+<rect x="661" y="187" width="289" height="30" rx="4" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="806" y="207" font-size="12" fill="#245BDB" text-anchor="middle">捕获CUDA Graph 55s</text>
+<rect x="950" y="187" width="52" height="30" rx="4" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="976" y="207" font-size="12" fill="#2EA121" text-anchor="middle">预热</text>
+<rect x="1002" y="187" width="158" height="30" rx="4" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="1081" y="207" font-size="12" fill="#2EA121" text-anchor="middle">挂入网关接流</text>
+<text x="203" y="257" font-size="14" fill="#1F2329" text-anchor="end">liveness+优雅摘流</text>
+<rect x="215" y="234" width="945" height="36" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="215" y="237" width="735" height="30" rx="4" fill="#F2F3F5" stroke="#DEE0E3" stroke-width="1"/>
+<text x="582" y="257" font-size="12" fill="#646A73" text-anchor="middle">startup 未过前自动冻结存活探测</text>
+<rect x="950" y="237" width="116" height="30" rx="4" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="1008" y="257" font-size="12" fill="#2EA121" text-anchor="middle">宽窗抓死锁</text>
+<rect x="1066" y="237" width="94" height="30" rx="4" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="1113" y="257" font-size="12" fill="#245BDB" text-anchor="middle">摘流排空</text>
+<rect x="40" y="296" width="548" height="122" rx="12" fill="#FFFFFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="56" y="326" font-size="16" fill="#1F2329" font-weight="bold">SSE 流式断连即时传播 Abort 回收稀缺槽位</text>
+<text x="56" y="354" font-size="13" fill="#646A73">反向代理关闭响应缓冲，用户关页毫秒级触发引擎 abort_request</text>
+<text x="56" y="376" font-size="13" fill="#646A73">下一解码步立即归还全局 KV 页与 GDN(144MiB)/KDA(207MiB) 定长状态槽</text>
+<text x="56" y="398" font-size="13" fill="#646A73">仿真回收 16.6s 空转卡时，杜绝僵尸请求挤爆混合状态池并发硬顶</text>
+<rect x="612" y="296" width="548" height="122" rx="12" fill="#FFFFFF" stroke="#8EE085" stroke-width="1"/>
+<text x="628" y="326" font-size="16" fill="#1F2329" font-weight="bold">24 QPS 突发洪峰下无界排队 vs HTTP 429 快失败对账</text>
+<text x="628" y="354" font-size="13" fill="#646A73">无界排队：队头积压传染全员，达标 Goodput 崩塌至 0.35 req/s（违约 21.72）</text>
+<text x="628" y="376" font-size="13" fill="#646A73">锁死 MaxQ=6：溢出的 3.87 req/s 在 2ms 内快返 429 配合抖动退避重试</text>
+<text x="628" y="398" font-size="13" fill="#646A73">已准入流量 100% 受保护，稳保 18.37 req/s 满额有效吞吐且零超时违约</text>
+<text x="40" y="456" font-size="12" fill="#646A73">来源：Kubernetes 官方探针规范；vLLM V1 / SGLang 生产部署契约与本篇第 2 章准入仿真脚本</text>
+</svg>

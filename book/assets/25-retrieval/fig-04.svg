@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 610" width="1200" height="610" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif'>
+<rect x="0" y="0" width="1200" height="610" rx="16" fill="#FAFBFD" stroke="#DEE0E3"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold">BM25 锁死错误码与向量泛化同义互补，RRF 把候选池推至 95.6%</text>
+<text x="40" y="92" font-size="14" fill="#646A73">上方为四类子题型上两路检索的强弱示意，下方展示工单 q* 在双路正交通道与 RRF(κ=60) 下的合流过程</text>
+<rect x="40" y="140" width="1120" height="41" rx="0" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="52" y="165" font-size="13" fill="#1F2329" font-weight="bold">查询类型（示意）</text>
+<text x="332" y="165" font-size="13" fill="#1F2329" font-weight="bold">稠密向量</text>
+<text x="612" y="165" font-size="13" fill="#1F2329" font-weight="bold">词面 BM25</text>
+<text x="892" y="165" font-size="13" fill="#1F2329" font-weight="bold">双路 RRF 合流</text>
+<rect x="40" y="181" width="1120" height="37" rx="0" fill="#F0F4FF" stroke="#DEE0E3" stroke-width="1"/>
+<text x="52" y="204" font-size="13" fill="#1F2329" font-weight="bold">精确错误码 (ERR-5042)</text>
+<text x="332" y="204" font-size="13" fill="#1F2329">弱：错误码被当成普通子词</text>
+<text x="612" y="204" font-size="13" fill="#1F2329">强：罕见词 IDF 高</text>
+<text x="892" y="204" font-size="13" fill="#1F2329">强</text>
+<rect x="40" y="218" width="1120" height="37" rx="0" fill="#F5F6F7" stroke="#DEE0E3" stroke-width="1"/>
+<text x="52" y="241" font-size="13" fill="#1F2329" font-weight="bold">专有配置键 (max_retry)</text>
+<text x="332" y="241" font-size="13" fill="#1F2329">弱</text>
+<text x="612" y="241" font-size="13" fill="#1F2329">强</text>
+<text x="892" y="241" font-size="13" fill="#1F2329">强</text>
+<rect x="40" y="255" width="1120" height="37" rx="0" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1"/>
+<text x="52" y="278" font-size="13" fill="#1F2329" font-weight="bold">口语症状 (怕重试多扣钱)</text>
+<text x="332" y="278" font-size="13" fill="#1F2329">强：跨词面语义对齐</text>
+<text x="612" y="278" font-size="13" fill="#1F2329">弱：没有字面交集</text>
+<text x="892" y="278" font-size="13" fill="#1F2329">强</text>
+<rect x="40" y="292" width="1120" height="37" rx="0" fill="#F5F6F7" stroke="#DEE0E3" stroke-width="1"/>
+<text x="52" y="315" font-size="13" fill="#1F2329" font-weight="bold">多跳组合 (超时加幂等锁)</text>
+<text x="332" y="315" font-size="13" fill="#1F2329">中</text>
+<text x="612" y="315" font-size="13" fill="#1F2329">中</text>
+<text x="892" y="315" font-size="13" fill="#1F2329">强：两路各补一半</text>
+<rect x="40" y="355" width="546" height="122" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="56" y="385" font-size="16" fill="#1F2329" font-weight="bold">词面通道：Okapi BM25（收发分词同构）</text>
+<text x="56" y="413" font-size="13" fill="#646A73">靶心：罕见错误码 err-5042 的 IDF 陡增十倍以上，稳压泛化词</text>
+<text x="56" y="435" font-size="13" fill="#646A73">防刷屏：k1=1.2 封死词频上限 2.2，50 行 timeout 日志翻不了天</text>
+<text x="56" y="457" font-size="13" fill="#646A73">战果：把超时表切片 pg_v32_err5042 从向量第 19 名直送榜首</text>
+<rect x="614" y="355" width="546" height="122" rx="12" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1"/>
+<text x="630" y="385" font-size="16" fill="#1F2329" font-weight="bold">向量通道：BGE-M3 + HNSW SQ8（占 1.68 GB）</text>
+<text x="630" y="413" font-size="13" fill="#646A73">靶心：1024 维单位球面余弦跨词面对齐“怕多扣钱 ＜-＞ 防止重复扣费”</text>
+<text x="630" y="435" font-size="13" fill="#646A73">内存账：INT8 量化向量 1.02 GB 加图指针 0.66 GB</text>
+<text x="630" y="457" font-size="13" fill="#646A73">战果：把零字面交集的幂等规范 pg_v32_idemp 精准推上第 1 名</text>
+<rect x="40" y="496" width="1120" height="49" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="56" y="525" font-size="15" fill="#1F2329">V2 合流铁律：严禁裸加无界 BM25 分与窄带余弦分；按 1/(60+rank) 免调参融合仅耗 12 ms，候选池 Recall@50 达 95.6%，Recall@5 升至 79.2%。</text>
+<text x="40" y="586" font-size="12" fill="#646A73">来源：Robertson &amp; Zaragoza BM25 (2009)、Cormack et al. RRF (2009) ；第 3 章 V2 读数为教学案例假设读数</text>
+</svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="1200" height="400" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif'>
+<rect x="0" y="0" width="1200" height="400" rx="16" fill="#FAFBFD" stroke="#DEE0E3"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold">四道关卡决定哪些词进损失</text>
+<text x="40" y="92" font-size="14" fill="#646A73">沿主线从"何时开口"到"何时停"，每关回答一个核心问题</text>
+<rect x="40" y="140" width="214" height="77" rx="12" fill="#FFFFFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="56" y="170" font-size="16" fill="#1F2329" font-weight="bold">第 1 章 何时开口？</text>
+<text x="56" y="198" font-size="12" fill="#646A73">对话模板与结束符</text>
+<rect x="266" y="140" width="214" height="77" rx="12" fill="#FFFFFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="282" y="170" font-size="16" fill="#1F2329" font-weight="bold">第 2 章 说什么？</text>
+<text x="282" y="198" font-size="12" fill="#646A73">屏蔽提示与工具输出</text>
+<rect x="493" y="140" width="214" height="77" rx="12" fill="#FFFFFF" stroke="#FFBA6B" stroke-width="1"/>
+<text x="509" y="170" font-size="16" fill="#1F2329" font-weight="bold">第 3 章 单轮前向？</text>
+<text x="509" y="198" font-size="12" fill="#646A73">多轮无偷看、思考保留</text>
+<rect x="719" y="140" width="214" height="77" rx="12" fill="#FFFFFF" stroke="#8EE085" stroke-width="1"/>
+<text x="735" y="170" font-size="16" fill="#1F2329" font-weight="bold">第 4 章 何时停？</text>
+<text x="735" y="198" font-size="12" fill="#646A73">打包隔离与损失归约</text>
+<rect x="946" y="140" width="214" height="77" rx="12" fill="#FFFFFF" stroke="#8EE085" stroke-width="1"/>
+<text x="962" y="170" font-size="16" fill="#1F2329" font-weight="bold">第 5 章 总账对清</text>
+<text x="962" y="198" font-size="12" fill="#646A73">闭环验证与门禁</text>
+<rect x="40" y="237" width="1120" height="77" rx="12" fill="#F2F3F5" stroke="#DEE0E3" stroke-width="1"/>
+<text x="56" y="267" font-size="16" fill="#1F2329" font-weight="bold">以同一条多轮排障轨迹为线索，穿过四关直至总账</text>
+<text x="56" y="295" font-size="12" fill="#646A73">支付排障智能体从报错日志、工具调用、思考推理到输出修复结论，全程由对话模板、掩码切片和打包隔离联合管制损失函数</text>
+<text x="40" y="376" font-size="12" fill="#646A73">来源：本篇主线设计；五章串联指令微调全流程</text>
+</svg>

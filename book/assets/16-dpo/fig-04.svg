@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" width="1200" height="640" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif'>
+<rect x="0" y="0" width="1200" height="640" rx="16" fill="#FAFBFD" stroke="#DEE0E3"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold">近义对共享九成前缀会诱发正负概率双降，叠加 0.1·NLL 锚点即可止血</text>
+<text x="40" y="92" font-size="14" fill="#646A73">上方对比纯 DPO 与 RPO 在近义推理对上的梯度流向；下方为 600 步训练的四曲线遥测对账表</text>
+<rect x="40" y="136" width="546" height="144" rx="12" fill="#FEF1F1" stroke="#F98E8B" stroke-width="1"/>
+<text x="56" y="166" font-size="16" fill="#1F2329" font-weight="bold">纯 DPO 病态捷径：似然位移（好坏概率携手暴跌）</text>
+<text x="56" y="194" font-size="13" fill="#646A73">同源采样 y_w 与 y_l 共享 90% 正确前缀，仅末步结论不同</text>
+<text x="56" y="216" font-size="13" fill="#646A73">损失只认相对差 ln π(y_w) − ln π(y_l)，毫无绝对似然下限</text>
+<text x="56" y="238" font-size="13" fill="#646A73">负例下跌 10、正例跟着跌 4，净差照样涨 +6、胜率冲上 88%</text>
+<text x="56" y="260" font-size="13" fill="#646A73">丢失的概率质量顺 Softmax 分母挤向 248,320 词表冷门怪词。</text>
+<rect x="614" y="136" width="546" height="144" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="630" y="166" font-size="16" fill="#1F2329" font-weight="bold">RPO / DPOP 根治处方：正例绝对似然锚点锁死底盘</text>
+<text x="630" y="194" font-size="13" fill="#646A73">调准弹簧刚度 β ∈ [0.1, 0.3]，防止 σ(−m) 长期饱和猛推分布</text>
+<text x="630" y="216" font-size="13" fill="#646A73">在 DPO 损失上叠加 λ = 0.1 的正例均词交叉熵 L_NLL(y_w)</text>
+<text x="630" y="238" font-size="13" fill="#646A73">正例共有前缀被正向拉力牢牢钉在 −0.48 nats/tok 初始水位</text>
+<text x="630" y="260" font-size="13" fill="#646A73">反向梯度被迫集中火力精准压低 y_l 末尾那 10% 的真错步。</text>
+<text x="40" y="312" font-size="15" fill="#1F2329" font-weight="bold">同源近义推理集训练 600 步：纯 DPO vs RPO (λ=0.1) 四大遥测读数演进对账</text>
+<rect x="40" y="328" width="1120" height="41" rx="0" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="52" y="352" font-size="13" fill="#1F2329" font-weight="bold">训练方案与步数</text>
+<text x="282" y="352" font-size="13" fill="#1F2329" font-weight="bold">隐式边际 margins</text>
+<text x="452" y="352" font-size="13" fill="#1F2329" font-weight="bold">准确率 accuracies</text>
+<text x="627" y="352" font-size="13" fill="#1F2329" font-weight="bold">均词 logps/chosen</text>
+<text x="822" y="352" font-size="13" fill="#1F2329" font-weight="bold">均词 logps/rejected</text>
+<text x="1017" y="352" font-size="13" fill="#1F2329" font-weight="bold">线上抽检生成状态</text>
+<rect x="40" y="368" width="1120" height="37" rx="0" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1"/>
+<text x="52" y="392" font-size="13" fill="#1F2329" font-weight="bold">Step 0（SFT 初始起点）</text>
+<text x="282" y="392" font-size="13" fill="#1F2329">0.00</text>
+<text x="452" y="392" font-size="13" fill="#1F2329">50.0%</text>
+<text x="627" y="392" font-size="13" fill="#1F2329">−0.47 nats</text>
+<text x="822" y="392" font-size="13" fill="#1F2329">−0.49 nats</text>
+<text x="1017" y="392" font-size="13" fill="#1F2329">格式工整，偶算错末步</text>
+<rect x="40" y="406" width="1120" height="58" rx="0" fill="#FEF1F1" stroke="#DEE0E3" stroke-width="1"/>
+<text x="52" y="429" font-size="13" fill="#1F2329" font-weight="bold">Step 600（纯 DPO 无锚点）</text>
+<text x="282" y="429" font-size="13" fill="#1F2329">上升</text>
+<text x="452" y="429" font-size="13" fill="#1F2329">优于基线</text>
+<text x="627" y="429" font-size="13" fill="#1F2329">均词跌幅</text>
+<text x="822" y="429" font-size="13" fill="#1F2329">显著下降</text>
+<text x="1017" y="429" font-size="13" fill="#1F2329">吐生僻外语词、吞停</text>
+<text x="1017" y="450" font-size="13" fill="#1F2329">顿符</text>
+<rect x="40" y="464" width="1120" height="37" rx="0" fill="#F0FBEF" stroke="#DEE0E3" stroke-width="1"/>
+<text x="52" y="487" font-size="13" fill="#1F2329" font-weight="bold">Step 600（RPO +0.1·NLL）</text>
+<text x="282" y="487" font-size="13" fill="#1F2329">适度增长</text>
+<text x="452" y="487" font-size="13" fill="#1F2329">有效改善</text>
+<text x="627" y="487" font-size="13" fill="#1F2329">−0.48（稳守）</text>
+<text x="822" y="487" font-size="13" fill="#1F2329">均词改善</text>
+<text x="1017" y="487" font-size="13" fill="#1F2329">推理严密，零乱码退化</text>
+<rect x="40" y="524" width="1120" height="49" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="56" y="553" font-size="15" fill="#1F2329">盯盘铁律：绝不单凭 Loss 下降与 accuracies 冲高签收检查点；一旦验证集均词 logps/chosen 较起点跌超 0.10 nats，必须启用 rpo_alpha=0.1 止血。</text>
+<text x="40" y="616" font-size="12" fill="#646A73">来源：Razin et al. (2025)、Pal et al. DPOP (2024)、Pang et al. RPO (2024) ；案例模型监控曲线为示意（假设读数）</text>
+</svg>

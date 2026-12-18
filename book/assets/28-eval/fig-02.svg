@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 510" width="1200" height="510" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif'>
+<rect x="0" y="0" width="1200" height="510" rx="16" fill="#FAFBFD" stroke="#DEE0E3"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold">锁死全量分母并剔除 18 道泄漏题后 B1 真实得分倒退 1.2pt</text>
+<text x="40" y="92" font-size="14" fill="#646A73">对比候选 B1 在旧 100 题脏集上的粉饰读数与 600 题抗污染分层冻结集（eval-pg-v3.0）上的硬口径真相</text>
+<rect x="215" y="123" width="14" height="14" rx="3" fill="#3370FF" stroke="#3370FF" stroke-width="1"/>
+<text x="235" y="134" font-size="13" fill="#646A73">基线版 A（v1.0 硬分母）</text>
+<rect x="416" y="123" width="14" height="14" rx="3" fill="#FF8800" stroke="#FF8800" stroke-width="1"/>
+<text x="436" y="134" font-size="13" fill="#646A73">B1 旧脚本虚报（踢超时+含泄漏）</text>
+<rect x="659" y="123" width="14" height="14" rx="3" fill="#F54A45" stroke="#F54A45" stroke-width="1"/>
+<text x="679" y="134" font-size="13" fill="#646A73">B1 硬口径真相（留分母+去污染）</text>
+<text x="203" y="198" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">全集综合准确率</text>
+<rect x="215" y="158" width="895" height="19" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="215" y="158" width="854" height="19" rx="4" fill="#3370FF" stroke="#3370FF" stroke-width="1"/>
+<text x="1077" y="172" font-size="13" fill="#646A73">78.2%</text>
+<rect x="215" y="183" width="895" height="19" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="215" y="183" width="895" height="19" rx="4" fill="#FF8800" stroke="#FF8800" stroke-width="1"/>
+<text x="1118" y="197" font-size="13" fill="#646A73">82%</text>
+<rect x="215" y="208" width="895" height="19" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="215" y="208" width="841" height="19" rx="4" fill="#F54A45" stroke="#F54A45" stroke-width="1"/>
+<text x="1064" y="222" font-size="13" fill="#646A73">77%</text>
+<rect x="40" y="253" width="359" height="122" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="56" y="283" font-size="16" fill="#1F2329" font-weight="bold">铁律 1：全量锁死分母 N</text>
+<text x="56" y="311" font-size="13" fill="#646A73">8s 超时、JSON 截断与误拒答一律计 0 分</text>
+<text x="56" y="333" font-size="13" fill="#646A73">严禁 dropna 把 77/100 粉饰成 77/94</text>
+<text x="56" y="355" font-size="13" fill="#646A73">同步单列超时率与格式崩溃率监控告警</text>
+<rect x="421" y="253" width="359" height="122" rx="12" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1"/>
+<text x="437" y="283" font-size="16" fill="#1F2329" font-weight="bold">铁律 2：近似去重加时间戳</text>
+<text x="437" y="311" font-size="13" fill="#646A73">13-gram 与 MinHash 扫微调集及示例池</text>
+<text x="437" y="333" font-size="13" fill="#646A73">工单创建时间晚于底座与 LoRA 截止日</text>
+<text x="437" y="355" font-size="13" fill="#646A73">植入哈希金丝雀哨兵防内部日志回流泄漏</text>
+<rect x="801" y="253" width="359" height="122" rx="12" fill="#FEF1F1" stroke="#F98E8B" stroke-width="1"/>
+<text x="817" y="283" font-size="16" fill="#1F2329" font-weight="bold">铁律 3：分层切片护红线</text>
+<text x="817" y="311" font-size="13" fill="#646A73">常规 360 题 + 多跳 150 题 + 红线 90 题</text>
+<text x="817" y="333" font-size="13" fill="#646A73">同步汇报全集微平均与三桶等权宏平均</text>
+<text x="817" y="355" font-size="13" fill="#646A73">资金幂等红线桶跌 15.0pt 当场一票否决</text>
+<rect x="40" y="394" width="1120" height="49" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="56" y="423" font-size="15" fill="#1F2329">破案结论：候选 B1 表观涨 4.0pt 全靠踢掉 6 道超时错题加背诵 18 道示例原题；换上 SHA-256 冻结集后当场现出原形。</text>
+<text x="40" y="486" font-size="12" fill="#646A73">来源：HELM 硬分母规范、LiveCodeBench 时间戳防污染审计；支付网关为教学案例（假设读数）</text>
+</svg>

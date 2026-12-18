@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 580" width="1200" height="580" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif'>
+<rect x="0" y="0" width="1200" height="580" rx="16" fill="#FAFBFD" stroke="#DEE0E3"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold">现代注意力进化主线：保住精确检索，2020→2026 每词缓存从 MiB 量级压至 KiB</text>
+<text x="40" y="92" font-size="14" fill="#646A73">上方锚定 2026 三大前沿代表谱系，中间沿同一条显存与带宽破案铁轨串联第 1～4 章因果递进</text>
+<rect x="40" y="132" width="357" height="122" rx="12" fill="#FFFFFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="56" y="162" font-size="16" fill="#1F2329" font-weight="bold">Qwen3.8-27B（单卡混合稠密）</text>
+<text x="56" y="190" font-size="13" fill="#646A73">64层 = 48层 GDN + 16层 Gated GQA（3:1）</text>
+<text x="56" y="212" font-size="13" fill="#646A73">全局层 24Q/4KV×256 带输出门控，64 KiB/tok</text>
+<text x="56" y="234" font-size="13" fill="#646A73">较 Qwen3-32B 直降 75%，单张 H100 跑满 256K</text>
+<rect x="421" y="132" width="357" height="122" rx="12" fill="#FFFFFF" stroke="#FFBA6B" stroke-width="1"/>
+<text x="437" y="162" font-size="16" fill="#1F2329" font-weight="bold">DeepSeek-V3 → V4（潜空间与块压缩）</text>
+<text x="437" y="190" font-size="13" fill="#646A73">V3 用 MLA 压至 512+64=576 元素（68.6 KiB）</text>
+<text x="437" y="212" font-size="13" fill="#646A73">V3.2 DSA 选 Top-2048 省 98% 算力不省存储</text>
+<text x="437" y="234" font-size="13" fill="#646A73">V4 系列支持块压缩与跨层共享，进一步压低存储成本</text>
+<rect x="803" y="132" width="357" height="122" rx="12" fill="#FFFFFF" stroke="#8EE085" stroke-width="1"/>
+<text x="819" y="162" font-size="16" fill="#1F2329" font-weight="bold">Kimi K3（2.8T 万亿 Delta 混合）</text>
+<text x="819" y="190" font-size="13" fill="#646A73">93层 = 69层 KDA + 24层 Gated MLA + AttnRes</text>
+<text x="819" y="212" font-size="13" fill="#646A73">KDA 靠 DPLR 秩-1 擦旧写新锁死 207 MiB 定长态</text>
+<text x="819" y="234" font-size="13" fill="#646A73">线性增长仅 27 KiB/tok，1M 上下文解码快 6.3 倍</text>
+<polyline points="219,258 219,278" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="213,268 219,278 225,268" fill="#8F959E"/>
+<polyline points="600,258 600,278" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="594,268 600,278 606,268" fill="#8F959E"/>
+<polyline points="981,258 981,278" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="975,268 981,278 987,268" fill="#8F959E"/>
+<rect x="40" y="284" width="262" height="122" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<circle cx="69" cy="307" r="13" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1.5"/>
+<text x="69" y="312" font-size="13" fill="#245BDB" font-weight="bold" text-anchor="middle">1</text>
+<text x="88" y="313" font-size="16" fill="#1F2329" font-weight="bold">第1章 五步链与门控</text>
+<text x="56" y="341" font-size="13" fill="#646A73">立目标：前置负无穷掩码 + 右下对齐</text>
+<text x="56" y="363" font-size="13" fill="#646A73">防失忆 + 输出门控消汇聚噪声｜悬念：</text>
+<text x="56" y="385" font-size="13" fill="#646A73">64头MHA爆显存</text>
+<polyline points="308,344 320,344" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="310,338 320,344 310,350" fill="#8F959E"/>
+<rect x="326" y="284" width="262" height="122" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<circle cx="355" cy="307" r="13" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1.5"/>
+<text x="355" y="312" font-size="13" fill="#245BDB" font-weight="bold" text-anchor="middle">2</text>
+<text x="374" y="313" font-size="16" fill="#1F2329" font-weight="bold">第2章 GQA头间共享</text>
+<text x="342" y="341" font-size="13" fill="#646A73">算上限/找瓶颈：独立头宽 128/256</text>
+<text x="342" y="363" font-size="13" fill="#646A73">喂满内核，组共享砍至 256 KiB｜悬念：</text>
+<text x="342" y="385" font-size="13" fill="#646A73">再砍头伤精度</text>
+<polyline points="594,344 606,344" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="596,338 606,344 596,350" fill="#8F959E"/>
+<rect x="612" y="284" width="262" height="122" rx="12" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1"/>
+<circle cx="641" cy="307" r="13" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1.5"/>
+<text x="641" y="312" font-size="13" fill="#D46B08" font-weight="bold" text-anchor="middle">3</text>
+<text x="660" y="313" font-size="16" fill="#1F2329" font-weight="bold">第3章 MLA潜空间吸收</text>
+<text x="628" y="341" font-size="13" fill="#646A73">解悖论：保住 128 头容量，结合律免</text>
+<text x="628" y="363" font-size="13" fill="#646A73">展开 + 解耦旋转压至 68.6 KiB｜悬</text>
+<text x="628" y="385" font-size="13" fill="#646A73">念：1M 窗撞上 O(S^2)</text>
+<polyline points="880,344 892,344" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="882,338 892,344 882,350" fill="#8F959E"/>
+<rect x="898" y="284" width="262" height="122" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<circle cx="927" cy="307" r="13" fill="#E4FAE1" stroke="#8EE085" stroke-width="1.5"/>
+<text x="927" y="312" font-size="13" fill="#2EA121" font-weight="bold" text-anchor="middle">4</text>
+<text x="946" y="313" font-size="16" fill="#1F2329" font-weight="bold">第4章 2026三条路线</text>
+<text x="914" y="341" font-size="13" fill="#646A73">做取舍：拆解 3:1 线性定长状态混合、</text>
+<text x="914" y="363" font-size="13" fill="#646A73">DSA 稀疏选择与 CSA/HCA 序列块压缩</text>
+<text x="914" y="385" font-size="13" fill="#646A73">终极分化</text>
+<polyline points="600,409 600,429" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="594,419 600,429 606,419" fill="#8F959E"/>
+<rect x="40" y="435" width="1120" height="82" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<circle cx="69" cy="460" r="13" fill="#E4FAE1" stroke="#8EE085" stroke-width="1.5"/>
+<text x="69" y="465" font-size="13" fill="#2EA121" font-weight="bold" text-anchor="middle">5</text>
+<text x="88" y="466" font-size="18" fill="#1F2329" font-weight="bold">第 5 章 六代注意力总账收口与留证据：2020→2026 演进对账 + 8 项上线核对清单 + 5 道自测</text>
+<text x="56" y="496" font-size="14" fill="#646A73">末尾揭示纯内容点积 QK^T 对前文词序置换天然盲目，并解释解耦旋转 64 维与 25% 局部旋转由来，无缝交棒 ZTL-09 位置编码</text>
+<text x="40" y="556" font-size="12" fill="#646A73">来源：本篇双层强主线设计；核对主流开源模型官方规格（arXiv及官方文档见正文引用）</text>
+</svg>

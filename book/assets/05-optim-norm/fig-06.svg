@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif'>
+<rect x="0" y="0" width="1200" height="750" rx="16" fill="#FAFBFD" stroke="#DEE0E3"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold">低精度训练 NaN 与 Loss Spike 四步排障及跨架构稳定总账</text>
+<text x="40" y="92" font-size="14" fill="#646A73">上半部按计算图顺序二分锁定首个非有限张量，下半部对齐 2026 三大旗舰的四道防线契约</text>
+<rect x="40" y="132" width="262" height="100" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<circle cx="69" cy="156" r="13" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1.5"/>
+<text x="69" y="161" font-size="13" fill="#245BDB" font-weight="bold" text-anchor="middle">1</text>
+<text x="88" y="162" font-size="16" fill="#1F2329" font-weight="bold">查前向激活极值</text>
+<text x="56" y="190" font-size="13" fill="#646A73">盯 max|x| 与 max_logit：排查漏</text>
+<text x="56" y="212" font-size="13" fill="#646A73">QK-Norm 或门控失效</text>
+<polyline points="308,182 320,182" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="310,176 320,182 310,188" fill="#8F959E"/>
+<rect x="326" y="132" width="262" height="100" rx="12" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1"/>
+<circle cx="355" cy="156" r="13" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1.5"/>
+<text x="355" y="161" font-size="13" fill="#D46B08" font-weight="bold" text-anchor="middle">2</text>
+<text x="374" y="162" font-size="16" fill="#1F2329" font-weight="bold">查归约与损失算子</text>
+<text x="342" y="190" font-size="13" fill="#646A73">盯 RMSNorm/Softmax/CE：排查半精</text>
+<text x="342" y="212" font-size="13" fill="#646A73">度平方上溢或裸 -Inf 掩码</text>
+<polyline points="594,182 606,182" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="596,176 606,182 596,188" fill="#8F959E"/>
+<rect x="612" y="132" width="262" height="100" rx="12" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1"/>
+<circle cx="641" cy="156" r="13" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1.5"/>
+<text x="641" y="161" font-size="13" fill="#D46B08" font-weight="bold" text-anchor="middle">3</text>
+<text x="660" y="162" font-size="16" fill="#1F2329" font-weight="bold">查裁剪前原始范数</text>
+<text x="628" y="190" font-size="13" fill="#646A73">盯 grad_norm_raw：单步尖峰属脏样</text>
+<text x="628" y="212" font-size="13" fill="#646A73">本，持续抬升属 lr 过高</text>
+<polyline points="880,182 892,182" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="882,176 892,182 882,188" fill="#8F959E"/>
+<rect x="898" y="132" width="262" height="100" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<circle cx="927" cy="156" r="13" fill="#E4FAE1" stroke="#8EE085" stroke-width="1.5"/>
+<text x="927" y="161" font-size="13" fill="#2EA121" font-weight="bold" text-anchor="middle">4</text>
+<text x="946" y="162" font-size="16" fill="#1F2329" font-weight="bold">查优化器 FP32 主态</text>
+<text x="914" y="190" font-size="13" fill="#646A73">盯 param_norm 与停滞：核实 FP32</text>
+<text x="914" y="212" font-size="13" fill="#646A73">主权重、wd=0 分组与预热</text>
+<rect x="40" y="260" width="1120" height="41" rx="0" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="52" y="284" font-size="13" fill="#1F2329" font-weight="bold">尺度防线层级</text>
+<text x="280" y="284" font-size="13" fill="#1F2329" font-weight="bold">核心数学机制与精度铁律</text>
+<text x="622" y="284" font-size="13" fill="#1F2329" font-weight="bold">前沿模型落点</text>
+<text x="863" y="284" font-size="13" fill="#1F2329" font-weight="bold">支撑工程账与必留监控证据</text>
+<rect x="40" y="300" width="1120" height="100" rx="0" fill="#F0F4FF" stroke="#DEE0E3" stroke-width="1"/>
+<text x="52" y="324" font-size="13" fill="#1F2329" font-weight="bold">第一道防线
+（锁前向激活）</text>
+<text x="280" y="324" font-size="13" fill="#1F2329">Pre-RMSNorm 保恒等梯度流；FP32 算均方根；</text>
+<text x="280" y="345" font-size="13" fill="#1F2329">QK-Norm + 输出门控抑汇聚坑</text>
+<text x="622" y="324" font-size="13" fill="#1F2329">Qwen3.8 开 attn_output_gate；</text>
+<text x="622" y="345" font-size="13" fill="#1F2329">Kimi K3 用 Gated MLA +</text>
+<text x="622" y="366" font-size="13" fill="#1F2329">AttnRes；DS-V4 设</text>
+<text x="622" y="387" font-size="13" fill="#1F2329">swiglu_limit=10</text>
+<text x="863" y="324" font-size="13" fill="#1F2329">效果账（防激活爆炸）
+落盘 max_attn_logit</text>
+<rect x="40" y="400" width="1120" height="79" rx="0" fill="#F0FBEF" stroke="#DEE0E3" stroke-width="1"/>
+<text x="52" y="424" font-size="13" fill="#1F2329" font-weight="bold">第二道防线
+（驯跨层更新）</text>
+<text x="280" y="424" font-size="13" fill="#1F2329">全局 L2 裁剪保方向；Warmup 护 v_t 窗口；AdamW</text>
+<text x="280" y="445" font-size="13" fill="#1F2329">偏差修正与解耦衰减</text>
+<text x="622" y="424" font-size="13" fill="#1F2329">DeepSeek-V3 设 β_2=0.95 快恢</text>
+<text x="622" y="445" font-size="13" fill="#1F2329">复；Kimi K2 用 MuonClip 正交更</text>
+<text x="622" y="466" font-size="13" fill="#1F2329">新达 1T 零尖峰</text>
+<text x="863" y="424" font-size="13" fill="#1F2329">效果账 + 显存账（12Ψ 状态）
+落盘</text>
+<text x="863" y="445" font-size="13" fill="#1F2329">grad_norm_raw 与 lr</text>
+<rect x="40" y="480" width="1120" height="79" rx="0" fill="#FFF5EB" stroke="#DEE0E3" stroke-width="1"/>
+<text x="52" y="503" font-size="13" fill="#1F2329" font-weight="bold">第三道防线
+（守位宽边界）</text>
+<text x="280" y="503" font-size="13" fill="#1F2329">BF16 凭 8 位指数免 Loss Scaler；FP32 主权重</text>
+<text x="280" y="524" font-size="13" fill="#1F2329">防 ulp=0.0078125 吞没微步</text>
+<text x="622" y="503" font-size="13" fill="#1F2329">Qwen3.8 锁 mamba_ssm_dtype=</text>
+<text x="622" y="524" font-size="13" fill="#1F2329">fp32；DS-V3 用 1×128 激活 +</text>
+<text x="622" y="545" font-size="13" fill="#1F2329">128×128 权重 FP8</text>
+<text x="863" y="503" font-size="13" fill="#1F2329">显存账 + 时延账（吃满算力）
+落盘</text>
+<text x="863" y="524" font-size="13" fill="#1F2329">param_norm 与 step_delta</text>
+<rect x="40" y="558" width="1120" height="58" rx="0" fill="#F0FBEF" stroke="#DEE0E3" stroke-width="1"/>
+<text x="52" y="582" font-size="13" fill="#1F2329" font-weight="bold">第四道防线
+（流式防上溢）</text>
+<text x="280" y="582" font-size="13" fill="#1F2329">三统计量 (m, l, O) 乘换底因子 e^(m_old-m_new</text>
+<text x="280" y="603" font-size="13" fill="#1F2329">) 单遍精确递推，入参恒 ≤ 0</text>
+<text x="622" y="582" font-size="13" fill="#1F2329">三大旗舰 262K～1M 长窗注意力全员</text>
+<text x="622" y="603" font-size="13" fill="#1F2329">标配片上 FP32 在线重缩放内核</text>
+<text x="863" y="582" font-size="13" fill="#1F2329">显存账 + 时延账（免落盘 S×S）
+零误差断言</text>
+<text x="863" y="603" font-size="13" fill="#1F2329">max_err ＜ 1e-6</text>
+<rect x="40" y="636" width="1120" height="49" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="56" y="665" font-size="15" fill="#1F2329">L1 收官交棒：单步算得准且稳得住之后，全网 16Ψ 显存与 6PD 算力怎样用一张纸算清集群卡时预算，无缝移交 ZTL-06。</text>
+<text x="40" y="726" font-size="12" fill="#646A73">来源：本篇第 1～5 章混合精度核验脚本与排障规程；前沿架构规格对齐</text>
+</svg>

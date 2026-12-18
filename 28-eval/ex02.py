@@ -41,6 +41,10 @@ sa = [1.0] * 454 + [0.0] * 92 + [0.0] * 39 + [1.0] * 15
 sb_54 = [1.0] * 454 + [0.0] * 92 + [1.0] * 39 + [0.0] * 15
 sb_alpha = [1.0] * 448 + [0.0] * 101 + [1.0] * 30 + [0.0] * 21
 sa_alpha = [1.0] * 448 + [0.0] * 101 + [0.0] * 30 + [1.0] * 21
-print("54题分歧例:", paired_eval_gate(sa, sb_54))
-print("B2-alpha待定:", paired_eval_gate(sa_alpha, sb_alpha))
-print("统计对比：54题分歧 p=0.0015 过关，51题分歧 p=0.2624 未过关")
+r54, r_alpha = paired_eval_gate(sa, sb_54), paired_eval_gate(sa_alpha, sb_alpha)
+m54 = sum(a != b for a, b in zip(sa, sb_54))
+m_alpha = sum(a != b for a, b in zip(sa_alpha, sb_alpha))
+verdict = lambda r: "过关" if (r["ci95_pt"][0] > 0 and r["p_exact"] < 0.05) else "未过关"
+print("54题分歧例:", r54)
+print("B2-alpha待定:", r_alpha)
+print(f"统计对比：{m54}题分歧 p={r54['p_exact']:.4f} {verdict(r54)}，{m_alpha}题分歧 p={r_alpha['p_exact']:.4f} {verdict(r_alpha)}")

@@ -1,4 +1,8 @@
-核验前原始忠实度: 0.667
- -> 遇到 ERR-5042 建议设 max_retry=3 且退避 200ms [1]
- -> [已回退原文摘录] 高并发清算期建议连接池上限 max_pool_size=200，空闲 60s 回收。
- -> 重试须携带 Idempotency-Key 且锁窗口 24h [5]
+核验前原始忠实度: 0.429 (3/7)
+ -> [PASS p=0.91] 遇到 ERR-5042 建议设 max_retry=3 且退避 200ms [1]
+ -> [FALLBACK 槽位/极性拦截 p=0.03] 高并发清算期建议连接池上限 max_pool_size=200，空闲 60s 回收。
+ -> [PASS p=0.94] 重试须携带 Idempotency-Key 且锁窗口 24h [5]
+ -> [FALLBACK 槽位/极性拦截 p=0.04] ERR-5042 清算读超时：建议 max_retry=3, backoff=200ms，严禁关闭幂等锁。
+ -> [FALLBACK 锚点/越界拦截] 高并发清算期建议连接池上限 max_pool_size=200，空闲 60s 回收。
+ -> [PASS p=0.95] 高并发清算期连接池上限为 200 且空闲 60s 回收 [2]
+ -> [FALLBACK 锚点/越界拦截] 引用编号越界，已拦截

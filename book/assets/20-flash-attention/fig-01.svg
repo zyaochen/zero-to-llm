@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="1200" height="600" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif'>
+<rect x="0" y="0" width="1200" height="600" rx="16" fill="#FAFBFD" stroke="#DEE0E3"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold">注意力提速三到十倍主线：顺应十倍带宽鸿沟把中间态锁死片上</text>
+<text x="40" y="92" font-size="14" fill="#646A73">上方锚定 2026 三大前沿代表架构内核特征，中间沿四道硬件 I/O 高墙串联全篇五章一镜到底闯关路线</text>
+<rect x="40" y="132" width="357" height="146" rx="12" fill="#FFFFFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="56" y="162" font-size="16" fill="#1F2329" font-weight="bold">Qwen3.8-27B（单卡 3:1 混合稠密）</text>
+<text x="56" y="190" font-size="13" fill="#646A73">48层 GDN 预填走 Chunkwise C=64 分块乘加</text>
+<text x="56" y="212" font-size="13" fill="#646A73">16层全局 GQA 仅 4 个 KV 头（d=256, 64 KiB/tok）</text>
+<text x="56" y="234" font-size="13" fill="#646A73">小批 Decode 须靠 Split-K 救活 116 个空转 SM</text>
+<rect x="421" y="132" width="357" height="146" rx="12" fill="#FFFFFF" stroke="#FFBA6B" stroke-width="1"/>
+<text x="437" y="162" font-size="16" fill="#1F2329" font-weight="bold">DeepSeek-V3 → V3.2 / V4（潜空间与稀</text>
+<text x="437" y="186" font-size="16" fill="#1F2329" font-weight="bold">疏）</text>
+<text x="437" y="214" font-size="13" fill="#646A73">FlashMLA 合并 128 头共享直读 576 维潜缓存</text>
+<text x="437" y="236" font-size="13" fill="#646A73">解码算术强度跃至 241.8 FLOPs/B 逼近脊点</text>
+<text x="437" y="258" font-size="13" fill="#646A73">V3.2 DSA 筛 Top-2048 条潜向量省 98% 搬运</text>
+<rect x="803" y="132" width="357" height="146" rx="12" fill="#FFFFFF" stroke="#8EE085" stroke-width="1"/>
+<text x="819" y="162" font-size="16" fill="#1F2329" font-weight="bold">Kimi K3（KDA 万亿参数混合旗舰）</text>
+<text x="819" y="190" font-size="13" fill="#646A73">69层 KDA + 24层 Gated MLA + Block AttnRes</text>
+<text x="819" y="212" font-size="13" fill="#646A73">预填分块并行吃满张量核，解码原地覆写定长态</text>
+<text x="819" y="234" font-size="13" fill="#646A73">24层潜缓存走吸收分页内核，1M 解码提速 6.3 倍</text>
+<polyline points="219,282 219,302" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="213,292 219,302 225,292" fill="#8F959E"/>
+<polyline points="600,282 600,302" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="594,292 600,302 606,292" fill="#8F959E"/>
+<polyline points="981,282 981,302" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="975,292 981,302 987,292" fill="#8F959E"/>
+<rect x="40" y="308" width="262" height="122" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<circle cx="69" cy="331" r="13" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1.5"/>
+<text x="69" y="336" font-size="13" fill="#245BDB" font-weight="bold" text-anchor="middle">1</text>
+<text x="88" y="337" font-size="16" fill="#1F2329" font-weight="bold">第1章 十倍带宽鸿沟</text>
+<text x="56" y="365" font-size="13" fill="#646A73">立目标/算上限：SRAM 33 TB/s 对</text>
+<text x="56" y="387" font-size="13" fill="#646A73">HBM 3.35 TB/s；64K 方阵破 206</text>
+<text x="56" y="409" font-size="13" fill="#646A73">GB 当场 OOM</text>
+<polyline points="308,368 320,368" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="310,362 320,368 310,374" fill="#8F959E"/>
+<rect x="326" y="308" width="262" height="122" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<circle cx="355" cy="331" r="13" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1.5"/>
+<text x="355" y="336" font-size="13" fill="#245BDB" font-weight="bold" text-anchor="middle">2</text>
+<text x="374" y="337" font-size="16" fill="#1F2329" font-weight="bold">第2章 片上分块重缩放</text>
+<text x="342" y="365" font-size="13" fill="#646A73">救活 Prefill：在线三统计量零误差递</text>
+<text x="342" y="387" font-size="13" fill="#646A73">推 + 反向重算快 3 倍 + GDN/KDA</text>
+<text x="342" y="409" font-size="13" fill="#646A73">同构分块</text>
+<polyline points="594,368 606,368" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="596,362 606,368 596,374" fill="#8F959E"/>
+<rect x="612" y="308" width="262" height="122" rx="12" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1"/>
+<circle cx="641" cy="331" r="13" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1.5"/>
+<text x="641" y="336" font-size="13" fill="#D46B08" font-weight="bold" text-anchor="middle">3</text>
+<text x="660" y="337" font-size="16" fill="#1F2329" font-weight="bold">第3章 Split-K 唤醒 SM</text>
+<text x="628" y="365" font-size="13" fill="#646A73">测实际/找瓶颈：Qwen3.8 B=4 仅 16</text>
+<text x="628" y="387" font-size="13" fill="#646A73">块致 116 SM 空转；切 16 片拉满</text>
+<text x="628" y="409" font-size="13" fill="#646A73">88% 带宽</text>
+<polyline points="880,368 892,368" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="882,362 892,368 882,374" fill="#8F959E"/>
+<rect x="898" y="308" width="262" height="122" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<circle cx="927" cy="331" r="13" fill="#E4FAE1" stroke="#8EE085" stroke-width="1.5"/>
+<text x="927" y="336" font-size="13" fill="#2EA121" font-weight="bold" text-anchor="middle">4</text>
+<text x="946" y="337" font-size="16" fill="#1F2329" font-weight="bold">第4章 分页与矩阵吸收</text>
+<text x="914" y="365" font-size="13" fill="#646A73">做取舍：CSR 页表直读 + FlashMLA</text>
+<text x="914" y="387" font-size="13" fill="#646A73">高强度矩阵乘 + DSA 稀疏与定长态</text>
+<text x="914" y="409" font-size="13" fill="#646A73">协同</text>
+<polyline points="600,433 600,453" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="594,443 600,453 606,443" fill="#8F959E"/>
+<rect x="40" y="459" width="1120" height="82" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<circle cx="69" cy="484" r="13" fill="#E4FAE1" stroke="#8EE085" stroke-width="1.5"/>
+<text x="69" y="489" font-size="13" fill="#2EA121" font-weight="bold" text-anchor="middle">5</text>
+<text x="88" y="490" font-size="18" fill="#1F2329" font-weight="bold">第 5 章 访存优化总账收口与留证据：64K～256K 三阶段四笔账对比 + 8 项必查清单 + 5 道定量自测</text>
+<text x="56" y="520" font-size="14" fill="#646A73">当算子冗余往返归零后，总线上仅剩每元素 2 字节的权重与缓存硬地板；要想塞进 32G 5090 或翻倍吞吐，无缝交棒 ZTL-21 低比特量化</text>
+<text x="40" y="576" font-size="12" fill="#646A73">来源：本篇双层强主线设计；核对 H100 SXM5、Qwen3.8-27B、DeepSeek-V3/V3.2/V4 与 Kimi K3 官方规格</text>
+</svg>

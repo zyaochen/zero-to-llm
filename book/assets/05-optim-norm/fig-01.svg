@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 440" width="1200" height="440" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif'>
+<rect x="0" y="0" width="1200" height="440" rx="16" fill="#FAFBFD" stroke="#DEE0E3"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold">四道尺度护栏：层内防爆、跨层均衡、位宽分工、流式防溢</text>
+<text x="40" y="92" font-size="14" fill="#646A73">消灭低精度 Loss Spike 与 NaN 的双层防线</text>
+<rect x="40" y="140" width="262" height="122" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<circle cx="69" cy="164" r="13" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1.5"/>
+<text x="69" y="169" font-size="13" fill="#245BDB" font-weight="bold" text-anchor="middle">1</text>
+<text x="88" y="170" font-size="16" fill="#1F2329" font-weight="bold">第1章 前向防爆护栏</text>
+<text x="56" y="198" font-size="13" fill="#646A73">Pre-RMSNorm 省均值归约；QK-Norm</text>
+<text x="56" y="220" font-size="13" fill="#646A73">+ 输出门控消灭汇聚坑｜悬念：脏样本</text>
+<text x="56" y="242" font-size="13" fill="#646A73">打出百倍梯度</text>
+<polyline points="308,201 320,201" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="310,195 320,201 310,207" fill="#8F959E"/>
+<rect x="326" y="140" width="262" height="122" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<circle cx="355" cy="164" r="13" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1.5"/>
+<text x="355" y="169" font-size="13" fill="#245BDB" font-weight="bold" text-anchor="middle">2</text>
+<text x="374" y="170" font-size="16" fill="#1F2329" font-weight="bold">第2章 跨层更新校准</text>
+<text x="342" y="198" font-size="13" fill="#646A73">立目标/找瓶颈：全局L2保向裁剪；</text>
+<text x="342" y="220" font-size="13" fill="#646A73">AdamW解耦衰减与MuonClip｜悬念：切</text>
+<text x="342" y="242" font-size="13" fill="#646A73">低精度仍偶发停滞</text>
+<polyline points="594,201 606,201" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="596,195 606,201 596,207" fill="#8F959E"/>
+<rect x="612" y="140" width="262" height="122" rx="12" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1"/>
+<circle cx="641" cy="164" r="13" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1.5"/>
+<text x="641" y="169" font-size="13" fill="#D46B08" font-weight="bold" text-anchor="middle">3</text>
+<text x="660" y="170" font-size="16" fill="#1F2329" font-weight="bold">第3章 浮点位宽分工</text>
+<text x="628" y="198" font-size="13" fill="#646A73">算上限/测实际/做取舍：BF16 ulp吞</text>
+<text x="628" y="220" font-size="13" fill="#646A73">没微步；FP32主权重与FP8分块｜悬念：</text>
+<text x="628" y="242" font-size="13" fill="#646A73">长窗流式防溢</text>
+<polyline points="880,201 892,201" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="882,195 892,201 882,207" fill="#8F959E"/>
+<rect x="898" y="140" width="262" height="122" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<circle cx="927" cy="164" r="13" fill="#E4FAE1" stroke="#8EE085" stroke-width="1.5"/>
+<text x="927" y="169" font-size="13" fill="#2EA121" font-weight="bold" text-anchor="middle">4</text>
+<text x="946" y="170" font-size="16" fill="#1F2329" font-weight="bold">第4章 单遍流式防溢</text>
+<text x="914" y="198" font-size="13" fill="#646A73">三统计量 (m, l, O) 实时指数重缩放，</text>
+<text x="914" y="220" font-size="13" fill="#646A73">262K～1M长窗单遍零溢出算出精确</text>
+<text x="914" y="242" font-size="13" fill="#646A73">Softmax</text>
+<polyline points="600,266 600,286" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="594,276 600,286 606,276" fill="#8F959E"/>
+<rect x="40" y="292" width="1120" height="82" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<circle cx="69" cy="317" r="13" fill="#E4FAE1" stroke="#8EE085" stroke-width="1.5"/>
+<text x="69" y="322" font-size="13" fill="#2EA121" font-weight="bold" text-anchor="middle">5</text>
+<text x="88" y="323" font-size="18" fill="#1F2329" font-weight="bold">第 5 章 低精度训练稳定总账与留证据：NaN / Loss Spike 四步排障树 + 混合精度契约表 + 8 项门禁清单</text>
+<text x="56" y="353" font-size="14" fill="#646A73">附 5 道前沿架构定量自测题；集齐 L1 全部数学零件后，末尾将整网 6PD 算力与 16Ψ 显存规划交棒收官篇 ZTL-06</text>
+<text x="40" y="416" font-size="12" fill="#646A73">来源：本篇主线设计：从前向激活稳压到流式单遍无溢出递推</text>
+</svg>

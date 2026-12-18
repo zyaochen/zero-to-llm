@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 570" width="1200" height="570" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif'>
+<rect x="0" y="0" width="1200" height="570" rx="16" fill="#FAFBFD" stroke="#DEE0E3"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold">架构压缩把 1M 缓存从 262.1 GB 压到 27.6 GB</text>
+<text x="40" y="92" font-size="14" fill="#646A73">上：单条 1,000,000 词元序列的 KV 缓存（BF16，十进制 GB，线性层定长状态另计）；下：三级缓存的分工</text>
+<text x="248" y="168" font-size="14" fill="#1F2329" text-anchor="end">Qwen3-32B（纯 GQA）</text>
+<rect x="260" y="150" width="591" height="26" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="260" y="150" width="591" height="26" rx="4" fill="#FF8800" stroke="#FF8800" stroke-width="1"/>
+<text x="859" y="168" font-size="13" fill="#646A73">262.1 GB  256 KiB/词，超过 3 张 H100</text>
+<text x="248" y="210" font-size="14" fill="#1F2329" text-anchor="end">DeepSeek-V3（MLA）</text>
+<rect x="260" y="192" width="591" height="26" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="260" y="192" width="159" height="26" rx="4" fill="#3370FF" stroke="#3370FF" stroke-width="1"/>
+<text x="427" y="210" font-size="13" fill="#646A73">70.3 GB  576 个数/层，FP8 时 35.1 GB</text>
+<text x="248" y="252" font-size="14" fill="#1F2329" text-anchor="end">Qwen3.8-27B（3:1 混合）</text>
+<rect x="260" y="234" width="591" height="26" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="260" y="234" width="148" height="26" rx="4" fill="#3370FF" stroke="#3370FF" stroke-width="1"/>
+<text x="416" y="252" font-size="13" fill="#646A73">65.5 GB  只算 16 层全局，GDN 状态 144 MiB</text>
+<text x="248" y="294" font-size="14" fill="#1F2329" text-anchor="end">Kimi K3（KDA + MLA）</text>
+<rect x="260" y="276" width="591" height="26" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="260" y="276" width="62" height="26" rx="4" fill="#34C724" stroke="#34C724" stroke-width="1"/>
+<text x="330" y="294" font-size="13" fill="#646A73">27.6 GB  只算 24 层 MLA，KDA 状态 414 MiB</text>
+<rect x="40" y="342" width="359" height="100" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="56" y="372" font-size="16" fill="#1F2329" font-weight="bold">L1 显存（3.35 TB/s）</text>
+<text x="56" y="400" font-size="13" fill="#646A73">只放当前活跃批次</text>
+<text x="56" y="422" font-size="13" fill="#646A73">算完异步写到主机内存</text>
+<rect x="421" y="342" width="359" height="100" rx="12" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1"/>
+<text x="437" y="372" font-size="16" fill="#1F2329" font-weight="bold">L2 锁页内存（约 55 GB/s）</text>
+<text x="437" y="400" font-size="13" fill="#646A73">托管几分钟内回来的会话</text>
+<text x="437" y="422" font-size="13" fill="#646A73">200K 前缀回填约 120 ms，按层预取</text>
+<rect x="801" y="342" width="359" height="100" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="817" y="372" font-size="16" fill="#1F2329" font-weight="bold">L3 SSD</text>
+<text x="817" y="400" font-size="13" fill="#646A73">保存跨天的公共前缀</text>
+<text x="817" y="422" font-size="13" fill="#646A73">线性层另存块边界快照</text>
+<rect x="40" y="462" width="1120" height="49" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="56" y="490" font-size="15" fill="#1F2329">先用架构把每词字节降下来，再用锁页内存按层预取，把冷启动重算的十几秒换成约 250 ms 的搬运（推算）。</text>
+<text x="40" y="546" font-size="12" fill="#646A73">来源：各模型官方 config.json 按「层数 × 每层缓存数 × 2 字节」推算；带宽为标称值</text>
+</svg>

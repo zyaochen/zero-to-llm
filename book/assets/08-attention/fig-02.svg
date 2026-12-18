@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 610" width="1200" height="610" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif'>
+<rect x="0" y="0" width="1200" height="610" rx="16" fill="#FAFBFD" stroke="#DEE0E3"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold">前置右下因果掩码防单步失忆，输出乘性门控截断注意力汇聚噪声</text>
+<text x="40" y="92" font-size="14" fill="#646A73">上半部为现代门控缩放点积五步张量链，下半部对比增量解码左上错位陷阱与 2026 输出门控消噪机制</text>
+<rect x="40" y="132" width="208" height="124" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="56" y="162" font-size="16" fill="#1F2329" font-weight="bold">1. 点积与缩放</text>
+<text x="56" y="190" font-size="13" fill="#646A73">S = QK^T / √d_k</text>
+<text x="56" y="212" font-size="13" fill="#646A73">(B, H, L_q, L_k)</text>
+<text x="56" y="234" font-size="13" fill="#646A73">尺度回指 ZTL-01</text>
+<polyline points="251,194 265,194" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="255,188 265,194 255,200" fill="#8F959E"/>
+<rect x="268" y="132" width="208" height="124" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="284" y="162" font-size="16" fill="#1F2329" font-weight="bold">2. 前置因果掩码</text>
+<text x="284" y="190" font-size="13" fill="#646A73">Z = S + M</text>
+<text x="284" y="212" font-size="13" fill="#646A73">屏蔽位填 -∞</text>
+<text x="284" y="234" font-size="13" fill="#646A73">严禁事后抹零</text>
+<polyline points="479,194 493,194" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="483,188 493,194 483,200" fill="#8F959E"/>
+<rect x="496" y="132" width="208" height="124" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="512" y="162" font-size="16" fill="#1F2329" font-weight="bold">3. 键轴归一化</text>
+<text x="512" y="190" font-size="13" fill="#646A73">P = Softmax(Z)</text>
+<text x="512" y="212" font-size="13" fill="#646A73">锁死末维 dim=-1</text>
+<text x="512" y="234" font-size="13" fill="#646A73">每行权重和恒为 1</text>
+<polyline points="707,194 721,194" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="711,188 721,194 711,200" fill="#8F959E"/>
+<rect x="724" y="132" width="208" height="124" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="740" y="162" font-size="16" fill="#1F2329" font-weight="bold">4. 聚合与输出门控</text>
+<text x="740" y="190" font-size="13" fill="#646A73">C = (PV) ⊙ σ(XW_G)</text>
+<text x="740" y="212" font-size="13" fill="#646A73">无匹配时关阀归零</text>
+<text x="740" y="234" font-size="13" fill="#646A73">消除汇聚点底噪</text>
+<polyline points="935,194 949,194" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="939,188 949,194 939,200" fill="#8F959E"/>
+<rect x="952" y="132" width="208" height="124" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="968" y="162" font-size="16" fill="#1F2329" font-weight="bold">5. 混合回残差流</text>
+<text x="968" y="190" font-size="13" fill="#646A73">O = Concat(C)W_O</text>
+<text x="968" y="212" font-size="13" fill="#646A73">压回 (B, L_q, 5120)</text>
+<text x="968" y="234" font-size="13" fill="#646A73">跨子空间特征融合</text>
+<rect x="40" y="284" width="357" height="166" rx="12" fill="#FEF1F1" stroke="#F98E8B" stroke-width="1"/>
+<text x="56" y="314" font-size="16" fill="#1F2329" font-weight="bold">反例：缓存解码误开左上对齐 is_causal</text>
+<text x="56" y="342" font-size="13" fill="#646A73">工况：已有 4 词缓存，送入第 5 词 (L_q=1, L_k=5</text>
+<text x="56" y="364" font-size="13" fill="#646A73">)</text>
+<text x="56" y="386" font-size="13" fill="#646A73">局部行号 i=0，左上判据 j≤i 退化为 j≤0</text>
+<text x="56" y="408" font-size="13" fill="#646A73">掩码变成 [0, -∞, -∞, -∞, -∞]，只见首词 BOS</text>
+<text x="56" y="430" font-size="13" fill="#646A73">形状完全合法不报错，上万字历史静默失忆</text>
+<rect x="421" y="284" width="357" height="190" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="437" y="314" font-size="16" fill="#1F2329" font-weight="bold">正例：通用右下对齐 j ≤ i + (L_k - L_q</text>
+<text x="437" y="338" font-size="16" fill="#1F2329" font-weight="bold">)</text>
+<text x="437" y="366" font-size="13" fill="#646A73">把查询末行与键序列末列在右下角对齐</text>
+<text x="437" y="388" font-size="13" fill="#646A73">单步解码 L_q=1, L_k=5：j≤4，全部 5 词可见</text>
+<text x="437" y="410" font-size="13" fill="#646A73">分块/投机验证 L_q=2, L_k=5：第 0 行见 0..3，第</text>
+<text x="437" y="432" font-size="13" fill="#646A73">1 行见 0..4</text>
+<text x="437" y="454" font-size="13" fill="#646A73">PyTorch 对应 causal_lower_right 或单步关掩码</text>
+<rect x="803" y="284" width="357" height="144" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="819" y="314" font-size="16" fill="#1F2329" font-weight="bold">进阶：2026 前沿架构为何加输出门控</text>
+<text x="819" y="342" font-size="13" fill="#646A73">Softmax 强迫每行概率和为 1，无法输出全零向量</text>
+<text x="819" y="364" font-size="13" fill="#646A73">当前头无匹配目标时，被迫把权重倾倒给首词（Sink）</text>
+<text x="819" y="386" font-size="13" fill="#646A73">导致无关背景值向量持续灌入残差流并制造离群值</text>
+<text x="819" y="408" font-size="13" fill="#646A73">投影前乘 σ(X W_G)，无检索需求时直接关断该通道</text>
+<rect x="40" y="496" width="1120" height="49" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="56" y="524" font-size="15" fill="#1F2329">单层正确性铁律：掩码必须在指数前写负无穷；只要 L_q ≠ L_k 一律切右下对齐；输出门控把“被迫凑够和为 1”升级为“按需开关”。</text>
+<text x="40" y="586" font-size="12" fill="#646A73">来源：Vaswani (2017)、PyTorch SDPA 文档、现代前沿模型架构（见正文第 1-2 章）</text>
+</svg>

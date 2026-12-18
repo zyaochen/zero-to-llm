@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 770" width="1200" height="770" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif'>
+<rect x="0" y="0" width="1200" height="770" rx="16" fill="#FAFBFD" stroke="#DEE0E3"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold">七层 30 篇正文层层咬合：上半场炼出强基座，下半场跑成稳系统</text>
+<text x="40" y="92" font-size="14" fill="#646A73">上排 L1→L4 贯通数学原理、现代混合架构、多卡训练与 RLVR 对齐；下排 L5→L7 攻克高并发服务、可控 Agent 与交付</text>
+<rect x="40" y="128" width="262" height="232" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="56" y="158" font-size="16" fill="#1F2329" font-weight="bold">L1 数学基础（01-06）</text>
+<text x="56" y="186" font-size="13" fill="#646A73">矩阵乘脊点与低秩/秩-1、248K 词表</text>
+<text x="56" y="208" font-size="13" fill="#646A73">采样</text>
+<text x="56" y="230" font-size="13" fill="#646A73">交叉熵/BPB/KL、反向梯度与</text>
+<text x="56" y="252" font-size="13" fill="#646A73">AttnRes</text>
+<text x="56" y="274" font-size="13" fill="#646A73">RMSNorm/MuonClip 稳定、两栏缓存</text>
+<text x="56" y="296" font-size="13" fill="#646A73">缩放</text>
+<text x="56" y="318" font-size="13" fill="#646A73">产出：白板手推梯度与立项物理算盘</text>
+<polyline points="306,244 322,244" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="312,238 322,244 312,250" fill="#8F959E"/>
+<rect x="326" y="128" width="262" height="232" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="342" y="158" font-size="16" fill="#1F2329" font-weight="bold">L2 模型结构（07-10）</text>
+<text x="342" y="186" font-size="13" fill="#646A73">Byte-level BPE 与 129K~248K 词</text>
+<text x="342" y="208" font-size="13" fill="#646A73">表账</text>
+<text x="342" y="230" font-size="13" fill="#646A73">GQA → MLA → GDN/KDA 混合与 CSA</text>
+<text x="342" y="252" font-size="13" fill="#646A73">矩阵</text>
+<text x="342" y="274" font-size="13" fill="#646A73">部分旋转/解耦 RoPE 与 YaRN 百万</text>
+<text x="342" y="296" font-size="13" fill="#646A73">扩窗</text>
+<text x="342" y="318" font-size="13" fill="#646A73">产出：手写现代 Decoder 跑通冒烟</text>
+<text x="342" y="340" font-size="13" fill="#646A73">下降</text>
+<polyline points="592,244 608,244" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="598,238 608,244 598,250" fill="#8F959E"/>
+<rect x="612" y="128" width="262" height="232" rx="12" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1"/>
+<text x="628" y="158" font-size="16" fill="#1F2329" font-weight="bold">L3 预训练系统（11-12）</text>
+<text x="628" y="186" font-size="13" fill="#646A73">五级清洗去污、双隔离 Packing 与</text>
+<text x="628" y="208" font-size="13" fill="#646A73">WSD</text>
+<text x="628" y="230" font-size="13" fill="#646A73">NVLink/RDMA 账、FSDP2 /</text>
+<text x="628" y="252" font-size="13" fill="#646A73">DualPipe / EP</text>
+<text x="628" y="274" font-size="13" fill="#646A73">含随机态与数据游标的五元组原子续训</text>
+<text x="628" y="296" font-size="13" fill="#646A73">产出：百卡千卡分布式训练与容错规划</text>
+<polyline points="878,244 894,244" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="884,238 894,244 884,250" fill="#8F959E"/>
+<rect x="898" y="128" width="262" height="232" rx="12" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1"/>
+<text x="914" y="158" font-size="16" fill="#1F2329" font-weight="bold">L4 后训练对齐（13-18）</text>
+<text x="914" y="186" font-size="13" fill="#646A73">反向 KL 统一视角：BT、GRPO 与</text>
+<text x="914" y="208" font-size="13" fill="#646A73">DPO</text>
+<text x="914" y="230" font-size="13" fill="#646A73">SFT -100 掩码、LoRA 省 12Ψ 与激</text>
+<text x="914" y="252" font-size="13" fill="#646A73">活墙</text>
+<text x="914" y="274" font-size="13" fill="#646A73">DPO 对账、RLVR 防刷分与弹性思考</text>
+<text x="914" y="296" font-size="13" fill="#646A73">路由</text>
+<text x="914" y="318" font-size="13" fill="#646A73">产出：定制高智商且成本可控的推理</text>
+<text x="914" y="340" font-size="13" fill="#646A73">助手</text>
+<polyline points="1029,362 1029,386 217,386 217,408" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="211,398 217,408 223,398" fill="#8F959E"/>
+<rect x="40" y="412" width="355" height="188" rx="12" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1"/>
+<text x="56" y="441" font-size="16" fill="#1F2329" font-weight="bold">L5 推理与服务系统（19-24）</text>
+<text x="56" y="469" font-size="13" fill="#646A73">三段时延拆解、混合双态双向池与分块混批调度</text>
+<text x="56" y="491" font-size="13" fill="#646A73">FlashAttention/FlashMLA、FP8/FP4 与线性态</text>
+<text x="56" y="513" font-size="13" fill="#646A73">精度</text>
+<text x="56" y="535" font-size="13" fill="#646A73">MTP 投机解码 + ReplaySSM、PD 分离与三级卸载</text>
+<text x="56" y="557" font-size="13" fill="#646A73">HiCache</text>
+<text x="56" y="579" font-size="13" fill="#646A73">产出：驯服百万长窗与万亿 MoE 的 P99 时延和单价</text>
+<polyline points="399,505 419,505" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="409,499 419,505 409,511" fill="#8F959E"/>
+<rect x="423" y="412" width="355" height="188" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="439" y="441" font-size="16" fill="#1F2329" font-weight="bold">L6 应用与 Agent 工程（25-29）</text>
+<text x="439" y="469" font-size="13" fill="#646A73">锁分母标尺、混合检索重排与 NLI 两阶段归因防幻觉</text>
+<text x="439" y="491" font-size="13" fill="#646A73">指令特权隔离、FSM 受限解码与 MCP 幂等审批闸门</text>
+<text x="439" y="513" font-size="13" fill="#646A73">抗污染黄金集配对评测、只追加保缓存的可控 Agent</text>
+<text x="439" y="535" font-size="13" fill="#646A73">产出：搭建评测驱动、权限受控的企业级智能体系统</text>
+<polyline points="781,505 801,505" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="791,499 801,505 791,511" fill="#8F959E"/>
+<rect x="805" y="412" width="355" height="188" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="821" y="441" font-size="16" fill="#1F2329" font-weight="bold">L7 工程交付收口（30）</text>
+<text x="821" y="469" font-size="13" fill="#646A73">五元组哈希锁交付物清单与回归容差自动校验</text>
+<text x="821" y="491" font-size="13" fill="#646A73">四笔账实测读数与未测诚实边界、高危失败样本归档</text>
+<text x="821" y="513" font-size="13" fill="#646A73">线上无真值代理告警、灰度熔断与三分钟原子回滚</text>
+<text x="821" y="535" font-size="13" fill="#646A73">产出：移交经得起换人复跑与故障考验的工程资产</text>
+<rect x="40" y="623" width="1120" height="82" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="56" y="654" font-size="18" fill="#1F2329" font-weight="bold">课程衔接设计</text>
+<text x="56" y="684" font-size="15" fill="#646A73">全系列自足贯通：前一层推导的公式与模块直接充当后一层积木；既支持零基础顺读到底，也支持按岗位切入对应层级顺藤回查。</text>
+<text x="40" y="746" font-size="12" fill="#646A73">来源：ZTL 大模型学习系列课程注册表（ZTL-01 至 ZTL-30，2026 年 11 月核对）</text>
+</svg>

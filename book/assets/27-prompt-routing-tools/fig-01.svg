@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 590" width="1200" height="590" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif'>
+<rect x="0" y="0" width="1200" height="590" rx="16" fill="#FAFBFD" stroke="#DEE0E3"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold">四道硬契约将支付值班网关越权清零并削平 76% 算力账单</text>
+<text x="40" y="92" font-size="14" fill="#646A73">一案到底紧盯日均 50 万次调用的支付排障网关：从软提示裸奔 V0 演进至四层硬防线定案 V4</text>
+<rect x="40" y="138" width="259" height="100" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<circle cx="69" cy="162" r="13" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1.5"/>
+<text x="69" y="167" font-size="13" fill="#245BDB" font-weight="bold" text-anchor="middle">1</text>
+<text x="88" y="168" font-size="16" fill="#1F2329" font-weight="bold">V1 特权环与锁前缀</text>
+<text x="56" y="196" font-size="13" fill="#646A73">四级隔离外部工单；保住 93.5% 前缀</text>
+<text x="56" y="218" font-size="13" fill="#646A73">缓存</text>
+<polyline points="305,188 321,188" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="311,182 321,188 311,194" fill="#8F959E"/>
+<rect x="327" y="138" width="259" height="100" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<circle cx="356" cy="162" r="13" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1.5"/>
+<text x="356" y="167" font-size="13" fill="#245BDB" font-weight="bold" text-anchor="middle">2</text>
+<text x="375" y="168" font-size="16" fill="#1F2329" font-weight="bold">V2 自动机受限解码</text>
+<text x="343" y="196" font-size="13" fill="#646A73">＜/think＞后激活掩码；语法报错</text>
+<text x="343" y="218" font-size="13" fill="#646A73">4.2% 归零</text>
+<polyline points="592,188 608,188" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="598,182 608,188 598,194" fill="#8F959E"/>
+<rect x="614" y="138" width="259" height="100" rx="12" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1"/>
+<circle cx="643" cy="162" r="13" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1.5"/>
+<text x="643" y="167" font-size="13" fill="#D46B08" font-weight="bold" text-anchor="middle">3</text>
+<text x="662" y="168" font-size="16" fill="#1F2329" font-weight="bold">V3 两维弹性路由</text>
+<text x="630" y="196" font-size="13" fill="#646A73">轻量分档加旗舰兜底；千次降本 76%</text>
+<polyline points="879,188 895,188" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="885,182 895,188 885,194" fill="#8F959E"/>
+<rect x="901" y="138" width="259" height="100" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<circle cx="930" cy="162" r="13" fill="#E4FAE1" stroke="#8EE085" stroke-width="1.5"/>
+<text x="930" y="167" font-size="13" fill="#2EA121" font-weight="bold" text-anchor="middle">4</text>
+<text x="949" y="168" font-size="16" fill="#1F2329" font-weight="bold">V4 MCP 三级安全门</text>
+<text x="917" y="196" font-size="13" fill="#646A73">R0/W1 幂等去重加 W2 审批；越权</text>
+<text x="917" y="218" font-size="13" fill="#646A73">0/50</text>
+<polyline points="172,244 172,272" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="166,262 172,272 178,262" fill="#8F959E"/>
+<rect x="40" y="278" width="265" height="144" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="56" y="307" font-size="16" fill="#1F2329" font-weight="bold">第 1 章：防注入与保缓存</text>
+<text x="56" y="335" font-size="13" fill="#646A73">工单夹带恶意文本诱骗越权改配置</text>
+<text x="56" y="357" font-size="13" fill="#646A73">System＞Dev＞User＞Data 四级隔离</text>
+<text x="56" y="379" font-size="13" fill="#646A73">动态随机信封包裹不可信外部载荷</text>
+<text x="56" y="401" font-size="13" fill="#646A73">严禁把秒级时间戳塞入 System 头部</text>
+<polyline points="458,244 458,272" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="452,262 458,272 464,262" fill="#8F959E"/>
+<rect x="325" y="278" width="265" height="144" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="341" y="307" font-size="16" fill="#1F2329" font-weight="bold">第 2 章：零延迟锁死语法</text>
+<text x="341" y="335" font-size="13" fill="#646A73">XGrammar 预编译 248K 词表位掩码</text>
+<text x="341" y="357" font-size="13" fill="#646A73">非法词元置负无穷，耗时＜0.2ms/步</text>
+<text x="341" y="379" font-size="13" fill="#646A73">思考段自由推演，闭合瞬间切自动机</text>
+<text x="341" y="401" font-size="13" fill="#646A73">Pydantic 二段拦截负数超时等脏值</text>
+<polyline points="742,244 742,272" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="736,262 742,272 748,262" fill="#8F959E"/>
+<rect x="610" y="278" width="265" height="144" rx="12" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1"/>
+<text x="626" y="307" font-size="16" fill="#1F2329" font-weight="bold">第 3 章：体量乘思考档位</text>
+<text x="626" y="335" font-size="13" fill="#646A73">70% 提取走轻量模型非思考直答</text>
+<text x="626" y="357" font-size="13" fill="#646A73">22% 单跳排障限 512 词轻量思考</text>
+<text x="626" y="379" font-size="13" fill="#646A73">8% 跨服务根因上送旗舰模型</text>
+<text x="626" y="401" font-size="13" fill="#646A73">级联兜底准确率差＜0.4% 且 P95 砍半</text>
+<polyline points="1028,244 1028,272" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="1022,262 1028,272 1034,262" fill="#8F959E"/>
+<rect x="895" y="278" width="265" height="144" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="911" y="307" font-size="16" fill="#1F2329" font-weight="bold">第 4～5 章：安检门与总账</text>
+<text x="911" y="335" font-size="13" fill="#646A73">64 个碎接口收敛为 12 个 MCP 工具</text>
+<text x="911" y="357" font-size="13" fill="#646A73">R0 只读秒过，W1 强制绑幂等哈希键</text>
+<text x="911" y="379" font-size="13" fill="#646A73">W2 高危写挂起生成 diff 卡等人工批</text>
+<text x="911" y="401" font-size="13" fill="#646A73">固化端到端四笔账与 8 项上线清单</text>
+<rect x="40" y="443" width="1120" height="82" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="56" y="474" font-size="18" fill="#1F2329" font-weight="bold">L6 可靠调用层核心命题</text>
+<text x="56" y="504" font-size="15" fill="#646A73">调用层破案总纲：提示词只管传达业务目标；语法骨架交给自动机掩码，算力弹性交给两维路由，生产写权限一律交给确定性 MCP 安全网关。</text>
+<text x="40" y="566" font-size="12" fill="#646A73">来源：Wallace et al. (2024)、XGrammar (2024)、MCP 规范；案例读数为假设读数</text>
+</svg>

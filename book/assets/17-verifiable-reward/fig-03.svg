@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 530" width="1200" height="530" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif'>
+<rect x="0" y="0" width="1200" height="530" rx="16" fill="#FAFBFD" stroke="#DEE0E3"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold">高格式加分与字数补贴让错解拿正优势，门控解耦才能逼出真推理</text>
+<text x="40" y="92" font-size="14" fill="#646A73">对比 G=4 同题采样（1 条简短真解 + 2 条两千字合规错解 + 1 条残缺错解）在两套配方下的梯度指向</text>
+<rect x="40" y="134" width="544" height="122" rx="12" fill="#FEF1F1" stroke="#F98E8B" stroke-width="1"/>
+<text x="56" y="164" font-size="16" fill="#1F2329" font-weight="bold">反面教材：伪激励耦合（正误1.0 + 格式0.5 + 每千字0.2）</text>
+<text x="56" y="192" font-size="13" fill="#646A73">轨迹 1（600字简洁真解）：得 1.50 分 -＞ 组优势 A₁ = +1.26</text>
+<text x="56" y="214" font-size="13" fill="#646A73">轨迹 2、3（两千字空话错解）：各得 0.90 分 -＞ A₂,₃ = +0.14（正激励）</text>
+<text x="56" y="236" font-size="13" fill="#646A73">轨迹 4（500字残缺错解）：得 0.00 分 -＞ 组优势 A₄ = -1.54（μ=0.825）</text>
+<rect x="616" y="134" width="544" height="122" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="632" y="164" font-size="16" fill="#1F2329" font-weight="bold">黄金配方：乘法门控 R = R_gate · R_corr（或 α≤0.1 引导）</text>
+<text x="632" y="192" font-size="13" fill="#646A73">轨迹 1（简短真解且格式语种合规）：得 1.00 分 -＞ A₁ = +1.73（独占正梯度）</text>
+<text x="632" y="214" font-size="13" fill="#646A73">轨迹 2、3（两千字空话错解）：得 0.00 分 -＞ A₂,₃ = -0.58（全领负压制）</text>
+<text x="632" y="236" font-size="13" fill="#646A73">轨迹 4（格式残缺错解）：门控一票否决 0.00 分 -＞ A₄ = -0.58</text>
+<polyline points="312,262 312,290" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="306,280 312,290 318,280" fill="#8F959E"/>
+<polyline points="888,262 888,290" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="882,280 888,290 894,280" fill="#8F959E"/>
+<rect x="40" y="296" width="544" height="100" rx="12" fill="#FFFFFF" stroke="#F98E8B" stroke-width="1"/>
+<text x="56" y="325" font-size="16" fill="#1F2329" font-weight="bold">演化恶果：百步内坍缩为“满分废话模板机”</text>
+<text x="56" y="353" font-size="13" fill="#646A73">学会套 ＜think＞ 标签凑两千字空话，比解对奥数或修通 SWE 缺陷容易百倍</text>
+<text x="56" y="375" font-size="13" fill="#646A73">在暂时全组算错的难题上，冗长错解独吞全部正梯度，真实解题率归零</text>
+<rect x="616" y="296" width="544" height="100" rx="12" fill="#FFFFFF" stroke="#8EE085" stroke-width="1"/>
+<text x="632" y="325" font-size="16" fill="#1F2329" font-weight="bold">演化正果：零长度补贴下自然涌现长反思链</text>
+<text x="632" y="353" font-size="13" fill="#646A73">全组掌握闭合标签后，常数格式分在 r_i - μ_G 中自动相消归零</text>
+<text x="632" y="375" font-size="13" fill="#646A73">唯有真正提高最终通过率的验算与回溯，才能在组内竞争中存活放大</text>
+<rect x="40" y="417" width="1120" height="49" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="56" y="446" font-size="15" fill="#1F2329">解耦铁律：格式与语种合规只做准入门票，结果正确性享有一票否决权；严禁给未经验证的中间思考字数发补贴。</text>
+<text x="40" y="506" font-size="12" fill="#646A73">来源：DeepSeek-R1 (2025) 与 Tülu 3 (2024) RLVR 奖励解耦实验；本篇第 2 章组内优势手算核验</text>
+</svg>

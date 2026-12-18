@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="1200" height="600" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif'>
+<rect x="0" y="0" width="1200" height="600" rx="16" fill="#FAFBFD" stroke="#DEE0E3"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold">单位算力喂入有效无污染信息密度，决定一轮预训练收敛与成本上限</text>
+<text x="40" y="92" font-size="14" fill="#646A73">上排锚定 2026 三大前沿架构预训练配方；下排串联本篇从原始网页清洗到 WSD 退火对账的五章因果路线</text>
+<rect x="40" y="134" width="357" height="144" rx="12" fill="#FFFFFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="56" y="164" font-size="16" fill="#1F2329" font-weight="bold">① Qwen3.8-27B（单卡混合稠密）</text>
+<text x="56" y="192" font-size="13" fill="#646A73">27B 稠密 64 层，248,320 大词表必选 uint32 分片</text>
+<text x="56" y="214" font-size="13" fill="#646A73">48 层 GDN + 16 层 Gated GQA：EOS 同步清零 S_t</text>
+<text x="56" y="236" font-size="13" fill="#646A73">与 conv1d</text>
+<text x="56" y="258" font-size="13" fill="#646A73">两阶段配比 + WSD 快退火拉高数理代码推理密度</text>
+<rect x="421" y="134" width="357" height="144" rx="12" fill="#FFFFFF" stroke="#FFBA6B" stroke-width="1"/>
+<text x="437" y="164" font-size="16" fill="#1F2329" font-weight="bold">② DeepSeek-V3（潜空间稀疏 MoE）</text>
+<text x="437" y="192" font-size="13" fill="#646A73">671B 总参 / 37B 激活，129K 词表，14.8T 高纯</text>
+<text x="437" y="214" font-size="13" fill="#646A73">语料</text>
+<text x="437" y="236" font-size="13" fill="#646A73">文档拼接 Packing 配块对角掩码严防跨篇注意力串扰</text>
+<text x="437" y="258" font-size="13" fill="#646A73">动态拉升全局批（3072→15360）+ 恒定巡航后快退火</text>
+<rect x="803" y="134" width="357" height="144" rx="12" fill="#FFFFFF" stroke="#8EE085" stroke-width="1"/>
+<text x="819" y="164" font-size="16" fill="#1F2329" font-weight="bold">③ Kimi K2 / K3（万亿 Delta 混合）</text>
+<text x="819" y="192" font-size="13" fill="#646A73">K2（1T/32B）15.5T 高密语料 + MuonClip 控尖刺</text>
+<text x="819" y="214" font-size="13" fill="#646A73">K3（2.8T，93 层 = 69 KDA + 24 MLA + Block</text>
+<text x="819" y="236" font-size="13" fill="#646A73">AttnRes）</text>
+<text x="819" y="258" font-size="13" fill="#646A73">跨篇边界同时阻断 MLA 掩码并重置 69 层 KDA 状态</text>
+<polyline points="219,282 219,300" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="213,290 219,300 225,290" fill="#8F959E"/>
+<polyline points="600,282 600,300" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="594,290 600,300 606,290" fill="#8F959E"/>
+<polyline points="981,282 981,300" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="975,290 981,300 987,290" fill="#8F959E"/>
+<rect x="40" y="306" width="264" height="122" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<circle cx="69" cy="329" r="13" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1.5"/>
+<text x="69" y="334" font-size="13" fill="#245BDB" font-weight="bold" text-anchor="middle">1</text>
+<text x="88" y="335" font-size="16" fill="#1F2329" font-weight="bold">第 1 章 数据提纯</text>
+<text x="56" y="363" font-size="13" fill="#646A73">立目标：五级漏斗淘出 8.2% 高纯词元</text>
+<text x="56" y="385" font-size="13" fill="#646A73">+ 两阶段配比｜悬念：补 PAD 空烧 vs</text>
+<text x="56" y="407" font-size="13" fill="#646A73">硬拼串味</text>
+<polyline points="310,366 320,366" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="310,360 320,366 310,372" fill="#8F959E"/>
+<rect x="326" y="306" width="264" height="122" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<circle cx="354" cy="329" r="13" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1.5"/>
+<text x="354" y="334" font-size="13" fill="#245BDB" font-weight="bold" text-anchor="middle">2</text>
+<text x="374" y="335" font-size="16" fill="#1F2329" font-weight="bold">第 2 章 双隔离打包</text>
+<text x="342" y="363" font-size="13" fill="#646A73">找瓶颈/做取舍：uint32 memmap +</text>
+<text x="342" y="385" font-size="13" fill="#646A73">cu_seqlens 掩码 + 线性态清零｜悬</text>
+<text x="342" y="407" font-size="13" fill="#646A73">念：小微批怎样凑百万词稳态步</text>
+<polyline points="595,366 605,366" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="595,360 605,366 595,372" fill="#8F959E"/>
+<rect x="611" y="306" width="264" height="122" rx="12" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1"/>
+<circle cx="640" cy="329" r="13" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1.5"/>
+<text x="640" y="334" font-size="13" fill="#D46B08" font-weight="bold" text-anchor="middle">3</text>
+<text x="659" y="335" font-size="16" fill="#1F2329" font-weight="bold">第 3 章 累积与 WSD</text>
+<text x="627" y="363" font-size="13" fill="#646A73">做取舍：全局有效词数归约防步长放大</text>
+<text x="627" y="385" font-size="13" fill="#646A73">+ WSD 随时分叉退火｜悬念：长跑怎样</text>
+<text x="627" y="407" font-size="13" fill="#646A73">盯盘识破脏块与空转</text>
+<polyline points="880,366 890,366" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="880,360 890,366 880,372" fill="#8F959E"/>
+<rect x="896" y="306" width="264" height="122" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<circle cx="926" cy="329" r="13" fill="#E4FAE1" stroke="#8EE085" stroke-width="1.5"/>
+<text x="926" y="334" font-size="13" fill="#2EA121" font-weight="bold" text-anchor="middle">4</text>
+<text x="944" y="335" font-size="16" fill="#1F2329" font-weight="bold">第 4 章 遥测与实测</text>
+<text x="912" y="363" font-size="13" fill="#646A73">算上限/测实际：联读 BPB、裁剪前范</text>
+<text x="912" y="385" font-size="13" fill="#646A73">数、LR 与真 MFU（25.1%→51.2%）｜</text>
+<text x="912" y="407" font-size="13" fill="#646A73">悬念：固化门禁跨向百卡集群</text>
+<polyline points="600,431 600,449" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="594,439 600,449 606,439" fill="#8F959E"/>
+<rect x="40" y="455" width="1120" height="82" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<circle cx="69" cy="480" r="13" fill="#E4FAE1" stroke="#8EE085" stroke-width="1.5"/>
+<text x="69" y="485" font-size="13" fill="#2EA121" font-weight="bold" text-anchor="middle">5</text>
+<text x="88" y="486" font-size="18" fill="#1F2329" font-weight="bold">第 5 章 预训练数据与调度总账、核对清单与自测（留证据：四笔账验收单 + 8 项启动门禁 + 5 道定量手算题）</text>
+<text x="56" y="516" font-size="14" fill="#646A73">收口单机 0.5B×10B 实测闭环，并将 Qwen3.8-27B（432 GB 静态底盘）与千卡通信/掉卡续训难题无缝交棒下一篇 ZTL-12</text>
+<text x="40" y="576" font-size="12" fill="#646A73">来源：本篇双层强主线设计；核对 DeepSeek-V3、Qwen3.8-27B 与 MLA / GDN 混合架构预训练管线与 H100 规格</text>
+</svg>

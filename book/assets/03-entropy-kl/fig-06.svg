@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 580" width="1200" height="580" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif'>
+<rect x="0" y="0" width="1200" height="580" rx="16" fill="#FAFBFD" stroke="#DEE0E3"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold">预训练、跨架构评测、蒸馏与 RL 对齐的信息论总账收口表</text>
+<text x="40" y="92" font-size="14" fill="#646A73">以同一把对数概率标尺统合不同规模前沿模型的损失契约与防坑红线</text>
+<rect x="40" y="132" width="1120" height="41" rx="0" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="52" y="157" font-size="13" fill="#1F2329" font-weight="bold">生命周期阶段</text>
+<text x="208" y="157" font-size="13" fill="#1F2329" font-weight="bold">核心度量与数学算式</text>
+<text x="446" y="157" font-size="13" fill="#1F2329" font-weight="bold">2026 代表架构数值锚点</text>
+<text x="693" y="157" font-size="13" fill="#1F2329" font-weight="bold">数值与评测致命深坑</text>
+<text x="930" y="157" font-size="13" fill="#1F2329" font-weight="bold">生产级硬门禁与改法</text>
+<rect x="40" y="173" width="1120" height="79" rx="0" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1"/>
+<text x="52" y="196" font-size="13" fill="#1F2329" font-weight="bold">第 0 步冒烟上限
+（</text>
+<text x="52" y="217" font-size="13" fill="#1F2329" font-weight="bold">算上限）</text>
+<text x="208" y="196" font-size="13" fill="#1F2329">香农熵 0 ≤ H(p) ≤ ln V
+H_bits</text>
+<text x="208" y="217" font-size="13" fill="#1F2329">= H_nats / ln 2</text>
+<text x="446" y="196" font-size="13" fill="#1F2329">中等词表（129K）：11.77 nats
+中</text>
+<text x="446" y="217" font-size="13" fill="#1F2329">大词表（152K）：11.93 nats
+大词</text>
+<text x="446" y="238" font-size="13" fill="#1F2329">表（248K）：12.42 nats</text>
+<text x="693" y="196" font-size="13" fill="#1F2329">混用 nats 与 bits 致压缩率偏</text>
+<text x="693" y="217" font-size="13" fill="#1F2329">31%；首步异常未及时熔断</text>
+<text x="930" y="196" font-size="13" fill="#1F2329">开训第 0 步必验 Loss ≈ ln V；折</text>
+<text x="930" y="217" font-size="13" fill="#1F2329">算比特必除 ln 2 (0.6931)</text>
+<rect x="40" y="252" width="1120" height="79" rx="0" fill="#F0F4FF" stroke="#DEE0E3" stroke-width="1"/>
+<text x="52" y="275" font-size="13" fill="#1F2329" font-weight="bold">预训练与微调
+（立目</text>
+<text x="52" y="296" font-size="13" fill="#1F2329" font-weight="bold">标）</text>
+<text x="208" y="275" font-size="13" fill="#1F2329">单热交叉熵 L_CE = -ln q_y
+=</text>
+<text x="208" y="296" font-size="13" fill="#1F2329">-z_y + c + ln sum e^(z_j-c)</text>
+<text x="446" y="275" font-size="13" fill="#1F2329">大词表独立投影、中等词表与 MoE 模</text>
+<text x="446" y="296" font-size="13" fill="#1F2329">型前向训练</text>
+<text x="693" y="275" font-size="13" fill="#1F2329">BF16 先算 Softmax 再取 log 致</text>
+<text x="693" y="296" font-size="13" fill="#1F2329">e^-200=0 爆 NaN；漏掩码 pad</text>
+<text x="930" y="275" font-size="13" fill="#1F2329">裸 logits 直传</text>
+<text x="930" y="296" font-size="13" fill="#1F2329">F.cross_entropy；pad 与提示词</text>
+<text x="930" y="317" font-size="13" fill="#1F2329">标签置 -100</text>
+<rect x="40" y="331" width="1120" height="58" rx="0" fill="#FFF5EB" stroke="#DEE0E3" stroke-width="1"/>
+<text x="52" y="354" font-size="13" fill="#1F2329" font-weight="bold">跨词表基座横评
+（测</text>
+<text x="52" y="375" font-size="13" fill="#1F2329" font-weight="bold">实际/做取舍）</text>
+<text x="208" y="354" font-size="13" fill="#1F2329">PPL = exp(L_CE) 限同分词器</text>
+<text x="208" y="375" font-size="13" fill="#1F2329">BPB = 总NLL / (N_bytes ln 2)</text>
+<text x="446" y="354" font-size="13" fill="#1F2329">大词表表面 PPL=16.4 假劣，折算</text>
+<text x="446" y="375" font-size="13" fill="#1F2329">BPB=0.7829 夺冠</text>
+<text x="693" y="354" font-size="13" fill="#1F2329">跨分词器直比 PPL 选错基座；逐句</text>
+<text x="693" y="375" font-size="13" fill="#1F2329">平均 PPL；硬切块首失明</text>
+<text x="930" y="354" font-size="13" fill="#1F2329">锁死 UTF-8 字节总分母报 BPB；重</text>
+<text x="930" y="375" font-size="13" fill="#1F2329">叠滑窗左半前缀置 -100</text>
+<rect x="40" y="389" width="1120" height="58" rx="0" fill="#F0FBEF" stroke="#DEE0E3" stroke-width="1"/>
+<text x="52" y="412" font-size="13" fill="#1F2329" font-weight="bold">蒸馏与 RL 对齐
+（调</text>
+<text x="52" y="433" font-size="13" fill="#1F2329" font-weight="bold">转分布次序）</text>
+<text x="208" y="412" font-size="13" fill="#1F2329">蒸馏前向 D_KL(p_t || q_s)
+对</text>
+<text x="208" y="433" font-size="13" fill="#1F2329">齐反向 k3 = (r-1) - ln r</text>
+<text x="446" y="412" font-size="13" fill="#1F2329">大模型软标签蒸馏大词表模型；强化学</text>
+<text x="446" y="433" font-size="13" fill="#1F2329">习 GRPO 与对齐</text>
+<text x="693" y="412" font-size="13" fill="#1F2329">F.kl_div 首参传反且默认 mean</text>
+<text x="693" y="433" font-size="13" fill="#1F2329">缩 V 倍；k1=-ln r 负值高方差</text>
+<text x="930" y="412" font-size="13" fill="#1F2329">显式设 reduction=batchmean；在</text>
+<text x="930" y="433" font-size="13" fill="#1F2329">线 RL 统一采用非负 k3</text>
+<rect x="40" y="469" width="1120" height="49" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="56" y="498" font-size="15" fill="#1F2329">收口铁律：看透大模型全阶段目标函数，只需盯紧对数底、LogSumExp 融合、UTF-8 字节分母与 KL 散度左右次序。</text>
+<text x="40" y="556" font-size="12" fill="#646A73">来源：本篇第 1～5 章跨架构推演与核验脚本输出；核对各代表模型官方架构规格</text>
+</svg>

@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 610" width="1200" height="610" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif'>
+<rect x="0" y="0" width="1200" height="610" rx="16" fill="#FAFBFD" stroke="#DEE0E3"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold">四级评测门禁戳穿 +4.0pt 幻觉并兑现 +4.8pt 真收益</text>
+<text x="40" y="92" font-size="14" fill="#646A73">支付网关排障系统上线前夜破案主线：连剥四层评测水分拦截负向变更 B1，精准修复路由边界后凭 p=0.0002 放行</text>
+<rect x="40" y="136" width="259" height="78" rx="12" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1"/>
+<circle cx="69" cy="160" r="13" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1.5"/>
+<text x="69" y="165" font-size="13" fill="#D46B08" font-weight="bold" text-anchor="middle">1</text>
+<text x="88" y="166" font-size="16" fill="#1F2329" font-weight="bold">乌龙喜报：+4.0pt</text>
+<text x="56" y="194" font-size="13" fill="#646A73">100 题抽检报 82.0%（+4.0pt）</text>
+<polyline points="305,175 321,175" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="311,169 321,175 311,181" fill="#8F959E"/>
+<rect x="327" y="136" width="259" height="78" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<circle cx="356" cy="160" r="13" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1.5"/>
+<text x="356" y="165" font-size="13" fill="#245BDB" font-weight="bold" text-anchor="middle">2</text>
+<text x="375" y="166" font-size="16" fill="#1F2329" font-weight="bold">第一刀：锁死分母防污染</text>
+<text x="343" y="194" font-size="13" fill="#646A73">揪出 6 题超时剔除与 18 题泄漏</text>
+<polyline points="592,175 608,175" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="598,169 608,175 598,181" fill="#8F959E"/>
+<rect x="614" y="136" width="259" height="78" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<circle cx="643" cy="160" r="13" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1.5"/>
+<text x="643" y="165" font-size="13" fill="#245BDB" font-weight="bold" text-anchor="middle">3</text>
+<text x="662" y="166" font-size="16" fill="#1F2329" font-weight="bold">第二刀：双盲校准裁判</text>
+<text x="630" y="194" font-size="13" fill="#646A73">消去首槽 +5.5pt 与话痨幻觉偏置</text>
+<polyline points="879,175 895,175" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="885,169 895,175 885,181" fill="#8F959E"/>
+<rect x="901" y="136" width="259" height="78" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<circle cx="930" cy="160" r="13" fill="#E4FAE1" stroke="#8EE085" stroke-width="1.5"/>
+<text x="930" y="165" font-size="13" fill="#2EA121" font-weight="bold" text-anchor="middle">4</text>
+<text x="949" y="166" font-size="16" fill="#1F2329" font-weight="bold">第三四刀：配对门禁放行</text>
+<text x="917" y="194" font-size="13" fill="#646A73">B1 实退 1.2pt；修路由真涨 +4.8pt</text>
+<polyline points="172,220 172,248" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="166,238 172,248 178,238" fill="#8F959E"/>
+<rect x="40" y="254" width="265" height="166" rx="12" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1"/>
+<text x="56" y="283" font-size="16" fill="#1F2329" font-weight="bold">第 1 章：抗污染冻结集</text>
+<text x="56" y="311" font-size="13" fill="#646A73">6 道超时留分母：82.0% 跌回 77.0%</text>
+<text x="56" y="333" font-size="13" fill="#646A73">MinHash+13-gram 揪出 18 题泄漏</text>
+<text x="56" y="355" font-size="13" fill="#646A73">对标 LiveCodeBench 建 600 题冻</text>
+<text x="56" y="377" font-size="13" fill="#646A73">结集</text>
+<text x="56" y="399" font-size="13" fill="#646A73">红线桶跌 15.0pt 触发一票否决</text>
+<polyline points="458,220 458,248" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="452,238 458,248 464,238" fill="#8F959E"/>
+<rect x="325" y="254" width="265" height="166" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="341" y="283" font-size="16" fill="#1F2329" font-weight="bold">第 2 章：裁判去偏校准</text>
+<text x="341" y="311" font-size="13" fill="#646A73">交换 A/B 顺序揭露胜率翻转 11.0pt</text>
+<text x="341" y="333" font-size="13" fill="#646A73">异构交叉盲评（DeepSeek-V4 / K3）</text>
+<text x="341" y="355" font-size="13" fill="#646A73">1~5 分拆成 3 条原子二元核对清单</text>
+<text x="341" y="377" font-size="13" fill="#646A73">120 题金标做 Rogan-Gladen 无偏</text>
+<text x="341" y="399" font-size="13" fill="#646A73">校准</text>
+<polyline points="742,220 742,248" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="736,238 742,248 748,238" fill="#8F959E"/>
+<rect x="610" y="254" width="265" height="188" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="626" y="283" font-size="16" fill="#1F2329" font-weight="bold">第 3 章：同题配对检验</text>
+<text x="626" y="311" font-size="13" fill="#646A73">N=100 独立标准误达 4.0pt 难辨真伪</text>
+<text x="626" y="333" font-size="13" fill="#646A73">546 道同对同错题共模方差精确抵消</text>
+<text x="626" y="355" font-size="13" fill="#646A73">仅 54 道分歧题决定误差，省 70% </text>
+<text x="626" y="377" font-size="13" fill="#646A73">样本</text>
+<text x="626" y="399" font-size="13" fill="#646A73">Qwen3.8-27B 思考档 T=1.0 测 avg@</text>
+<text x="626" y="421" font-size="13" fill="#646A73">4</text>
+<polyline points="1028,220 1028,248" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="1022,238 1028,248 1034,238" fill="#8F959E"/>
+<rect x="895" y="254" width="265" height="166" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="911" y="283" font-size="16" fill="#1F2329" font-weight="bold">第 4~5 章：CI 门禁收网</text>
+<text x="911" y="311" font-size="13" fill="#646A73">分歧表锁定多跳单被误截留在无思考档</text>
+<text x="911" y="333" font-size="13" fill="#646A73">补特征升级至 Kimi K3 /</text>
+<text x="911" y="355" font-size="13" fill="#646A73">DeepSeek-V4</text>
+<text x="911" y="377" font-size="13" fill="#646A73">总分 78.2% 升至 83.0%（p=0.0002）</text>
+<text x="911" y="399" font-size="13" fill="#646A73">固化三级 CI 金字塔（单轮仅 $0.85）</text>
+<rect x="40" y="463" width="1120" height="82" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="56" y="494" font-size="18" fill="#1F2329" font-weight="bold">评测驱动开发（EDD）全篇破案总纲</text>
+<text x="56" y="524" font-size="15" fill="#646A73">核心铁律：没有误差棒与污染审计的涨分全是工程幻觉；先焊牢冻结集、去偏裁判与配对门禁，再改动提示词与路由代码。</text>
+<text x="40" y="586" font-size="12" fill="#646A73">来源：Liang et al. (HELM, 2023)、Zheng et al. (2023)、Miller (2024)、本篇教学案例（假设读数）</text>
+</svg>

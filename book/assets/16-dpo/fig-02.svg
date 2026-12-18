@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 580" width="1200" height="580" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif'>
+<rect x="0" y="0" width="1200" height="580" rx="16" fill="#FAFBFD" stroke="#DEE0E3"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold">同源多路采样配同桶控长，把偏好对拉回参考模型高概率活跃区</text>
+<text x="40" y="92" font-size="14" fill="#646A73">上方为案例模型与对标管线同源造数四步流水线；下方对比三类水源的分布偏移与长度风险</text>
+<rect x="40" y="136" width="262" height="100" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<circle cx="69" cy="160" r="13" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1.5"/>
+<text x="69" y="165" font-size="13" fill="#245BDB" font-weight="bold" text-anchor="middle">1</text>
+<text x="88" y="166" font-size="16" fill="#1F2329" font-weight="bold">同源 K=6 采样</text>
+<text x="56" y="194" font-size="13" fill="#646A73">当前 SFT 模型生成候选；64</text>
+<text x="56" y="216" font-size="13" fill="#646A73">KiB/tok 低 KV 撑起高并发批采样</text>
+<polyline points="308,186 320,186" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="310,180 320,186 310,192" fill="#8F959E"/>
+<rect x="326" y="136" width="262" height="100" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<circle cx="355" cy="160" r="13" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1.5"/>
+<text x="355" y="165" font-size="13" fill="#245BDB" font-weight="bold" text-anchor="middle">2</text>
+<text x="374" y="166" font-size="16" fill="#1F2329" font-weight="bold">混合验证打分</text>
+<text x="342" y="194" font-size="13" fill="#646A73">代码数学走沙箱真值；主观对话走交换</text>
+<text x="342" y="216" font-size="13" fill="#646A73">位置去偏细则裁判</text>
+<polyline points="594,186 606,186" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="596,180 606,186 596,192" fill="#8F959E"/>
+<rect x="612" y="136" width="262" height="100" rx="12" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1"/>
+<circle cx="641" cy="160" r="13" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1.5"/>
+<text x="641" y="165" font-size="13" fill="#D46B08" font-weight="bold" text-anchor="middle">3</text>
+<text x="660" y="166" font-size="16" fill="#1F2329" font-weight="bold">同桶控长配对</text>
+<text x="628" y="194" font-size="13" fill="#646A73">剔平局留高分差；卡死 |ΔL|≤15% 并</text>
+<text x="628" y="216" font-size="13" fill="#646A73">拦截错误长 ＜think＞ 倒挂</text>
+<polyline points="880,186 892,186" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="882,180 892,186 882,192" fill="#8F959E"/>
+<rect x="898" y="136" width="262" height="100" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<circle cx="927" cy="160" r="13" fill="#E4FAE1" stroke="#8EE085" stroke-width="1.5"/>
+<text x="927" y="165" font-size="13" fill="#2EA121" font-weight="bold" text-anchor="middle">4</text>
+<text x="946" y="166" font-size="16" fill="#1F2329" font-weight="bold">单一前缀落盘</text>
+<text x="914" y="194" font-size="13" fill="#646A73">唯一一次分词 prompt 再拼正负回答与</text>
+<text x="914" y="216" font-size="13" fill="#646A73">对称 EOS，杜绝模板泄漏</text>
+<text x="40" y="270" font-size="15" fill="#1F2329" font-weight="bold">三类偏好水源在案例模型 SFT 上的质量指标对比（示意读数，数值越低越安全）</text>
+<rect x="285" y="278" width="14" height="14" rx="3" fill="#FF8800" stroke="#FF8800" stroke-width="1"/>
+<text x="305" y="290" font-size="13" fill="#646A73">异源陈旧开源集（Off-policy）</text>
+<rect x="521" y="278" width="14" height="14" rx="3" fill="#3370FF" stroke="#3370FF" stroke-width="1"/>
+<text x="541" y="290" font-size="13" fill="#646A73">外部强模型正例 + 本模型负例</text>
+<rect x="744" y="278" width="14" height="14" rx="3" fill="#34C724" stroke="#34C724" stroke-width="1"/>
+<text x="764" y="290" font-size="13" fill="#646A73">当前 SFT 同源采样 + 同桶控长</text>
+<text x="273" y="352" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">正负回答相对长度差 (%)</text>
+<rect x="285" y="314" width="840" height="18" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="285" y="314" width="840" height="18" rx="4" fill="#FF8800" stroke="#FF8800" stroke-width="1"/>
+<text x="1133" y="327" font-size="13" fill="#646A73">41%</text>
+<rect x="285" y="338" width="840" height="18" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="285" y="338" width="553" height="18" rx="4" fill="#3370FF" stroke="#3370FF" stroke-width="1"/>
+<text x="846" y="351" font-size="13" fill="#646A73">27%</text>
+<rect x="285" y="362" width="840" height="18" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="285" y="362" width="184" height="18" rx="4" fill="#34C724" stroke="#34C724" stroke-width="1"/>
+<text x="477" y="375" font-size="13" fill="#646A73">9%</text>
+<text x="273" y="426" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">思考链长短倒挂污染率 (%)</text>
+<rect x="285" y="400" width="840" height="18" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="285" y="400" width="389" height="18" rx="4" fill="#FF8800" stroke="#FF8800" stroke-width="1"/>
+<text x="682" y="413" font-size="13" fill="#646A73">19%</text>
+<rect x="285" y="424" width="840" height="18" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="285" y="424" width="41" height="18" rx="4" fill="#3370FF" stroke="#3370FF" stroke-width="1"/>
+<text x="334" y="437" font-size="13" fill="#646A73">2%</text>
+<rect x="40" y="466" width="1120" height="49" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="56" y="494" font-size="15" fill="#1F2329">造数铁律：异源样本在 π_ref 眼中等同罕见乱码（200 词序列对数和低至 −350）；改走当前 SFT 同源采样才能精准打击模型自身高频错误。</text>
+<text x="40" y="556" font-size="12" fill="#646A73">来源：同源采样与控长筛对规范汇总</text>
+</svg>

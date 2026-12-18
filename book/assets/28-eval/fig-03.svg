@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 570" width="1200" height="570" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif'>
+<rect x="0" y="0" width="1200" height="570" rx="16" fill="#FAFBFD" stroke="#DEE0E3"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold">双向盲评加金标校准挤干位置偏置与低特异度幻觉水分</text>
+<text x="40" y="92" font-size="14" fill="#646A73">300 道开放排障解释题裁判消偏实测：正反换位对冲首槽偏袒，再借 120 题人工金标还原无偏真实达标率</text>
+<rect x="40" y="134" width="359" height="122" rx="12" fill="#FEF1F1" stroke="#F98E8B" stroke-width="1"/>
+<text x="56" y="164" font-size="16" fill="#1F2329" font-weight="bold">对冲位置偏置：正反双盲换位</text>
+<text x="56" y="192" font-size="13" fill="#646A73">固定放首槽白捡 +5.5pt（翻转达 11.0pt）</text>
+<text x="56" y="214" font-size="13" fill="#646A73">零温跑 (A,B) 与 (B,A) 两轮独立盲评</text>
+<text x="56" y="236" font-size="13" fill="#646A73">两轮结论一致才记胜负，首槽矛盾票判平</text>
+<rect x="421" y="134" width="359" height="122" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="437" y="164" font-size="16" fill="#1F2329" font-weight="bold">对冲冗长偏置：原子二元量表</text>
+<text x="437" y="192" font-size="13" fill="#646A73">B1 注水至 485 词元骗过笼统 1~5 分打分</text>
+<text x="437" y="214" font-size="13" fill="#646A73">拆解为 3 条二元事实清单（根因/参数/幂等）</text>
+<text x="437" y="236" font-size="13" fill="#646A73">先逐条核对原文证据，末字段再给通过结论</text>
+<rect x="801" y="134" width="359" height="122" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="817" y="164" font-size="16" fill="#1F2329" font-weight="bold">对冲自恋与放水：异构加校准</text>
+<text x="817" y="192" font-size="13" fill="#646A73">禁 Qwen 自评，改用 DeepSeek-V4 / K3 盲评</text>
+<text x="817" y="214" font-size="13" fill="#646A73">120 题 SRE 金标测灵敏度 q1 与特异度 q0</text>
+<text x="817" y="236" font-size="13" fill="#646A73">按 Rogan-Gladen 公式挤干流畅幻觉假阳分</text>
+<text x="40" y="290" font-size="15" fill="#1F2329" font-weight="bold">候选 B1 在不同裁判协议下的表观得分 vs 去偏真实达标率（%）</text>
+<text x="293" y="332" font-size="14" fill="#1F2329" text-anchor="end">老好人裁判裸分（q1=0.95, q0=0.65）</text>
+<rect x="305" y="314" width="564" height="26" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="305" y="314" width="491" height="26" rx="4" fill="#F54A45" stroke="#F54A45" stroke-width="1"/>
+<text x="804" y="332" font-size="13" fill="#646A73">80.0%  特异度仅 0.65，放过流畅错解</text>
+<text x="293" y="374" font-size="14" fill="#1F2329" text-anchor="end">老好人经 Rogan-Gladen 去偏后</text>
+<rect x="305" y="356" width="564" height="26" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="305" y="356" width="460" height="26" rx="4" fill="#3370FF" stroke="#3370FF" stroke-width="1"/>
+<text x="773" y="374" font-size="13" fill="#646A73">75.0%  真实达标率立跌 5.0pt</text>
+<text x="293" y="416" font-size="14" fill="#1F2329" text-anchor="end">异构双向 + 3 条原子清单 + RG 校准</text>
+<rect x="305" y="398" width="564" height="26" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="305" y="398" width="472" height="26" rx="4" fill="#34C724" stroke="#34C724" stroke-width="1"/>
+<text x="785" y="416" font-size="13" fill="#646A73">77.0%  600 题全集定案分（较基线 -1.2pt）</text>
+<line x1="785" y1="306" x2="785" y2="432" stroke="#F98E8B" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="785" y="300" font-size="12" fill="#D83931" text-anchor="middle">线上基线 A：78.2%</text>
+<rect x="40" y="454" width="1120" height="49" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="56" y="482" font-size="15" fill="#1F2329">校准铁律：裁判特异度 q0 偏低时会把逼真幻觉漏判为合格；唯有用小样本人工金标测出 (q1, q0) 反解才能锁住绝对水准。</text>
+<text x="40" y="546" font-size="12" fill="#646A73">来源：Zheng et al. (MT-Bench, 2023)、Rogan and Gladen (1978)、Angelopoulos et al. (PPI, 2023) 与本篇实测</text>
+</svg>

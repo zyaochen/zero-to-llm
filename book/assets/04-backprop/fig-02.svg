@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 580" width="1200" height="580" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif'>
+<rect x="0" y="0" width="1200" height="580" rx="16" fill="#FAFBFD" stroke="#DEE0E3"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold">标量损失配百亿参数锁死反向 VJP，算力红利靠激活驻留换取</text>
+<text x="40" y="92" font-size="14" fill="#646A73">对比前向 JVP 与反向 VJP 的矩阵连乘括号顺序，并拆解推理即算即丢与训练激活驻留的显存分野</text>
+<rect x="40" y="132" width="548" height="122" rx="12" fill="#FFFFFF" stroke="#FFBA6B" stroke-width="1"/>
+<text x="56" y="162" font-size="16" fill="#1F2329" font-weight="bold">前向 JVP（右乘切向量 J·u）：百亿参数下彻底不可行</text>
+<text x="56" y="190" font-size="13" fill="#646A73">从输入向输出加括号：单次遍历仅算出 1 个参数方向的导数</text>
+<text x="56" y="212" font-size="13" fill="#646A73">稠密 27B 需跑 270 亿次前向；稀疏 671B 需跑 6710 亿次</text>
+<text x="56" y="234" font-size="13" fill="#646A73">虽无需缓存中间激活，但计算耗时放大百亿倍，训练完全停摆</text>
+<rect x="612" y="132" width="548" height="122" rx="12" fill="#FFFFFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="628" y="162" font-size="16" fill="#1F2329" font-weight="bold">反向 VJP（左乘伴随行向量 v^T·J）：1 次逆向集齐全部梯度</text>
+<text x="628" y="190" font-size="13" fill="#646A73">从标量 Loss 种子 v=1 倒着左乘局部雅可比，左端永远保持 1 行</text>
+<text x="628" y="212" font-size="13" fill="#646A73">仅耗 1 次前向 + 1 次反向（约 2 倍前向算力）拿齐全部 P 维梯度</text>
+<text x="628" y="234" font-size="13" fill="#646A73">硬代价：局部导数 ∂y/∂W 依赖前向输入 X，各层激活须驻留 HBM</text>
+<text x="173" y="307" font-size="14" fill="#1F2329" text-anchor="end">纯推理前向流</text>
+<rect x="185" y="284" width="975" height="36" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="185" y="286" width="146" height="30" rx="4" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="258" y="307" font-size="12" fill="#2EA121" text-anchor="middle">L1 算完即释</text>
+<rect x="339" y="286" width="146" height="30" rx="4" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="412" y="307" font-size="12" fill="#2EA121" text-anchor="middle">L2..L32 复用同块缓冲</text>
+<rect x="494" y="286" width="146" height="30" rx="4" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="567" y="307" font-size="12" fill="#2EA121" text-anchor="middle">L33..L64 峰值仅单层</text>
+<text x="173" y="357" font-size="14" fill="#1F2329" text-anchor="end">训练前向缓存</text>
+<rect x="185" y="334" width="975" height="36" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="185" y="336" width="146" height="30" rx="4" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1"/>
+<text x="258" y="357" font-size="12" fill="#D46B08" text-anchor="middle">存 X_1 入 HBM</text>
+<rect x="339" y="336" width="154" height="30" rx="4" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1"/>
+<text x="417" y="357" font-size="12" fill="#D46B08" text-anchor="middle">累加存 X_2..X_32</text>
+<rect x="502" y="336" width="171" height="30" rx="4" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1"/>
+<text x="587" y="357" font-size="12" fill="#D46B08" text-anchor="middle">存满 X_1..X_64 达显存峰值</text>
+<text x="173" y="407" font-size="14" fill="#1F2329" text-anchor="end">训练反向 VJP</text>
+<rect x="185" y="384" width="975" height="36" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="672" y="386" width="73" height="30" rx="4" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<rect x="754" y="386" width="195" height="30" rx="4" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="851" y="407" font-size="12" fill="#245BDB" text-anchor="middle">逆读 X_64..X_33 算 dW 并释放</text>
+<rect x="957" y="386" width="203" height="30" rx="4" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="1058" y="407" font-size="12" fill="#245BDB" text-anchor="middle">逆读 X_32..X_1 直抵底层清空</text>
+<line x1="185" y1="280" x2="185" y2="424" stroke="#DEE0E3" stroke-width="1" stroke-dasharray="6 4"/>
+<text x="185" y="442" font-size="12" fill="#646A73" text-anchor="middle">0 阶段</text>
+<line x1="348" y1="280" x2="348" y2="424" stroke="#DEE0E3" stroke-width="1" stroke-dasharray="6 4"/>
+<text x="348" y="442" font-size="12" fill="#646A73" text-anchor="middle">2 阶段</text>
+<line x1="510" y1="280" x2="510" y2="424" stroke="#DEE0E3" stroke-width="1" stroke-dasharray="6 4"/>
+<text x="510" y="442" font-size="12" fill="#646A73" text-anchor="middle">4 阶段</text>
+<line x1="672" y1="280" x2="672" y2="424" stroke="#DEE0E3" stroke-width="1" stroke-dasharray="6 4"/>
+<text x="672" y="442" font-size="12" fill="#646A73" text-anchor="middle">6 阶段</text>
+<line x1="835" y1="280" x2="835" y2="424" stroke="#DEE0E3" stroke-width="1" stroke-dasharray="6 4"/>
+<text x="835" y="442" font-size="12" fill="#646A73" text-anchor="middle">8 阶段</text>
+<line x1="998" y1="280" x2="998" y2="424" stroke="#DEE0E3" stroke-width="1" stroke-dasharray="6 4"/>
+<text x="998" y="442" font-size="12" fill="#646A73" text-anchor="middle">10 阶段</text>
+<line x1="1160" y1="280" x2="1160" y2="424" stroke="#DEE0E3" stroke-width="1" stroke-dasharray="6 4"/>
+<text x="1160" y="442" font-size="12" fill="#646A73" text-anchor="middle">12 阶段</text>
+<rect x="40" y="468" width="1120" height="49" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="56" y="496" font-size="15" fill="#1F2329">时空交换铁律：反向 VJP 把求导复杂度从 O(P) 压到 O(1) 次遍历，却将激活显存推高至 O(L·N·d)。</text>
+<text x="40" y="556" font-size="12" fill="#646A73">来源：Rumelhart et al. (1986)；Baydin et al. JMLR (2018)；PyTorch Autograd 保存张量机制</text>
+</svg>

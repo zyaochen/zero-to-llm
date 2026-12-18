@@ -10,7 +10,9 @@ INDEX_EMBED = {"kb_pay_v19": "bge-m3-v1.1", "kb_pay_v20": "bge-m3-v1.2"}
 def min_canary_n(conf: float = 0.95, p_def: float = 0.01) -> int:
     return math.ceil(math.log(1.0 - conf) / math.log(1.0 - p_def))
 
-def canary_guard_and_rollback(active_ptr: str, base: dict, obs: dict) -> tuple[str, str, list[str]]:
+def canary_guard_and_rollback(
+    active_ptr: str, base: dict, obs: dict, rollback_ptr: str = "bundle_v19"
+) -> tuple[str, str, list[str]]:
     alerts = []
     if obs["ttft_p99_ms"] > 800 or obs["tpot_p99_ms"] > 25.0:
         alerts.append(f"LATENCY_BREACH:{obs['ttft_p99_ms']}ms/{obs['tpot_p99_ms']}ms")
@@ -25,10 +27,11 @@ def canary_guard_and_rollback(active_ptr: str, base: dict, obs: dict) -> tuple[s
     if n2 >= 100 and abs(z_empty) > 3.0:
         alerts.append(f"EMPTY_RATE_SPIKE:z={z_empty:.2f}({p2:.1%})")
     if alerts:
-        rb_ptr = "bundle_v19"
-        bd = BUNDLES[rb_ptr]
+        bd = BUNDLES[rollback_ptr]
         assert INDEX_EMBED[bd["index"]] == bd["embed"], "COUPLED_INDEX_MISMATCH"
-        return "ATOMIC_ROLLBACK", rb_ptr, alerts
+        return "ATOMIC_ROLLBACK", rollback_ptr, alerts
+    bd = BUNDLES[active_ptr]
+    assert INDEX_EMBED[bd["index"]] == bd["embed"], "COUPLED_INDEX_MISMATCH"
     n_req = min_canary_n(0.95, 0.01)
     if n2 < n_req:
         return f"HOLD({n2}/{n_req})", active_ptr, []

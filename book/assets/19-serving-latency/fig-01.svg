@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 650" width="1200" height="650" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif'>
+<rect x="0" y="0" width="1200" height="650" rx="16" fill="#FAFBFD" stroke="#DEE0E3"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold">单卡 Qwen3.8 混入 32K 审阅爆半秒冻结，双态池与分块混批五倍逆转</text>
+<text x="40" y="92" font-size="14" fill="#646A73">围绕单张 H100 线上吐字卡顿与满池抢占危机一案到底，锚定 2026 三大前沿架构开启 L5 推理系统层</text>
+<rect x="40" y="132" width="357" height="188" rx="12" fill="#FFFFFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="56" y="162" font-size="16" fill="#1F2329" font-weight="bold">Qwen3.8-27B（单卡混合稠密锚点）</text>
+<text x="56" y="190" font-size="13" fill="#646A73">BF16 权重 54GB，单张 80GiB H100 留净池</text>
+<text x="56" y="212" font-size="13" fill="#646A73">25.6GiB</text>
+<text x="56" y="234" font-size="13" fill="#646A73">16层全局GQA(64KiB/词) + 48层GDN定长态(144MiB/</text>
+<text x="56" y="256" font-size="13" fill="#646A73">路)</text>
+<text x="56" y="278" font-size="13" fill="#646A73">对比纯 GQA Qwen3-32B(256KiB/词)，线性KV直降</text>
+<text x="56" y="300" font-size="13" fill="#646A73">75%</text>
+<rect x="421" y="132" width="357" height="144" rx="12" fill="#FFFFFF" stroke="#8EE085" stroke-width="1"/>
+<text x="437" y="162" font-size="16" fill="#1F2329" font-weight="bold">Kimi K3（2.8T 双态混合旗舰）</text>
+<text x="437" y="190" font-size="13" fill="#646A73">93层 = 69层KDA(207MiB定长态) + 24层MLA(</text>
+<text x="437" y="212" font-size="13" fill="#646A73">27KiB/词)</text>
+<text x="437" y="234" font-size="13" fill="#646A73">Block AttnRes 深度注意力跨层路由稳住百万长窗</text>
+<text x="437" y="256" font-size="13" fill="#646A73">KDA 须 chunkwise 扫描预填，支持百万长窗高效推理</text>
+<rect x="803" y="132" width="357" height="144" rx="12" fill="#FFFFFF" stroke="#FFBA6B" stroke-width="1"/>
+<text x="819" y="162" font-size="16" fill="#1F2329" font-weight="bold">DeepSeek-V3/V4（潜空间+多桶池）</text>
+<text x="819" y="190" font-size="13" fill="#646A73">V3 MLA 压至 68.6KiB/词；V3.2 DSA 筛 Top-2048</text>
+<text x="819" y="212" font-size="13" fill="#646A73">省算力</text>
+<text x="819" y="234" font-size="13" fill="#646A73">V4 叠 c4a/c128a 块压缩与 128 滑窗，归并三档页桶</text>
+<text x="819" y="256" font-size="13" fill="#646A73">V4.1-Flash 跨层共享主 KV，显存绑定优化推理吞吐</text>
+<polyline points="219,324 219,344" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="213,334 219,344 225,334" fill="#8F959E"/>
+<polyline points="600,324 600,344" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="594,334 600,344 606,334" fill="#8F959E"/>
+<polyline points="981,324 981,344" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="975,334 981,344 987,334" fill="#8F959E"/>
+<rect x="40" y="350" width="264" height="122" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<circle cx="69" cy="373" r="13" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1.5"/>
+<text x="69" y="378" font-size="13" fill="#245BDB" font-weight="bold" text-anchor="middle">1</text>
+<text x="88" y="379" font-size="16" fill="#1F2329" font-weight="bold">第1章 拆正交三笔账</text>
+<text x="56" y="407" font-size="13" fill="#646A73">立目标：拆排队、算力Prefill与带宽</text>
+<text x="56" y="429" font-size="13" fill="#646A73">Decode；戳穿GPU-Util假忙｜悬念：</text>
+<text x="56" y="451" font-size="13" fill="#646A73">加批度B何处撞墙</text>
+<polyline points="310,410 320,410" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="310,404 320,410 310,416" fill="#8F959E"/>
+<rect x="326" y="350" width="264" height="122" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<circle cx="354" cy="373" r="13" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1.5"/>
+<text x="354" y="378" font-size="13" fill="#245BDB" font-weight="bold" text-anchor="middle">2</text>
+<text x="374" y="379" font-size="16" fill="#1F2329" font-weight="bold">第2章 批度拐点硬墙</text>
+<text x="342" y="407" font-size="13" fill="#646A73">算上限：证线性层AI≈B白拿吞吐，独立</text>
+<text x="342" y="429" font-size="13" fill="#646A73">KV与GDN态锁在低强度区｜悬念：显存</text>
+<text x="342" y="451" font-size="13" fill="#646A73">怎塞几十路</text>
+<polyline points="595,410 605,410" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="595,404 605,410 595,416" fill="#8F959E"/>
+<rect x="611" y="350" width="264" height="122" rx="12" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1"/>
+<circle cx="640" cy="373" r="13" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1.5"/>
+<text x="640" y="378" font-size="13" fill="#D46B08" font-weight="bold" text-anchor="middle">3</text>
+<text x="659" y="379" font-size="16" fill="#1F2329" font-weight="bold">第3章 混合双态池</text>
+<text x="627" y="407" font-size="13" fill="#646A73">找瓶颈：分页块表灭碎片；统一双向池</text>
+<text x="627" y="429" font-size="13" fill="#646A73">兼管追加KV与定长状态硬顶｜悬念：</text>
+<text x="627" y="451" font-size="13" fill="#646A73">32K插队冻死流式</text>
+<polyline points="880,410 890,410" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="880,404 890,410 880,416" fill="#8F959E"/>
+<rect x="896" y="350" width="264" height="122" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<circle cx="926" cy="373" r="13" fill="#E4FAE1" stroke="#8EE085" stroke-width="1.5"/>
+<text x="926" y="378" font-size="13" fill="#2EA121" font-weight="bold" text-anchor="middle">4</text>
+<text x="944" y="379" font-size="16" fill="#1F2329" font-weight="bold">第4章 分块混批重叠</text>
+<text x="912" y="407" font-size="13" fill="#646A73">测实际/做取舍：2048令牌预算混批+异</text>
+<text x="912" y="429" font-size="13" fill="#646A73">步重叠+FP8检查点，TPOT压回23.8ms、</text>
+<text x="912" y="451" font-size="13" fill="#646A73">吞吐涨5.1倍</text>
+<polyline points="600,475 600,495" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="594,485 600,495 606,485" fill="#8F959E"/>
+<rect x="40" y="501" width="1120" height="82" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<circle cx="69" cy="526" r="13" fill="#E4FAE1" stroke="#8EE085" stroke-width="1.5"/>
+<text x="69" y="531" font-size="13" fill="#2EA121" font-weight="bold" text-anchor="middle">5</text>
+<text x="88" y="532" font-size="18" fill="#1F2329" font-weight="bold">第 5 章 慢点排障总账与留证据：沉淀四步定位决策树、8 项上线门禁与 5 道双态池定量自测</text>
+<text x="56" y="562" font-size="14" fill="#646A73">理顺跨请求显存池与排队秩序后，把显微镜推入单步注意力算子内部，无缝交棒 ZTL-20 攻克 SRAM 在线分块与 FlashDecoding</text>
+<text x="40" y="626" font-size="12" fill="#646A73">来源：本篇双层强主线设计；核对 Qwen3.8-27B、Kimi K3 与 DeepSeek-V3/V4 官方引擎实现规格</text>
+</svg>

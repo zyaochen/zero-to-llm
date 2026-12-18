@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 660" width="1200" height="660" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif'>
+<rect x="0" y="0" width="1200" height="660" rx="16" fill="#FAFBFD" stroke="#DEE0E3"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold">片上 SRAM 比 HBM3 快十倍，朴素注意力却把百 GB 方阵反复写回显存</text>
+<text x="40" y="92" font-size="14" fill="#646A73">上方为 H100 SXM5 三级存储容量与带宽反差，下方核算 Qwen3.8-27B 全局层 64K 预填单层显存读写量</text>
+<rect x="40" y="132" width="355" height="122" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="56" y="162" font-size="16" fill="#1F2329" font-weight="bold">片上寄存器与 SRAM（每 SM 228 KB）</text>
+<text x="56" y="190" font-size="13" fill="#646A73">132 个 SM 共享内存合计仅 30.1 MB</text>
+<text x="56" y="212" font-size="13" fill="#646A73">全卡聚合带宽高达 30～33 TB/s</text>
+<text x="56" y="234" font-size="13" fill="#646A73">单拍直喂第四代 Tensor Core（989 TFLOPS）</text>
+<rect x="423" y="132" width="355" height="122" rx="12" fill="#FFFFFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="439" y="162" font-size="16" fill="#1F2329" font-weight="bold">片上共享 L2 Cache（全卡 50 MB）</text>
+<text x="439" y="190" font-size="13" fill="#646A73">横跨 132 个 SM 的片上高速缓冲带</text>
+<text x="439" y="212" font-size="13" fill="#646A73">全卡聚合读写带宽约 12.0 TB/s</text>
+<text x="439" y="234" font-size="13" fill="#646A73">共享前缀物理页命中时可免除片外访问</text>
+<rect x="805" y="132" width="355" height="122" rx="12" fill="#FEF1F1" stroke="#F98E8B" stroke-width="1"/>
+<text x="821" y="162" font-size="16" fill="#1F2329" font-weight="bold">片外高带宽显存 HBM3（80 GiB）</text>
+<text x="821" y="190" font-size="13" fill="#646A73">十进制物理容量约 85.9 GB，装权重与缓存</text>
+<text x="821" y="212" font-size="13" fill="#646A73">单向峰值带宽仅 3.35 TB/s（慢十倍）</text>
+<text x="821" y="234" font-size="13" fill="#646A73">屋顶线脊点高达 295.2 FLOPs/Byte</text>
+<polyline points="399,193 419,193" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="409,187 419,193 409,199" fill="#8F959E"/>
+<polyline points="781,193 801,193" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="791,187 801,193 791,199" fill="#8F959E"/>
+<text x="40" y="292" font-size="16" fill="#1F2329" font-weight="bold">单层 64K（N=65,536）注意力 HBM3 读写流量与单张 S 矩阵体积对账（单位：GB）</text>
+<text x="263" y="336" font-size="14" fill="#1F2329" text-anchor="end">朴素 4 步逐算子落盘读写</text>
+<rect x="275" y="318" width="420" height="26" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="275" y="318" width="420" height="26" rx="4" fill="#F54A45" stroke="#F54A45" stroke-width="1"/>
+<text x="703" y="336" font-size="13" fill="#646A73">1238.8 GB  读写 6 趟 N×N 方阵（深度首先受限于 206.2 GB 单张方阵）</text>
+<text x="263" y="378" font-size="14" fill="#1F2329" text-anchor="end">融合因果 Softmax 3 步读写</text>
+<rect x="275" y="360" width="420" height="26" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="275" y="360" width="280" height="26" rx="4" fill="#F54A45" stroke="#F54A45" stroke-width="1"/>
+<text x="563" y="378" font-size="13" fill="#646A73">826.5 GB  读写 4 趟 S 与 P 方阵（仍未逃脱 OOM）</text>
+<text x="263" y="420" font-size="14" fill="#1F2329" text-anchor="end">单张打分方阵 S 静态体积</text>
+<rect x="275" y="402" width="420" height="26" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="275" y="402" width="70" height="26" rx="4" fill="#F54A45" stroke="#F54A45" stroke-width="1"/>
+<text x="353" y="420" font-size="13" fill="#646A73">206.2 GB  24×65536²×2B = 192 GiB，第 1 层即爆穿 80 GiB</text>
+<text x="263" y="462" font-size="14" fill="#1F2329" text-anchor="end">FA-3 片上 SRAM 分块总流量</text>
+<rect x="275" y="444" width="420" height="26" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="275" y="444" width="8" height="26" rx="4" fill="#3370FF" stroke="#3370FF" stroke-width="1"/>
+<text x="291" y="462" font-size="13" fill="#646A73">24.54 GB  因果折半流式扫描 K/V，零字节 N×N 方阵落盘</text>
+<text x="263" y="504" font-size="14" fill="#1F2329" text-anchor="end">Q/K/V/O 进出基数地板体积</text>
+<rect x="275" y="486" width="420" height="26" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="275" y="486" width="4" height="26" rx="4" fill="#34C724" stroke="#34C724" stroke-width="1"/>
+<text x="287" y="504" font-size="13" fill="#646A73">1.88 GB  激活常驻仅占 0.81 GB（加 6.3 MB 对数分母 L）</text>
+<line x1="304" y1="310" x2="304" y2="520" stroke="#F98E8B" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="304" y="304" font-size="12" fill="#D83931" text-anchor="middle">H100 80GiB (85.9GB) 显存红线</text>
+<rect x="40" y="544" width="1120" height="49" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="56" y="572" font-size="15" fill="#1F2329">破案铁证：64K 单层纯矩阵乘仅需 53.4 ms（因果折半），而朴素路径未等跑完第 1 层就因 206.2 GB 单张方阵直接触发 OOM</text>
+<text x="40" y="636" font-size="12" fill="#646A73">来源：NVIDIA H100 白皮书与 FlashAttention 论文；64K 实算口径为 B=1, H_q=24, H_kv=4, d=256, BF16</text>
+</svg>

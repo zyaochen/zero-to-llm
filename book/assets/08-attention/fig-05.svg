@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 670" width="1200" height="670" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif'>
+<rect x="0" y="0" width="1200" height="670" rx="16" fill="#FAFBFD" stroke="#DEE0E3"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold">2026 百万上下文分化三条路线：线性混合、稀疏选择与序列块压缩</text>
+<text x="40" y="92" font-size="14" fill="#646A73">上方概览三条路线的核心算子设计，下方矩阵逐项核对算力复杂度、主 KV 增长模式与引擎池代价</text>
+<rect x="40" y="132" width="359" height="122" rx="12" fill="#FFFFFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="56" y="162" font-size="16" fill="#1F2329" font-weight="bold">路线一：3:1 线性定长状态混合</text>
+<text x="56" y="190" font-size="13" fill="#646A73">代表：单卡稠密旗舰 (48 线性层 + 16 注意力层)</text>
+<text x="56" y="212" font-size="13" fill="#646A73">代表：万亿稀疏旗舰 (69 线性层 + 24 混合注意力层)</text>
+<text x="56" y="234" font-size="13" fill="#646A73">75% 层靠秩-1 Delta 擦旧写新锁死定长矩阵态</text>
+<rect x="421" y="132" width="359" height="122" rx="12" fill="#FFFFFF" stroke="#FFBA6B" stroke-width="1"/>
+<text x="437" y="162" font-size="16" fill="#1F2329" font-weight="bold">路线二：闪电索引器稀疏选择</text>
+<text x="437" y="190" font-size="13" fill="#646A73">代表：稀疏选择架构 (MLA + DSA)</text>
+<text x="437" y="212" font-size="13" fill="#646A73">轻量 FP8 索引器从全历史筛 Top-2048 词</text>
+<text x="437" y="234" font-size="13" fill="#646A73">省掉约 98% 注意力算力，但主 KV 一分未省</text>
+<rect x="801" y="132" width="359" height="122" rx="12" fill="#FFFFFF" stroke="#8EE085" stroke-width="1"/>
+<text x="817" y="162" font-size="16" fill="#1F2329" font-weight="bold">路线三：序列块压缩与跨层共享</text>
+<text x="817" y="190" font-size="13" fill="#646A73">代表：块压缩架构 (CSA 4:1 + HCA 128:1 + SWA)</text>
+<text x="817" y="212" font-size="13" fill="#646A73">支持跨层共享与进一步块压缩优化</text>
+<text x="817" y="234" font-size="13" fill="#646A73">把多词压成单条目并跨层复用，释放百万词显存优势</text>
+<rect x="40" y="278" width="1120" height="41" rx="0" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="52" y="302" font-size="13" fill="#1F2329" font-weight="bold">路线与代表模型</text>
+<text x="262" y="302" font-size="13" fill="#1F2329" font-weight="bold">长文算力复杂度</text>
+<text x="432" y="302" font-size="13" fill="#1F2329" font-weight="bold">每词增长 KV 账</text>
+<text x="652" y="302" font-size="13" fill="#1F2329" font-weight="bold">精确检索保障</text>
+<text x="892" y="302" font-size="13" fill="#1F2329" font-weight="bold">推理引擎状态池特征</text>
+<rect x="40" y="318" width="1120" height="79" rx="0" fill="#F0F4FF" stroke="#DEE0E3" stroke-width="1"/>
+<text x="52" y="342" font-size="13" fill="#1F2329" font-weight="bold">3:1 线性状态混合
+单卡稠密 /</text>
+<text x="52" y="363" font-size="13" fill="#1F2329" font-weight="bold">万亿稀疏旗舰</text>
+<text x="262" y="342" font-size="13" fill="#1F2329">75% 层 O(S) 线性
+25%</text>
+<text x="262" y="363" font-size="13" fill="#1F2329">层 O(S^2) 锚点</text>
+<text x="432" y="342" font-size="13" fill="#1F2329">单卡: 64 KiB/tok (+72 MiB)</text>
+<text x="432" y="363" font-size="13" fill="#1F2329">万亿: 27 KiB/tok (+207 MiB</text>
+<text x="432" y="384" font-size="13" fill="#1F2329">)</text>
+<text x="652" y="342" font-size="13" fill="#1F2329">每 4 层设 1 层无损全局
+混合注意</text>
+<text x="652" y="363" font-size="13" fill="#1F2329">力校准</text>
+<text x="892" y="342" font-size="13" fill="#1F2329">定长状态池按并发请求计费
+投机解码支持</text>
+<text x="892" y="363" font-size="13" fill="#1F2329">重放</text>
+<rect x="40" y="398" width="1120" height="58" rx="0" fill="#F5F6F7" stroke="#DEE0E3" stroke-width="1"/>
+<text x="52" y="421" font-size="13" fill="#1F2329" font-weight="bold">稀疏选择 (DSA)
+前沿架构</text>
+<text x="262" y="421" font-size="13" fill="#1F2329">主注意力 O(S·k)
+k=</text>
+<text x="262" y="442" font-size="13" fill="#1F2329">2048 省 98% 计算</text>
+<text x="432" y="421" font-size="13" fill="#1F2329">主注意力仍按全长线性涨
+68.6</text>
+<text x="432" y="442" font-size="13" fill="#1F2329">KiB/tok + 轻量 FP8 索引</text>
+<text x="652" y="421" font-size="13" fill="#1F2329">全历史 Top-2048 词内
+完整精确软</text>
+<text x="652" y="442" font-size="13" fill="#1F2329">寻址</text>
+<text x="892" y="421" font-size="13" fill="#1F2329">保留连续分页注意力池外挂
+FP8 闪电索引</text>
+<text x="892" y="442" font-size="13" fill="#1F2329">缓存池</text>
+<rect x="40" y="456" width="1120" height="58" rx="0" fill="#F0FBEF" stroke="#DEE0E3" stroke-width="1"/>
+<text x="52" y="479" font-size="13" fill="#1F2329" font-weight="bold">序列块压缩
+块压缩架构</text>
+<text x="262" y="479" font-size="13" fill="#1F2329">CSA 4:1 筛 Top-512</text>
+<text x="262" y="500" font-size="13" fill="#1F2329">HCA 128:1 全局概览</text>
+<text x="432" y="479" font-size="13" fill="#1F2329">将多个词元压缩为单条目
+并跨层</text>
+<text x="432" y="500" font-size="13" fill="#1F2329">共享，大幅压低显存</text>
+<text x="652" y="479" font-size="13" fill="#1F2329">128 滑窗保近邻 + 精查头
+共享 K=</text>
+<text x="652" y="500" font-size="13" fill="#1F2329">V 配输出端逆旋转</text>
+<text x="892" y="479" font-size="13" fill="#1F2329">引擎支持多层异构缓存池
+块压缩支持前缀缓</text>
+<text x="892" y="500" font-size="13" fill="#1F2329">存共享</text>
+<rect x="40" y="534" width="1120" height="73" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="56" y="562" font-size="15" fill="#1F2329">三条路线的”每词 KV”不可盲目横比：稀疏选择只砍 FLOPs 不砍显存；线性混合把四分之三层换成按并发计费的定长状态；序列块压缩则通过块物理压缩与跨层共</text>
+<text x="56" y="586" font-size="15" fill="#1F2329">享进一步压低成本。</text>
+<text x="40" y="646" font-size="12" fill="#646A73">来源：本篇第 4 章分析的三条架构路线（arXiv论文编号见正文）</text>
+</svg>

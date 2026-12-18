@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 610" width="1200" height="610" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif'>
+<rect x="0" y="0" width="1200" height="610" rx="16" fill="#FAFBFD" stroke="#DEE0E3"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold">思考闭合瞬间激活下推自动机掩码，以亚毫秒开销消灭语法报错</text>
+<text x="40" y="92" font-size="14" fill="#646A73">上方对比软提示裸采样与二阶段受限解码状态机，下方拆解单步词表位掩码与 Pydantic 业务值域校验</text>
+<rect x="40" y="136" width="536" height="144" rx="12" fill="#FEF1F1" stroke="#F98E8B" stroke-width="1"/>
+<text x="56" y="166" font-size="16" fill="#1F2329" font-weight="bold">反面：软提示求 JSON 或首词强开自动机</text>
+<text x="56" y="194" font-size="13" fill="#646A73">软提示祈祷下，全词表自由采样仍有 4.2% 吐出废话或漏引号</text>
+<text x="56" y="216" font-size="13" fill="#646A73">4.2% 解析异常在高并发峰值触发 3 倍自动重试雪崩</text>
+<text x="56" y="238" font-size="13" fill="#646A73">若对思考模型从第 0 词强开 JSON 掩码，首词被迫输出左花括号</text>
+<text x="56" y="260" font-size="13" fill="#646A73">思维链 ＜think＞ 被当场截肢，复杂排障推理准确率暴跌逾 15%</text>
+<rect x="624" y="136" width="536" height="144" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="640" y="166" font-size="16" fill="#1F2329" font-weight="bold">正面：＜/think＞门控 XGrammar 掩码加二段校验</text>
+<text x="640" y="194" font-size="13" fill="#646A73">阶段一（＜think＞内）：掩码全零放行自由推演，设思考词上限防死循环</text>
+<text x="640" y="216" font-size="13" fill="#646A73">监听到闭合词元 ＜/think＞ 瞬间，零延迟切入 JSON 下推自动机初始态</text>
+<text x="640" y="238" font-size="13" fill="#646A73">阶段二（JSON 段）：预编译自适应位掩码将非法词元置 -∞，耗时 0.14ms</text>
+<text x="640" y="260" font-size="13" fill="#646A73">语法合法率恒达 100.0%，再交服务端 Pydantic 拦截负数超时等越界值</text>
+<polyline points="582,208 618,208" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="608,202 618,208 608,214" fill="#8F959E"/>
+<text x="600" y="200" font-size="12" fill="#646A73" text-anchor="middle">门控切换</text>
+<text x="40" y="314" font-size="15" fill="#1F2329" font-weight="bold">推理模型受限解码四步状态转移与双层核验流水线：</text>
+<rect x="40" y="330" width="262" height="100" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<circle cx="69" cy="353" r="13" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1.5"/>
+<text x="69" y="358" font-size="13" fill="#245BDB" font-weight="bold" text-anchor="middle">1</text>
+<text x="88" y="359" font-size="16" fill="#1F2329" font-weight="bold">自由推演态</text>
+<text x="56" y="387" font-size="13" fill="#646A73">＜think＞内 m=0；保留完整因果推</text>
+<text x="56" y="409" font-size="13" fill="#646A73">理链</text>
+<polyline points="308,379 320,379" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="310,373 320,379 310,385" fill="#8F959E"/>
+<rect x="326" y="330" width="262" height="100" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<circle cx="355" cy="353" r="13" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1.5"/>
+<text x="355" y="358" font-size="13" fill="#245BDB" font-weight="bold" text-anchor="middle">2</text>
+<text x="374" y="359" font-size="16" fill="#1F2329" font-weight="bold">闭合触发器</text>
+<text x="342" y="387" font-size="13" fill="#646A73">检出 ＜/think＞；压入 PDA 初始</text>
+<text x="342" y="409" font-size="13" fill="#646A73">栈帧</text>
+<polyline points="594,379 606,379" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="596,373 606,379 596,385" fill="#8F959E"/>
+<rect x="612" y="330" width="262" height="100" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<circle cx="641" cy="353" r="13" fill="#E4FAE1" stroke="#8EE085" stroke-width="1.5"/>
+<text x="641" y="358" font-size="13" fill="#2EA121" font-weight="bold" text-anchor="middle">3</text>
+<text x="660" y="359" font-size="16" fill="#1F2329" font-weight="bold">位掩码重归一</text>
+<text x="628" y="387" font-size="13" fill="#646A73">违规词置 -∞；语法崩溃 4.2%→0.0%</text>
+<polyline points="880,379 892,379" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="882,373 892,379 882,385" fill="#8F959E"/>
+<rect x="898" y="330" width="262" height="100" rx="12" fill="#FEF1F1" stroke="#F98E8B" stroke-width="1"/>
+<circle cx="927" cy="353" r="13" fill="#FEF1F1" stroke="#F98E8B" stroke-width="1.5"/>
+<text x="927" y="358" font-size="13" fill="#D83931" font-weight="bold" text-anchor="middle">4</text>
+<text x="946" y="359" font-size="16" fill="#1F2329" font-weight="bold">Pydantic 复核</text>
+<text x="914" y="387" font-size="13" fill="#646A73">核验 timeout_ms＞0 与商户配额上限</text>
+<rect x="40" y="451" width="200" height="25" rx="12.5" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="140" y="467" font-size="13" fill="#2EA121" text-anchor="middle">JSON 语法报错 4.2% → 0.0%</text>
+<rect x="254" y="451" width="277" height="25" rx="12.5" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="393" y="467" font-size="13" fill="#245BDB" text-anchor="middle">248K 词表 CPU 位掩码耗时 0.14 ms/tok</text>
+<rect x="545" y="451" width="314" height="25" rx="12.5" fill="#FEF1F1" stroke="#F98E8B" stroke-width="1"/>
+<text x="702" y="467" font-size="13" fill="#D83931" text-anchor="middle">语法合法 ≠ 业务取值合法（0.3% 转结构化纠偏）</text>
+<rect x="40" y="497" width="1120" height="49" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="56" y="526" font-size="15" fill="#1F2329">核心边界：下推自动机只管上下文无关语法骨架；开启弹性思考时须等 ＜/think＞ 闭合再挂锁，落库前仍须靠确定性代码守住业务数值范围。</text>
+<text x="40" y="586" font-size="12" fill="#646A73">来源：Willard 与 Louf Outlines (2023)、Dong et al. XGrammar (2024) 及思考模式规范</text>
+</svg>

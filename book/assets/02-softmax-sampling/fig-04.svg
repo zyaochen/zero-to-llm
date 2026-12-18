@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 660" width="1200" height="660" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif'>
+<rect x="0" y="0" width="1200" height="660" rx="16" fill="#FAFBFD" stroke="#DEE0E3"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold">24.8 万长尾废词抱团抢走逾两成概率，Top-k 与 Top-p 协同精准截尾</text>
+<text x="40" y="92" font-size="14" fill="#646A73">拆解某大型模型思考配方（T=1.0 + top_k=20 + top_p=0.95）：硬封底省算力，动态缩核护精度</text>
+<text x="40" y="140" font-size="15" fill="#1F2329" font-weight="bold">T=1.0 下超宽词表（248,320 维）单步概率质量分布结构</text>
+<rect x="40" y="152" width="672" height="36" rx="4" fill="#3370FF" stroke="#FFFFFF" stroke-width="2"/>
+<rect x="712" y="152" width="224" height="36" rx="4" fill="#34C724" stroke="#FFFFFF" stroke-width="2"/>
+<rect x="936" y="152" width="224" height="36" rx="4" fill="#FF8800" stroke="#FFFFFF" stroke-width="2"/>
+<line x1="376" y1="190" x2="376" y2="200" stroke="#82A7FC" stroke-width="1"/>
+<text x="304" y="214" font-size="13" fill="#245BDB">前 5 高置信核心词 60%</text>
+<line x1="824" y1="190" x2="824" y2="200" stroke="#8EE085" stroke-width="1"/>
+<text x="745" y="214" font-size="13" fill="#2EA121">第 6～20 合理分支词 20%</text>
+<line x1="1048" y1="190" x2="1048" y2="244" stroke="#FFBA6B" stroke-width="1"/>
+<text x="776" y="258" font-size="13" fill="#D46B08">其余 248,300 个长尾噪声词（均值极低，易造成采样崩溃） 20%</text>
+<rect x="40" y="308" width="335" height="100" rx="12" fill="#FFFFFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="56" y="338" font-size="16" fill="#1F2329" font-weight="bold">场景一：算术高确定步（如“7×8=”）</text>
+<text x="56" y="366" font-size="13" fill="#646A73">榜首词“56”单步概率高达 96.4%</text>
+<text x="56" y="388" font-size="13" fill="#646A73">若单用固定 Top-k=20 会混入 19 个错数</text>
+<rect x="420" y="308" width="360" height="100" rx="12" fill="#FFFFFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="436" y="338" font-size="16" fill="#1F2329" font-weight="bold">第一关：top_k = 20 硬封底</text>
+<text x="436" y="366" font-size="13" fill="#646A73">O(V) 选出前 20 词，秒砍 248,300 个废词</text>
+<text x="436" y="388" font-size="13" fill="#646A73">免去对 24.8 万维全量数组做昂贵排序</text>
+<rect x="825" y="308" width="335" height="100" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="841" y="338" font-size="16" fill="#1F2329" font-weight="bold">第二关：top_p = 0.95 自适应缩核</text>
+<text x="841" y="366" font-size="13" fill="#646A73">首词 96.4% ≥ 95%，右移掩码仅留 1 词</text>
+<text x="841" y="388" font-size="13" fill="#646A73">重归一后“56”占 100%，零算术手滑</text>
+<polyline points="379,358 414,358" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="404,352 414,358 404,364" fill="#8F959E"/>
+<polyline points="784,358 819,358" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="809,352 819,358 809,364" fill="#8F959E"/>
+<rect x="40" y="426" width="335" height="100" rx="12" fill="#FFFFFF" stroke="#8EE085" stroke-width="1"/>
+<text x="56" y="455" font-size="16" fill="#1F2329" font-weight="bold">场景二：思考分叉步（如”换个思路”）</text>
+<text x="56" y="483" font-size="13" fill="#646A73">分布较平坦：前几词合占多数质量</text>
+<text x="56" y="505" font-size="13" fill="#646A73">长尾 248,300 词合计占显著比例，易造成乱码隐患</text>
+<rect x="420" y="426" width="360" height="100" rx="12" fill="#FFFFFF" stroke="#8EE085" stroke-width="1"/>
+<text x="436" y="455" font-size="16" fill="#1F2329" font-weight="bold">第一关：top_k = 20 兜底防漏</text>
+<text x="436" y="483" font-size="13" fill="#646A73">先把长尾乱码池彻底置为 -inf 防泄露</text>
+<text x="436" y="505" font-size="13" fill="#646A73">极端均匀分布步也绝不放出超过 20 个词</text>
+<rect x="825" y="426" width="335" height="100" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="841" y="455" font-size="16" fill="#1F2329" font-weight="bold">第二关：top_p = 0.95 动态扩核</text>
+<text x="841" y="483" font-size="13" fill="#646A73">累加至第 6 词刚超 0.95，自动保留 6 词</text>
+<text x="841" y="505" font-size="13" fill="#646A73">重归一后兼顾流畅表达与多路径探索</text>
+<polyline points="379,475 414,475" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="404,469 414,475 404,481" fill="#8F959E"/>
+<polyline points="784,475 819,475" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="809,469 819,475 809,481" fill="#8F959E"/>
+<rect x="40" y="547" width="1120" height="49" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="56" y="576" font-size="15" fill="#1F2329">协同判据：右移掩码 (cum_probs - probs) ≥ top_p 保住首词不崩 NaN；top_k=20 管上限省算力，top_p=0.95 管自适应缩核。</text>
+<text x="40" y="636" font-size="12" fill="#646A73">来源：Holtzman et al. (2020) Nucleus Sampling；主流模型 248,320 词表解码管线实算</text>
+</svg>

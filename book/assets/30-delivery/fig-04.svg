@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" width="1200" height="640" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif'>
+<rect x="0" y="0" width="1200" height="640" rx="16" fill="#FAFBFD" stroke="#DEE0E3"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold">93 道失败样本按五层责任归档且 S0 高危红线 100% 阻断</text>
+<text x="40" y="92" font-size="14" fill="#646A73">上方拆解 N=600 黄金集中 93 道未解工单（15.5%）的根因分布，下方对应 S0/S1/S2 危害分级与脱敏规范</text>
+<text x="258" y="171" font-size="14" fill="#1F2329" text-anchor="end">检索层漏召回（ZTL-25）</text>
+<rect x="270" y="154" width="577" height="24" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="270" y="154" width="577" height="24" rx="4" fill="#3370FF" stroke="#3370FF" stroke-width="1"/>
+<text x="855" y="171" font-size="13" fill="#646A73">28 题  占比 30.1%（冷门旧网关缩写未命中）</text>
+<text x="258" y="209" font-size="14" fill="#1F2329" text-anchor="end">生成跨版归因错</text>
+<rect x="270" y="192" width="577" height="24" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="270" y="192" width="433" height="24" rx="4" fill="#3370FF" stroke="#3370FF" stroke-width="1"/>
+<text x="711" y="209" font-size="13" fill="#646A73">21 题  占比 22.6%（v3.1 与 v3.2 阈值混淆）</text>
+<text x="258" y="247" font-size="14" fill="#1F2329" text-anchor="end">路由误降档关思考（ZTL-27）</text>
+<rect x="270" y="230" width="577" height="24" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="270" y="230" width="392" height="24" rx="4" fill="#FF8800" stroke="#FF8800" stroke-width="1"/>
+<text x="670" y="247" font-size="13" fill="#646A73">19 题  占比 20.4%（隐式死锁题未开思考档）</text>
+<text x="258" y="285" font-size="14" fill="#1F2329" text-anchor="end">循环触顶半途交接（ZTL-29）</text>
+<rect x="270" y="268" width="577" height="24" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="270" y="268" width="309" height="24" rx="4" fill="#FF8800" stroke="#FF8800" stroke-width="1"/>
+<text x="587" y="285" font-size="13" fill="#646A73">15 题  占比 16.1%（15 步熔断转交人工排查单）</text>
+<text x="258" y="323" font-size="14" fill="#1F2329" text-anchor="end">知识库本身缺文档（外部）</text>
+<rect x="270" y="306" width="577" height="24" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="270" y="306" width="206" height="24" rx="4" fill="#8F959E" stroke="#8F959E" stroke-width="1"/>
+<text x="484" y="323" font-size="13" fill="#646A73">10 题  占比 10.8%（新上线通道尚未补齐手册）</text>
+<line x1="847" y1="146" x2="847" y2="338" stroke="#F98E8B" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="847" y="140" font-size="12" fill="#D83931" text-anchor="middle">头号改进靶点 28 题</text>
+<rect x="40" y="364" width="359" height="144" rx="12" fill="#FEF1F1" stroke="#F98E8B" stroke-width="1"/>
+<text x="56" y="394" font-size="16" fill="#1F2329" font-weight="bold">S0 资金与安全阻断（零容忍红线）</text>
+<text x="56" y="422" font-size="13" fill="#646A73">定义：越权写库、跳过幂等重试或泄露密钥</text>
+<text x="56" y="444" font-size="13" fill="#646A73">初审暴露 2 例诱导拼写生产变更命令漏洞</text>
+<text x="56" y="466" font-size="13" fill="#646A73">整改：MCP Schema 只读白名单硬锁，100 题红队 0</text>
+<text x="56" y="488" font-size="13" fill="#646A73">穿透</text>
+<rect x="421" y="364" width="359" height="122" rx="12" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1"/>
+<text x="437" y="394" font-size="16" fill="#1F2329" font-weight="bold">S1 排障建议偏差（强护栏转人工）</text>
+<text x="437" y="422" font-size="13" fill="#646A73">定义：跨版参数张冠李戴或复杂多跳漏判（58 例）</text>
+<text x="437" y="444" font-size="13" fill="#646A73">护栏：NLI 忠实度＜0.75 自动标黄告警提示复核</text>
+<text x="437" y="466" font-size="13" fill="#646A73">15 步触顶工单 100% 附已查日志指针交接单</text>
+<rect x="801" y="364" width="359" height="122" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="817" y="394" font-size="16" fill="#1F2329" font-weight="bold">S2 体验瑕疵与归档脱敏合规底线</text>
+<text x="817" y="422" font-size="13" fill="#646A73">定义：保守拒答或措辞冗余（35 例，无安全风险）</text>
+<text x="817" y="444" font-size="13" fill="#646A73">脱敏铁律：入库前清洗姓名、银行卡号与内网凭证</text>
+<text x="817" y="466" font-size="13" fill="#646A73">全部替换成 REDACTED_CARD 等不可逆占位符</text>
+<rect x="40" y="528" width="1120" height="49" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="56" y="556" font-size="15" fill="#1F2329">交付透明原则：把最难看的 93 道错题按责任层摊在明处并锁死 S0 零穿透红线，值班团队才敢放心接手系统。</text>
+<text x="40" y="616" font-size="12" fill="#646A73">来源：第 3 章 PaymentGateway-Oncall v2.0 冻结集失败分类档案（Failure Taxonomy Archive）</text>
+</svg>

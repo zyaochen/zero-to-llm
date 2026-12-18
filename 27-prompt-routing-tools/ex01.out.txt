@@ -1,3 +1,4 @@
-1.门控解码输出: <think>排查ERR-5042</think>{"action":"set_retry","timeout_ms":-200}
-2.二段值域核验: VALUE_ERR: timeout_ms=-200 越出 [100, 5000] 毫秒安全窗口
-3.解码步数: 9 | 思考段闭合: True | 终态: DONE
+[异常值轨迹(-200)] 输出: <think>排查ERR-5042需调重试</think>{"action":"set_retry","target":{"service":"pay-gw","region":"cn-sh"},"timeout_ms":-200}
+  二段值域核验: VALUE_ERR: timeout_ms=-200 越出 [100, 5000] 毫秒安全窗口 | 闭合:True | 栈深:3 | 平均放行:2.3/37词 | 掩码拦截:['```json->{', 'drop_all->set_']
+[合法值轨迹(800)] 输出: <think>排查ERR-5042需调重试</think>{"action":"set_retry","target":{"service":"pay-gw","region":"cn-sh"},"timeout_ms":800}
+  二段值域核验: VALID_OK | 闭合:True | 栈深:3 | 平均放行:2.1/37词 | 掩码拦截:['```json->{', 'drop_all->set_']

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="1200" height="600" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif'>
+<rect x="0" y="0" width="1200" height="600" rx="16" fill="#FAFBFD" stroke="#DEE0E3"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold">候选池命中不等于选对：共性认知陷阱下越投票越错</text>
+<text x="40" y="92" font-size="14" fill="#646A73">固定真解单次概率 25%，对比“错解离散各 5%”与“高频共性错解占 45%”随采样路数 k 扩大的覆盖分与投票交付分</text>
+<rect x="205" y="123" width="14" height="14" rx="3" fill="#3370FF" stroke="#3370FF" stroke-width="1"/>
+<text x="225" y="134" font-size="13" fill="#646A73">Oracle 覆盖上限 Pass@k（有标答裁判）</text>
+<rect x="498" y="123" width="14" height="14" rx="3" fill="#34C724" stroke="#34C724" stroke-width="1"/>
+<text x="518" y="134" font-size="13" fill="#646A73">分布甲 Maj@k（15种错解各占5%，正解聚焦）</text>
+<rect x="812" y="123" width="14" height="14" rx="3" fill="#FF8800" stroke="#FF8800" stroke-width="1"/>
+<text x="832" y="134" font-size="13" fill="#646A73">分布乙 Maj@k（高频共性错解占45%，真解25%）</text>
+<text x="193" y="199" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">采样 k = 1 路</text>
+<rect x="205" y="158" width="898" height="20" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="205" y="158" width="224" height="20" rx="4" fill="#3370FF" stroke="#3370FF" stroke-width="1"/>
+<text x="437" y="173" font-size="13" fill="#646A73">25.0%</text>
+<rect x="205" y="184" width="898" height="20" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="205" y="184" width="224" height="20" rx="4" fill="#34C724" stroke="#34C724" stroke-width="1"/>
+<text x="437" y="199" font-size="13" fill="#646A73">25.0%</text>
+<rect x="205" y="210" width="898" height="20" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="205" y="210" width="224" height="20" rx="4" fill="#FF8800" stroke="#FF8800" stroke-width="1"/>
+<text x="437" y="225" font-size="13" fill="#646A73">25.0%</text>
+<text x="193" y="291" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">采样 k = 16 路</text>
+<rect x="205" y="250" width="898" height="20" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="205" y="250" width="889" height="20" rx="4" fill="#3370FF" stroke="#3370FF" stroke-width="1"/>
+<text x="1102" y="265" font-size="13" fill="#646A73">99.0%</text>
+<rect x="205" y="276" width="898" height="20" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="205" y="276" width="644" height="20" rx="4" fill="#34C724" stroke="#34C724" stroke-width="1"/>
+<text x="857" y="291" font-size="13" fill="#646A73">71.7%</text>
+<rect x="205" y="302" width="898" height="20" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="205" y="302" width="147" height="20" rx="4" fill="#FF8800" stroke="#FF8800" stroke-width="1"/>
+<text x="360" y="317" font-size="13" fill="#646A73">16.4%</text>
+<text x="193" y="383" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">采样 k = 64 路</text>
+<rect x="205" y="342" width="898" height="20" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="205" y="342" width="898" height="20" rx="4" fill="#3370FF" stroke="#3370FF" stroke-width="1"/>
+<text x="1111" y="357" font-size="13" fill="#646A73">100.0%</text>
+<rect x="205" y="368" width="898" height="20" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="205" y="368" width="891" height="20" rx="4" fill="#34C724" stroke="#34C724" stroke-width="1"/>
+<text x="1104" y="383" font-size="13" fill="#646A73">99.2%</text>
+<rect x="205" y="394" width="898" height="20" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="205" y="394" width="23" height="20" rx="4" fill="#FF8800" stroke="#FF8800" stroke-width="1"/>
+<text x="236" y="409" font-size="13" fill="#646A73">2.6%</text>
+<rect x="40" y="438" width="548" height="100" rx="12" fill="#FFFFFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="56" y="468" font-size="16" fill="#1F2329" font-weight="bold">评测铁律：小样本直抽方差超 40%，必用连乘无偏式</text>
+<text x="56" y="496" font-size="13" fill="#646A73">p=0.25 直抽 n=5 估 Pass@5 标准差高达 0.4280，榜单随种子乱跳</text>
+<text x="56" y="518" font-size="13" fill="#646A73">池化采 n=64 代入 1 - C(n-c,k)/C(n,k) 标准差骤降至 0.0847</text>
+<rect x="612" y="438" width="548" height="100" rx="12" fill="#FFFFFF" stroke="#FFBA6B" stroke-width="1"/>
+<text x="628" y="468" font-size="16" fill="#1F2329" font-weight="bold">上线铁律：无标答时唯有外部验证器能跨越选择鸿沟</text>
+<text x="628" y="496" font-size="13" fill="#646A73">混合题库常出现 Pass@16=85% 而盲投 Maj@16 跌回 58% 的断崖</text>
+<text x="628" y="518" font-size="13" fill="#646A73">代码挂载第 17 章沙箱单测过滤错解，数理引入 PRM 重排方可兜底</text>
+<text x="40" y="576" font-size="12" fill="#646A73">来源：Chen et al. Codex (2021)、Wang et al. (2023) 与本篇第 2 章 50,000 次蒙特卡洛对账脚本实测输出</text>
+</svg>

@@ -18,7 +18,7 @@
 - <b>线上无即时人工真值时靠五大代理指标秒级吹哨，回滚须原子切换四元耦合包。</b>发布须历经离线门禁、影子旁路与跨过 `299` 单门槛的分级灰度。线上实时盯紧尾延迟、工具报错、检索空集率、忠实度与点踩率。遇异常同步切回热备蓝池与旧只读索引别名，87 秒即可恢复服务[[9]](https://sre.google/workbook/canarying-releases/)[[10]](https://sre.google/workbook/alerting-on-slos/)[[11]](https://dora.dev/research/)。
 - <b>七层三十篇终归四把算盘与六步闭环，底层物理与数学标尺穿透一切架构更迭。</b>从 `Qwen3.8-27B` 混合注意力到 `DeepSeek-V4.1-Flash` 跨层压缩与 `Kimi K3` 深度注意力残差，上层代号不断刷新。握紧效果、显存、时延、成本四笔账，任何故障都能快速定位根因[[6]](https://huggingface.co/Qwen/Qwen3.8-27B/blob/main/config.json)[[12]](https://arxiv.org/abs/2606.19348)[[13]](https://arxiv.org/abs/2607.24653)。
 
-![从初审四无打回到三分钟原子回滚的五章收官路线](assets/30-delivery/fig-01.png)
+![从初审四无打回到三分钟原子回滚的五章收官路线](assets/30-delivery/fig-01.svg)
 
 <b>📎 与系列其他文档的分工</b>：四笔账全局口径见 [ZTL-00｜总览｜算清四个数：效果、显存、时延与成本](./README.md)，标准误与算力显存上限见 [ZTL-02｜数学｜条件概率、softmax 与采样](./02-softmax-sampling.md) 与 [ZTL-06｜数学｜一张纸算清算力、显存与缩放](./06-compute-memory-scaling.md)，分词控制符与思考预算见 [ZTL-07｜模型｜亲手实现分词](./07-tokenizer.md)、[ZTL-14｜后训练｜只对该学的回答算损失](./14-sft-loss-mask.md) 与 [ZTL-18｜后训练｜多想一会儿是否值得](./18-test-time-compute.md)。
 
@@ -53,7 +53,7 @@
 | **④ 推理引擎配置锁** | 基础操作系统容器镜像 Tag | `vLLM V1 / SGLang` 镜像 `@sha256`、分块预填预算（`4096`），及 `Qwen3.8` 双态池配比（`64 KiB/tok` KV 池 + 每槽 `144 MiB` GDN 状态池，呼应第 19～24 篇）[[17]](https://arxiv.org/abs/2309.06180) |
 | **⑤ 黄金评测快照锁** | 单元测试断言脚本 | 冻结 `600` 题集 `payment_oncall_600.jsonl` 字节哈希、双向消偏裁判提示词哈希与评分器版本（呼应 [ZTL-28｜工程｜先写评测再改系统](./28-eval.md)） |
 
-![五元组版本锁单把四类隐性状态漂移收束为唯一制品指纹](assets/30-delivery/fig-02.png)
+![五元组版本锁单把四类隐性状态漂移收束为唯一制品指纹](assets/30-delivery/fig-02.svg)
 
 清单将五元组摘要向量递归按字典序排键，剥离空白后求取总发布指纹[[2]](https://slsa.dev/spec/v1.0/)：
 
@@ -89,7 +89,9 @@ def canonical_digest(locks: dict) -> str:
     raw = json.dumps(locks, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
     return hashlib.sha256(raw.encode("utf-8")).hexdigest()[:16]
 
-def verify_reproducibility(manifest: dict, run_report: dict) -> tuple[bool, str, list[str]]:
+def verify_reproducibility(
+    manifest: dict, run_report: dict, greedy_min: float = 0.995, z_crit: float = 1.96
+) -> tuple[bool, str, list[str]]:
     errs = []
     locks = manifest.get("locks", {})
     for key in REQUIRED_TUPLES:
@@ -97,16 +99,16 @@ def verify_reproducibility(manifest: dict, run_report: dict) -> tuple[bool, str,
             errs.append(f"MISSING:{key}")
     n = run_report["n_total"]
     if run_report["temperature"] == 0.0:
-        if run_report["exact_match_cnt"] / n < 0.995:
-            errs.append(f"GREEDY_DRIFT:{run_report['exact_match_cnt']}/{n}<99.5%")
+        if run_report["exact_match_cnt"] / n < greedy_min:
+            errs.append(f"GREEDY_DRIFT:{run_report['exact_match_cnt']}/{n}<{greedy_min:.1%}")
     else:
         if run_report.get("seed") is None:
             errs.append("MISSING_SEED_FOR_SAMPLING")
         n10, n01 = run_report["win_repro"], run_report["loss_repro"]
         se_pair = math.sqrt(max(n10 + n01, 1)) / n
         diff = abs(n10 - n01) / n
-        if diff > 1.96 * se_pair:
-            errs.append(f"SAMPLING_DRIFT:{diff:.4f}>{1.96*se_pair:.4f}")
+        if diff > z_crit * se_pair:
+            errs.append(f"SAMPLING_DRIFT:{diff:.4f}>{z_crit * se_pair:.4f}")
     return (len(errs) == 0), canonical_digest(locks), errs
 
 rc1_manifest = {"locks": {
@@ -184,7 +186,7 @@ M_{\mathrm{pool}} = 64 \times 0.0755 + \frac{64 \times 16384 \times 32768}{10^9}
 
 面对 `8%` 跨仓超长疑难工单（`120K～400K` 词元），路由器将其转发至云端 DeepSeek-V4 或 `Kimi K3`，并复用 1 折前缀缓存[[12]](https://arxiv.org/abs/2606.19348)[[13]](https://arxiv.org/abs/2607.24653)。这既防止巨型预填充阻塞本地尾延迟，又把全局均摊成本稳控在 `$0.018/单`。
 
-![四笔账证据卡严分纸面理论虚报与 35 QPS 满载实测水位](assets/30-delivery/fig-03.png)
+![四笔账证据卡严分纸面理论虚报与 35 QPS 满载实测水位](assets/30-delivery/fig-03.svg)
 
 不少工程师担心写下“未实测”会被质疑偷懒，真实生产评审的逻辑恰恰相反。SRE 很清楚预发只有单机双卡配额，不会苛求在两张卡上测出双十一 `120 QPS` 的表现。真正导致拒签的，是用纸面外推掩盖未知盲区、把隐患留给夜班团队的侥幸心理[[4]](https://arxiv.org/abs/1810.03993)[[10]](https://sre.google/workbook/alerting-on-slos/)。
 
@@ -225,7 +227,7 @@ M_{\mathrm{pool}} = 64 \times 0.0755 + \frac{64 \times 16384 \times 32768}{10^9}
 - <b>循环触顶半途交接（`15` 题，占 `16.1%`，回溯 [ZTL-29｜工程｜Agent 的循环、记忆、权限与成本](./29-agent.md)）。</b>复合慢查询探查满 `15` 步上限仍未收敛。状态机清空工具强制输出半成品线索交接单，保住了前 14 步已查事实。
 - <b>知识库本身缺文档（`10` 题，占 `10.8%`，外部盲区）。</b>涉及刚投产的跨境新通道，运维手册尚未归档入库。系统在精排阈值处清空候选并诚实拒答。
 
-![93 道失败样本按五层责任归档且 S0 高危红线 100% 阻断](assets/30-delivery/fig-04.png)
+![93 道失败样本按五层责任归档且 S0 高危红线 100% 阻断](assets/30-delivery/fig-04.svg)
 
 观察上方五责分桶图即可抓住下一轮迭代的最大杠杆点。前三大工程桶（检索漏召回 `30.1%`、跨版归因错 `22.6%` 与路由误降档 `20.4%`）合计占去全部错题的 <b>`73.1%`（`68 / 93`）</b>。这三类问题无一需要重训百亿基座权重：只需补一张内部缩写同义词表、给旧版切片加时间衰减权重、给路由器补两条冲突特征，就能低成本吃掉七成历史错题。
 
@@ -291,7 +293,7 @@ N_{\min} = \left\lceil \frac{\ln(1 - \gamma)}{\ln(1 - p_{\mathrm{defect}})} \rig
 
 吹响告警只是上半场，三分钟内无损恢复才是关键。初审 `rc1` 被打回的第四处硬伤正是局部回滚：`v2.0` 将编码器升级为 `bge-m3-v1.2` 并原地覆盖了唯一线上向量表，回滚脚本却只把提示词和推理镜像退回 `v1.9`。演练一触发，旧编码器查询向量与新文档向量空间正交失配，检索立刻沦为随机噪声。
 
-![无真值代理告警加四元原子指针在 87 秒内无损回滚故障](assets/30-delivery/fig-05.png)
+![无真值代理告警加四元原子指针在 87 秒内无损回滚故障](assets/30-delivery/fig-05.svg)
 
 大模型运行态是强耦合契约，绝不可局部拼凑。终审架构确立了**四元耦合状态原子回滚**规范，将四个绑定组件封装为不可拆分的发布包指针[[9]](https://sre.google/workbook/canarying-releases/)[[14]](https://12factor.net/)：
 
@@ -330,7 +332,9 @@ INDEX_EMBED = {"kb_pay_v19": "bge-m3-v1.1", "kb_pay_v20": "bge-m3-v1.2"}
 def min_canary_n(conf: float = 0.95, p_def: float = 0.01) -> int:
     return math.ceil(math.log(1.0 - conf) / math.log(1.0 - p_def))
 
-def canary_guard_and_rollback(active_ptr: str, base: dict, obs: dict) -> tuple[str, str, list[str]]:
+def canary_guard_and_rollback(
+    active_ptr: str, base: dict, obs: dict, rollback_ptr: str = "bundle_v19"
+) -> tuple[str, str, list[str]]:
     alerts = []
     if obs["ttft_p99_ms"] > 800 or obs["tpot_p99_ms"] > 25.0:
         alerts.append(f"LATENCY_BREACH:{obs['ttft_p99_ms']}ms/{obs['tpot_p99_ms']}ms")
@@ -345,10 +349,11 @@ def canary_guard_and_rollback(active_ptr: str, base: dict, obs: dict) -> tuple[s
     if n2 >= 100 and abs(z_empty) > 3.0:
         alerts.append(f"EMPTY_RATE_SPIKE:z={z_empty:.2f}({p2:.1%})")
     if alerts:
-        rb_ptr = "bundle_v19"
-        bd = BUNDLES[rb_ptr]
+        bd = BUNDLES[rollback_ptr]
         assert INDEX_EMBED[bd["index"]] == bd["embed"], "COUPLED_INDEX_MISMATCH"
-        return "ATOMIC_ROLLBACK", rb_ptr, alerts
+        return "ATOMIC_ROLLBACK", rollback_ptr, alerts
+    bd = BUNDLES[active_ptr]
+    assert INDEX_EMBED[bd["index"]] == bd["embed"], "COUPLED_INDEX_MISMATCH"
     n_req = min_canary_n(0.95, 0.01)
     if n2 < n_req:
         return f"HOLD({n2}/{n_req})", active_ptr, []
@@ -397,7 +402,7 @@ for name, w in windows:
 
 上线只是运维起点。每次异动都会开启新一轮六步闭环：先做立目标、算上限与测实际，再走完找瓶颈、做取舍与留证据。日后遇到哪笔账告警，对照下图与下表即可快速回查对应篇章：
 
-![全系列七层三十篇能力终归四笔可验工程账与六步闭环](assets/30-delivery/fig-06.png)
+![全系列七层三十篇能力终归四笔可验工程账与六步闭环](assets/30-delivery/fig-06.svg)
 
 | **七层知识坐标** | **回查篇号** | **研发或线上典型故障现象** | **第一性定位公式与工程根治武器** |
 |---|---|---|---|

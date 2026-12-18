@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 530" width="1200" height="530" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif'>
+<rect x="0" y="0" width="1200" height="530" rx="16" fill="#FAFBFD" stroke="#DEE0E3"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold">低频未满一圈越界引爆注意力熵，ABF 抬基频与 YaRN 分频斜坡双路破局</text>
+<text x="40" y="92" font-size="14" fill="#646A73">上方展示 Qwen3-32B 在 32K 窗内高频至低频的保留权重 γ_j，下方对比 ABF 续训与 YaRN 免训双锤</text>
+<text x="40" y="140" font-size="15" fill="#1F2329" font-weight="bold">YaRN 斜坡保留权重 γ_j（r＞32 保原频 γ=100%，r＜1 全线性内插 γ=0%，中间平滑斜坡）</text>
+<text x="203" y="180" font-size="14" fill="#1F2329" text-anchor="end">高频秒针 j=0..23</text>
+<rect x="215" y="162" width="540" height="26" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="215" y="162" width="540" height="26" rx="4" fill="#3370FF" stroke="#3370FF" stroke-width="1"/>
+<text x="763" y="180" font-size="13" fill="#646A73">100%  r ≥ 36.4圈｜100% 保持原频，护住局部语法精度</text>
+<text x="203" y="220" font-size="14" fill="#1F2329" text-anchor="end">斜坡高段 j=26</text>
+<rect x="215" y="202" width="540" height="26" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="215" y="202" width="313" height="26" rx="4" fill="#34C724" stroke="#34C724" stroke-width="1"/>
+<text x="536" y="220" font-size="13" fill="#646A73">58%  r ≈ 19.0圈｜58% 原频 + 42% 内插平滑过渡</text>
+<text x="203" y="260" font-size="14" fill="#1F2329" text-anchor="end">斜坡低段 j=34</text>
+<rect x="215" y="242" width="540" height="26" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="215" y="242" width="43" height="26" rx="4" fill="#34C724" stroke="#34C724" stroke-width="1"/>
+<text x="266" y="260" font-size="13" fill="#646A73">8%  r ≈ 3.4圈｜8% 原频 + 92% 内插压住转角</text>
+<text x="203" y="300" font-size="14" fill="#1F2329" text-anchor="end">低频时针 j=40..63</text>
+<rect x="215" y="282" width="540" height="26" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="215" y="282" width="4" height="26" rx="4" fill="#F54A45" stroke="#F54A45" stroke-width="1"/>
+<text x="227" y="300" font-size="13" fill="#646A73">0%  r ＜ 1.0圈（波长＞35K）｜100% 按 1/s 线性内插防越界</text>
+<line x1="755" y1="154" x2="755" y2="316" stroke="#F98E8B" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="755" y="148" font-size="12" fill="#D83931" text-anchor="middle">原频无损线 γ=100%</text>
+<rect x="40" y="344" width="548" height="122" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="56" y="374" font-size="16" fill="#1F2329" font-weight="bold">解法一：预训练/续训期基频跃迁 ABF（治本托底）</text>
+<text x="56" y="402" font-size="13" fill="#646A73">旧基频 base=10,000 最慢波长仅约 47K～54K，长窗易整圈混叠</text>
+<text x="56" y="424" font-size="13" fill="#646A73">Qwen3 升至 10^6；Qwen3.8-27B 直拉 rope_theta=10,000,000</text>
+<text x="56" y="446" font-size="13" fill="#646A73">最慢平面波长拓至 3,797 万词元，原生稳托 262,144 上下文</text>
+<rect x="612" y="344" width="548" height="122" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="628" y="374" font-size="16" fill="#1F2329" font-weight="bold">解法二：YaRN 分频斜坡 + 温度补偿（免重训扩至 1M）</text>
+<text x="628" y="402" font-size="13" fill="#646A73">温度锐化补偿：√(1/t) = 0.1·ln(s) + 1 预乘入 cos/sin 表免改内核</text>
+<text x="628" y="424" font-size="13" fill="#646A73">DeepSeek-V4 实装：orig=65536, factor=16, β_fast=32, β_slow=1</text>
+<text x="628" y="446" font-size="13" fill="#646A73">幅度放大 1.2773 倍（打分 ×1.6314），从 64K 直扩 1,048,576 窗口</text>
+<text x="40" y="506" font-size="12" fill="#646A73">来源：Xiong et al. ABF (arXiv:2309.16039)；Peng et al. YaRN (arXiv:2309.00071)；DeepSeek-V4 config.json</text>
+</svg>

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 590" width="1200" height="590" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif'>
+<rect x="0" y="0" width="1200" height="590" rx="16" fill="#FAFBFD" stroke="#DEE0E3"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold">四根缰绳驯服自主排障循环，单次解决成本直降九成</text>
+<text x="40" y="92" font-size="14" fill="#646A73">上方为 Oncall-Agent 从 v0（$1.85 / 48s / 解决率 52%）到 v2（$0.14 / 11.5s / 84.5%）破案主线；下方为三大原生架构锚点</text>
+<rect x="40" y="138" width="262" height="100" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<circle cx="69" cy="162" r="13" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1.5"/>
+<text x="69" y="167" font-size="13" fill="#245BDB" font-weight="bold" text-anchor="middle">1</text>
+<text x="88" y="168" font-size="16" fill="#1F2329" font-weight="bold">第 1 章 楚河汉界</text>
+<text x="56" y="196" font-size="13" fill="#646A73">80% 已知路径归 Workflow；20% 未</text>
+<text x="56" y="218" font-size="13" fill="#646A73">知排障进受控循环</text>
+<polyline points="308,188 320,188" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="310,182 320,188 310,194" fill="#8F959E"/>
+<rect x="326" y="138" width="262" height="100" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<circle cx="355" cy="162" r="13" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1.5"/>
+<text x="355" y="167" font-size="13" fill="#245BDB" font-weight="bold" text-anchor="middle">2</text>
+<text x="374" y="168" font-size="16" fill="#1F2329" font-weight="bold">第 2 章 三级熔断</text>
+<text x="342" y="196" font-size="13" fill="#646A73">T_max=10 + 规范化指纹判重 + 半途</text>
+<text x="342" y="218" font-size="13" fill="#646A73">结构化交接单</text>
+<polyline points="594,188 606,188" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="596,182 606,188 596,194" fill="#8F959E"/>
+<rect x="612" y="138" width="262" height="100" rx="12" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1"/>
+<circle cx="641" cy="162" r="13" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1.5"/>
+<text x="641" y="167" font-size="13" fill="#D46B08" font-weight="bold" text-anchor="middle">3</text>
+<text x="660" y="168" font-size="16" fill="#1F2329" font-weight="bold">第 3 章 护住缓存</text>
+<text x="628" y="196" font-size="13" fill="#646A73">禁 pop(1) 左移；超 800 词落盘 +</text>
+<text x="628" y="218" font-size="13" fill="#646A73">75% 折叠保 91.4% 命中</text>
+<polyline points="880,188 892,188" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="882,182 892,188 882,194" fill="#8F959E"/>
+<rect x="898" y="138" width="262" height="100" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<circle cx="927" cy="162" r="13" fill="#E4FAE1" stroke="#8EE085" stroke-width="1.5"/>
+<text x="927" y="167" font-size="13" fill="#2EA121" font-weight="bold" text-anchor="middle">4</text>
+<text x="946" y="168" font-size="16" fill="#1F2329" font-weight="bold">第 4-5 章 沙箱算账</text>
+<text x="914" y="196" font-size="13" fill="#646A73">只读容器隔离子轨迹；按含兜底单次解</text>
+<text x="914" y="218" font-size="13" fill="#646A73">决成本交账</text>
+<text x="40" y="272" font-size="15" fill="#1F2329" font-weight="bold">2026 三大 Agent 原生代表架构锚点（状态显存、长程工具轨迹与前缀缓存折扣）</text>
+<rect x="40" y="290" width="357" height="144" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="56" y="319" font-size="16" fill="#1F2329" font-weight="bold">Qwen3.8-27B：单卡交错思考主力</text>
+<text x="56" y="347" font-size="13" fill="#646A73">48 层 GDN 定长态 + 16 层 Gated GQA</text>
+<text x="56" y="369" font-size="13" fill="#646A73">全局层 KV 仅 64 KiB/tok</text>
+<text x="56" y="391" font-size="13" fill="#646A73">开启 preserve_thinking 保留活跃子目标思考链</text>
+<text x="56" y="413" font-size="13" fill="#646A73">承担 v2 高频只读探查步与子 Agent 并发排障</text>
+<rect x="421" y="290" width="357" height="166" rx="12" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1"/>
+<text x="437" y="319" font-size="16" fill="#1F2329" font-weight="bold">Kimi K3：2.8T 长程规划旗舰</text>
+<text x="437" y="347" font-size="13" fill="#646A73">KDA 定长态 + Gated MLA 混合堆叠</text>
+<text x="437" y="369" font-size="13" fill="#646A73">全局增量仅 27 KiB/tok + Block AttnRes 深网</text>
+<text x="437" y="391" font-size="13" fill="#646A73">路由</text>
+<text x="437" y="413" font-size="13" fill="#646A73">支持百步级多工具轨迹规划与 1M 上下文</text>
+<text x="437" y="435" font-size="13" fill="#646A73">承担 v2 跨服务根因假设规划与多源冲突裁决</text>
+<rect x="803" y="290" width="357" height="144" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="819" y="319" font-size="16" fill="#1F2329" font-weight="bold">DeepSeek-V4：百万窗缓存优化底座</text>
+<text x="819" y="347" font-size="13" fill="#646A73">支持长上下文与 CSA/HCA 序列块压缩策略</text>
+<text x="819" y="369" font-size="13" fill="#646A73">高效的 KV 缓存设计与跨层共享机制</text>
+<text x="819" y="391" font-size="13" fill="#646A73">严守只追加前缀才能保住缓存命中</text>
+<text x="819" y="413" font-size="13" fill="#646A73">命中词元按 1~2 折计费，砍掉二次方重算税</text>
+<rect x="40" y="477" width="1120" height="49" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="56" y="506" font-size="15" fill="#1F2329">一案到底主线：Oncall-Agent v0 因滥上循环、同参撞墙 25 轮与 pop(1) 砸穿缓存致单轨 $1.85；四章施治后 v2 降至 $0.14 且解决率达 84.5%。</text>
+<text x="40" y="566" font-size="12" fill="#646A73">来源：Anthropic Building Effective Agents (2024)；12-Factor Agents (2025)；Qwen3.8 / Kimi K3 / DeepSeek-V4 技术报告</text>
+</svg>

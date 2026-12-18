@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 670" width="1200" height="670" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif'>
+<rect x="0" y="0" width="1200" height="670" rx="16" fill="#FAFBFD" stroke="#DEE0E3"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold">消去 91% 共模一致题方差后配对检验标准误直降近六成</text>
+<text x="40" y="92" font-size="14" fill="#646A73">N=600 同题对比方差拆账：546 道同对同错题差值恒为 0，统计不确定性仅由 54 道一胜一负分歧题决定</text>
+<text x="40" y="140" font-size="15" fill="#1F2329" font-weight="bold">600 道冻结题同题逐项作差 d_i = s_B(x_i) - s_A(x_i) 分布构成</text>
+<rect x="40" y="152" width="847" height="38" rx="4" fill="#8F959E" stroke="#FFFFFF" stroke-width="2"/>
+<rect x="887" y="152" width="172" height="38" rx="4" fill="#8F959E" stroke="#FFFFFF" stroke-width="2"/>
+<rect x="1059" y="152" width="73" height="38" rx="4" fill="#34C724" stroke="#FFFFFF" stroke-width="2"/>
+<rect x="1132" y="152" width="28" height="38" rx="4" fill="#FF8800" stroke="#FFFFFF" stroke-width="2"/>
+<line x1="464" y1="192" x2="464" y2="202" stroke="#DEE0E3" stroke-width="1"/>
+<text x="345" y="216" font-size="13" fill="#646A73">两版共同答对 n11=454 题（d=0） 454</text>
+<text x="345" y="234" font-size="12" fill="#646A73">76%</text>
+<line x1="973" y1="192" x2="973" y2="202" stroke="#DEE0E3" stroke-width="1"/>
+<text x="862" y="216" font-size="13" fill="#646A73">两版共同答错 n00=92 题（d=0） 92</text>
+<text x="862" y="234" font-size="12" fill="#646A73">15%</text>
+<line x1="1096" y1="192" x2="1096" y2="246" stroke="#8EE085" stroke-width="1"/>
+<text x="954" y="260" font-size="13" fill="#2EA121">B 新修好 n01=39 题（d=+1） 39</text>
+<text x="954" y="278" font-size="12" fill="#646A73">6%</text>
+<line x1="1146" y1="192" x2="1146" y2="290" stroke="#FFBA6B" stroke-width="1"/>
+<text x="954" y="304" font-size="13" fill="#D46B08">B 新改坏 n10=15 题（d=-1） 15</text>
+<text x="954" y="322" font-size="12" fill="#646A73">2%</text>
+<rect x="40" y="354" width="546" height="188" rx="12" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1"/>
+<text x="56" y="384" font-size="16" fill="#1F2329" font-weight="bold">反面误区：套用两独立样本公式（方差虚胖）</text>
+<text x="56" y="412" font-size="13" fill="#646A73">误把同题测试当成两批独立抽样（强令 Cov=0）</text>
+<text x="56" y="434" font-size="13" fill="#646A73">题库自身的难易落差全被错算进版本比较噪声</text>
+<text x="56" y="456" font-size="13" fill="#646A73">在 p_A=78.2%、p_B=82.2% 下：SE_ind = 2.30pt</text>
+<text x="56" y="478" font-size="13" fill="#646A73">检验统计量 z = 4.0 / 2.30 = 1.74 ＜ 1.96（p=0.082）</text>
+<text x="56" y="500" font-size="13" fill="#646A73">95% CI 跨过零点，真提升被冤枉漏检</text>
+<text x="56" y="522" font-size="13" fill="#646A73">若靠独立检验稳抓 +4.0pt，题库须扩至 2,100 题以上</text>
+<rect x="614" y="354" width="546" height="188" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="630" y="384" font-size="16" fill="#1F2329" font-weight="bold">工程正解：同题配对 McNemar 与 Bootstrap</text>
+<text x="630" y="412" font-size="13" fill="#646A73">按 question_id 对齐作差：546 道一致题方差精确归零</text>
+<text x="630" y="434" font-size="13" fill="#646A73">仅 54 道分歧题贡献方差：SE_paired 骤降至 1.21pt</text>
+<text x="630" y="456" font-size="13" fill="#646A73">McNemar 统计量 z = 24 / sqrt(54) = 3.27（精确 p=0.0015）</text>
+<text x="630" y="478" font-size="13" fill="#646A73">配对 Bootstrap 95% CI 收紧至 (1.67, 6.50)pt</text>
+<text x="630" y="500" font-size="13" fill="#646A73">同等检出把握度下直接省去 72% 标注与评测调用费</text>
+<text x="630" y="522" font-size="13" fill="#646A73">Qwen3.8-27B 开 T=1.0 思考档时叠加 avg@4 再砍解码噪声</text>
+<rect x="40" y="562" width="1120" height="49" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="56" y="590" font-size="15" fill="#1F2329">提效秘诀：看板必须按题号落盘逐题得分明细；重抽样时用同一组随机下标同步切取 A 与 B，零额外算力即可倍增统计分辨力。</text>
+<text x="40" y="646" font-size="12" fill="#646A73">来源：Dietterich (McNemar, 1998)、Koehn (Paired Bootstrap, 2004) 与 Miller (arXiv:2411.00640, 2024)</text>
+</svg>

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 580" width="1200" height="580" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif'>
+<rect x="0" y="0" width="1200" height="580" rx="16" fill="#FAFBFD" stroke="#DEE0E3"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold">联读四条实时遥测曲线，一眼识破脏数据尖刺、调度乌龙与算力空转</text>
+<text x="40" y="92" font-size="14" fill="#646A73">主循环每隔固定步数异步上报以下四项核心指标；橙色行预警数值与脏块风险，绿色行把守硬件真 MFU</text>
+<rect x="40" y="144" width="1120" height="41" rx="0" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="52" y="169" font-size="13" fill="#1F2329" font-weight="bold">监控屏幕四条曲线</text>
+<text x="247" y="169" font-size="13" fill="#1F2329" font-weight="bold">健康涨分波形</text>
+<text x="532" y="169" font-size="13" fill="#1F2329" font-weight="bold">典型病态信号</text>
+<text x="837" y="169" font-size="13" fill="#1F2329" font-weight="bold">第一现场根因定位与止损剧本</text>
+<rect x="40" y="185" width="1120" height="58" rx="0" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1"/>
+<text x="52" y="208" font-size="13" fill="#1F2329" font-weight="bold">1. Train / Val BPB（每</text>
+<text x="52" y="229" font-size="13" fill="#1F2329" font-weight="bold">字节比特数）</text>
+<text x="247" y="208" font-size="13" fill="#1F2329">对数词数轴上呈幂律平滑下行；WSD 退火段</text>
+<text x="247" y="229" font-size="13" fill="#1F2329">斜率二次变陡并同步压低验证集 BPB</text>
+<text x="532" y="208" font-size="13" fill="#1F2329">单步跳高十倍乃至 NaN；或 Train 续降但</text>
+<text x="532" y="229" font-size="13" fill="#1F2329">Val BPB 停滞反翘</text>
+<text x="837" y="208" font-size="13" fill="#1F2329">跳高查对应步脏分片；反翘查小语料重播超 4 轮或近</text>
+<text x="837" y="229" font-size="13" fill="#1F2329">似去重漏跑；跨词表必看 BPB</text>
+<rect x="40" y="243" width="1120" height="58" rx="0" fill="#FFF5EB" stroke="#DEE0E3" stroke-width="1"/>
+<text x="52" y="266" font-size="13" fill="#1F2329" font-weight="bold">2. 裁剪前 Grad Norm（地</text>
+<text x="52" y="287" font-size="13" fill="#1F2329" font-weight="bold">震仪）</text>
+<text x="247" y="266" font-size="13" fill="#1F2329">预热后贴在 0.3～1.5 窄带平稳呼吸，极少</text>
+<text x="247" y="287" font-size="13" fill="#1F2329">连续触碰 1.0 裁剪红线</text>
+<text x="532" y="266" font-size="13" fill="#1F2329">单步蹿上 20～80 的孤立尖刺；或全程顶死阈值</text>
+<text x="532" y="287" font-size="13" fill="#1F2329">剧烈锯齿震荡</text>
+<text x="837" y="266" font-size="13" fill="#1F2329">孤立尖刺凭确定性步号揪出乱码/重复符脏块并回滚跳</text>
+<text x="837" y="287" font-size="13" fill="#1F2329">过；全程锯齿查漏除 K 或高 LR</text>
+<rect x="40" y="301" width="1120" height="58" rx="0" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1"/>
+<text x="52" y="324" font-size="13" fill="#1F2329" font-weight="bold">3. 实时学习率 LR（调度探</text>
+<text x="52" y="345" font-size="13" fill="#1F2329" font-weight="bold">针）</text>
+<text x="247" y="324" font-size="13" fill="#1F2329">严丝合缝走完线性 Warmup、恒定峰值</text>
+<text x="247" y="345" font-size="13" fill="#1F2329">Stable 巡航与末段 Decay 收口</text>
+<text x="532" y="324" font-size="13" fill="#1F2329">断点续跑后跌回 0 重做预热；或参数写错致长</text>
+<text x="532" y="345" font-size="13" fill="#1F2329">期悬高拒不退火</text>
+<text x="837" y="324" font-size="13" fill="#1F2329">续训强制校验加载 scheduler.state_dict()；开</text>
+<text x="837" y="345" font-size="13" fill="#1F2329">训前干跑打印全周期 LR 关键拐点</text>
+<rect x="40" y="359" width="1120" height="58" rx="0" fill="#F0FBEF" stroke="#DEE0E3" stroke-width="1"/>
+<text x="52" y="382" font-size="13" fill="#1F2329" font-weight="bold">4. Tokens/s → 真 MFU（</text>
+<text x="52" y="403" font-size="13" fill="#1F2329" font-weight="bold">吞吐底线）</text>
+<text x="247" y="382" font-size="13" fill="#1F2329">有效非填充词速恒定；单机 BF16 稠密模型</text>
+<text x="247" y="403" font-size="13" fill="#1F2329">达到安全运行范围</text>
+<text x="532" y="382" font-size="13" fill="#1F2329">GPU-Util 显示 99%，真 MFU 却仅 20%～25%，</text>
+<text x="532" y="403" font-size="13" fill="#1F2329">或每隔百步掉深坑</text>
+<text x="837" y="382" font-size="13" fill="#1F2329">低 MFU 查补 PAD 空算、逐元素核未编译融合或每微</text>
+<text x="837" y="403" font-size="13" fill="#1F2329">批 .item() 同步；掉坑查慢盘与写快照阻塞</text>
+<rect x="40" y="439" width="1120" height="82" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="56" y="470" font-size="18" fill="#1F2329" font-weight="bold">盯盘红线</text>
+<text x="56" y="500" font-size="15" fill="#646A73">遥测铁律：必须记录 clip_grad_norm_() 的返回值（裁剪前原始全局范数），且用 6·P_act·真实有效词速 / H100 稠密峰值 989 TFLOPS 计算诚实 MFU。</text>
+<text x="40" y="556" font-size="12" fill="#646A73">来源：PaLM (2022)、Llama 3 (2024)、Kimi K2 MuonClip 稳定性经验与 H100 BF16 稠密峰值核算口径</text>
+</svg>

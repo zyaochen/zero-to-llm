@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" width="1200" height="520" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif'>
+<rect x="0" y="0" width="1200" height="520" rx="16" fill="#FAFBFD" stroke="#DEE0E3"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold">四阶改造让八卡集群有效吞吐翻三倍，百万词元成本直降七成扭亏为盈</text>
+<text x="40" y="92" font-size="14" fill="#646A73">单台 8×H100 部署 Qwen3.8-27B 编程助手（16K 输入 + 500 输出，高峰 10.5 req/s）全栈定案对账</text>
+<text x="273" y="166" font-size="14" fill="#1F2329" text-anchor="end">V0 裸奔态(轮询+混部+断链)</text>
+<rect x="285" y="146" width="540" height="28" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="285" y="146" width="150" height="28" rx="4" fill="#F54A45" stroke="#F54A45" stroke-width="1"/>
+<text x="443" y="166" font-size="13" fill="#646A73">3.6 req/s  P99 TTFT 3850ms，需 24 卡硬撑</text>
+<text x="273" y="210" font-size="14" fill="#1F2329" text-anchor="end">V1 焊护栏(三探针+429+回收)</text>
+<rect x="285" y="190" width="540" height="28" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="285" y="190" width="187" height="28" rx="4" fill="#3370FF" stroke="#3370FF" stroke-width="1"/>
+<text x="480" y="210" font-size="13" fill="#646A73">4.5 req/s  消灭重启死循环与洪峰超时陪葬</text>
+<text x="273" y="254" font-size="14" fill="#1F2329" text-anchor="end">V2 拉缓存(亲和路由+检查点)</text>
+<rect x="285" y="234" width="540" height="28" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="285" y="234" width="378" height="28" rx="4" fill="#3370FF" stroke="#3370FF" stroke-width="1"/>
+<text x="671" y="254" font-size="13" fill="#646A73">9.1 req/s  前缀命中率 12.5%→78.4%，省八成预填</text>
+<text x="273" y="298" font-size="14" fill="#1F2329" text-anchor="end">V3 终态厂(3P5D物理分离)</text>
+<rect x="285" y="278" width="540" height="28" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="285" y="278" width="490" height="28" rx="4" fill="#34C724" stroke="#34C724" stroke-width="1"/>
+<text x="783" y="298" font-size="13" fill="#646A73">11.8 req/s  8 卡独立吃下高峰，退租 16 张 H100</text>
+<line x1="721" y1="138" x2="721" y2="314" stroke="#F98E8B" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="721" y="132" font-size="12" fill="#D83931" text-anchor="middle">业务高峰红线 10.5 req/s</text>
+<rect x="40" y="340" width="265" height="122" rx="12" fill="#FFFFFF" stroke="#8EE085" stroke-width="1"/>
+<text x="56" y="370" font-size="16" fill="#1F2329" font-weight="bold">时延账定案</text>
+<text x="56" y="398" font-size="13" fill="#646A73">改造前：3850 / 58.0 ms</text>
+<text x="56" y="420" font-size="13" fill="#646A73">改造后：380 / 18.5 ms</text>
+<text x="56" y="442" font-size="13" fill="#646A73">双红线 P99 稳稳达标</text>
+<rect x="325" y="340" width="265" height="122" rx="12" fill="#FFFFFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="341" y="370" font-size="16" fill="#1F2329" font-weight="bold">缓存与显存账</text>
+<text x="341" y="398" font-size="13" fill="#646A73">命中率：12.5% → 78.4%</text>
+<text x="341" y="420" font-size="13" fill="#646A73">GDN 144MiB 轮末快照续接</text>
+<text x="341" y="442" font-size="13" fill="#646A73">断连毫秒级归还物理块</text>
+<rect x="610" y="340" width="265" height="122" rx="12" fill="#FFFFFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="626" y="370" font-size="16" fill="#1F2329" font-weight="bold">稳定性与弹性账</text>
+<text x="626" y="398" font-size="13" fill="#646A73">225s startup 零误杀冷启</text>
+<text x="626" y="420" font-size="13" fill="#646A73">MaxQ=6 快返 429 防雪崩</text>
+<text x="626" y="442" font-size="13" fill="#646A73">preStop 排空在途零断流</text>
+<rect x="895" y="340" width="265" height="122" rx="12" fill="#FFFFFF" stroke="#8EE085" stroke-width="1"/>
+<text x="911" y="370" font-size="16" fill="#1F2329" font-weight="bold">百万词成本账</text>
+<text x="911" y="398" font-size="13" fill="#646A73">24卡亏本：1.18 元/M总词</text>
+<text x="911" y="420" font-size="13" fill="#646A73">8卡盈利：0.36 元/M总词</text>
+<text x="911" y="442" font-size="13" fill="#646A73">净省 16 卡，降本 69.5%</text>
+<text x="40" y="496" font-size="12" fill="#646A73">来源：本篇第 1～5 章编程助手生产集群改造台账；卡时成本 $2.40/h，潮汐因子 η_traffic = 0.55</text>
+</svg>

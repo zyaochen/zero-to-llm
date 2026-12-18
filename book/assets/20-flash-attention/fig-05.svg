@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 690" width="1200" height="690" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif'>
+<rect x="0" y="0" width="1200" height="690" rx="16" fill="#FAFBFD" stroke="#DEE0E3"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold">FlashMLA 矩阵吸收将算术强度拉升四十倍，逼近 H100 算力带宽双饱和</text>
+<text x="40" y="92" font-size="14" fill="#646A73">上方拆解 FlashMLA 吸收态如何把 128 头解码翻成高强度矩阵乘，下方总览 2026 四大生产内核账本</text>
+<rect x="40" y="132" width="357" height="122" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="56" y="162" font-size="16" fill="#1F2329" font-weight="bold">1. CSR 页表原位 Gather 加载</text>
+<text x="56" y="190" font-size="13" fill="#646A73">接收离散物理页池 + kv_indices 页表</text>
+<text x="56" y="212" font-size="13" fill="#646A73">TMA 异步拉取 576 维潜缓存入片上 SRAM</text>
+<text x="56" y="234" font-size="13" fill="#646A73">消除 torch.cat 拼接拷贝的带宽浪费</text>
+<rect x="421" y="132" width="357" height="122" rx="12" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1"/>
+<text x="437" y="162" font-size="16" fill="#1F2329" font-weight="bold">2. W^UK 左吸并入 128 头查询</text>
+<text x="437" y="190" font-size="13" fill="#646A73">严禁将潜向量展开后写回显存</text>
+<text x="437" y="212" font-size="13" fill="#646A73">单步预处理 q̃_h = (W_h^UK)^T q_h^C 拼旋转维</text>
+<text x="437" y="234" font-size="13" fill="#646A73">128 头叠成 (128, 576) 稠密阵常驻片上</text>
+<rect x="803" y="132" width="357" height="122" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="819" y="162" font-size="16" fill="#1F2329" font-weight="bold">3. 128:1 潜空间 MQA 矩阵乘</text>
+<text x="819" y="190" font-size="13" fill="#646A73">128 头共享同份 1,152 B/词潜向量跑 WGMMA</text>
+<text x="819" y="212" font-size="13" fill="#646A73">每词 278,528 FLOPs → 达 241.8 FLOPs/B</text>
+<text x="819" y="234" font-size="13" fill="#646A73">收尾右乘 W_h^UV，算力与带宽同步吃满</text>
+<polyline points="401,193 417,193" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="407,187 417,193 407,199" fill="#8F959E"/>
+<polyline points="783,193 799,193" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="789,187 799,193 789,199" fill="#8F959E"/>
+<rect x="40" y="282" width="1120" height="41" rx="0" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="52" y="306" font-size="13" fill="#1F2329" font-weight="bold">现代生产内核形态</text>
+<text x="262" y="306" font-size="13" fill="#1F2329" font-weight="bold">代表模型层</text>
+<text x="457" y="306" font-size="13" fill="#1F2329" font-weight="bold">每词 HBM 读取与复用比</text>
+<text x="692" y="306" font-size="13" fill="#1F2329" font-weight="bold">解码算术强度与硬件落点</text>
+<rect x="40" y="322" width="1120" height="58" rx="0" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1"/>
+<text x="52" y="346" font-size="13" fill="#1F2329" font-weight="bold">分页 GQA Split-K (</text>
+<text x="52" y="367" font-size="13" fill="#1F2329" font-weight="bold">FlashInfer)</text>
+<text x="262" y="346" font-size="13" fill="#1F2329">Qwen3.8-27B (16 全局层)</text>
+<text x="457" y="346" font-size="13" fill="#1F2329">读 1,024 B/头组 · 6:1 共享</text>
+<text x="692" y="346" font-size="13" fill="#1F2329">6.0 FLOPs/B（Qwen3 8:1 为 8.0）· 纯带宽受限，靠 Split-K 抽满总线</text>
+<rect x="40" y="380" width="1120" height="58" rx="0" fill="#F0FBEF" stroke="#DEE0E3" stroke-width="1"/>
+<text x="52" y="404" font-size="13" fill="#1F2329" font-weight="bold">潜空间吸收内核 (FlashMLA)</text>
+<text x="262" y="404" font-size="13" fill="#1F2329">DeepSeek-V3 / Kimi K3</text>
+<text x="262" y="425" font-size="13" fill="#1F2329">(24层)</text>
+<text x="457" y="404" font-size="13" fill="#1F2329">全层仅读 1,152 B · 128:1 共享</text>
+<text x="692" y="404" font-size="13" fill="#1F2329">241.8 FLOPs/B（FP8 达 483.6）· 逼近脊点 295，算力与带宽双饱和</text>
+<rect x="40" y="438" width="1120" height="58" rx="0" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1"/>
+<text x="52" y="462" font-size="13" fill="#1F2329" font-weight="bold">闪电稀疏 Gather (DSA +</text>
+<text x="52" y="483" font-size="13" fill="#1F2329" font-weight="bold">MLA)</text>
+<text x="262" y="462" font-size="13" fill="#1F2329">DeepSeek-V3.2 / V4 CSA</text>
+<text x="457" y="462" font-size="13" fill="#1F2329">128K 仅捞 Top-2048 条潜向量</text>
+<text x="692" y="462" font-size="13" fill="#1F2329">241.8 FLOPs/B 且省 98.4% 搬运字节 · 主缓存保留全量或块压缩</text>
+<rect x="40" y="496" width="1120" height="58" rx="0" fill="#F0F4FF" stroke="#DEE0E3" stroke-width="1"/>
+<text x="52" y="520" font-size="13" fill="#1F2329" font-weight="bold">定长态原地递推 (</text>
+<text x="52" y="541" font-size="13" fill="#1F2329" font-weight="bold">FlashGDN/KDA)</text>
+<text x="262" y="520" font-size="13" fill="#1F2329">Qwen3.8 (48层) / K3 (</text>
+<text x="262" y="541" font-size="13" fill="#1F2329">69层)</text>
+<text x="457" y="520" font-size="13" fill="#1F2329">零随长度增长 KV · 刷固定状态阵</text>
+<text x="692" y="520" font-size="13" fill="#1F2329">每步固定读写定长状态 · 耗时与上下文长度 L_kv 完全脱钩</text>
+<rect x="40" y="574" width="1120" height="49" rx="12" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1"/>
+<text x="56" y="603" font-size="15" fill="#1F2329">阶段对偶铁律：MLA 矩阵吸收仅用于 Decode 期省带宽；Prefill 期必须切回显式窄维（192/128 维）配 FA-3，否则点积算力会反涨 3.4 倍</text>
+<text x="40" y="666" font-size="12" fill="#646A73">来源：DeepSeek FlashMLA (GitHub 2025)、FlashInfer (MLSys 2025)、DeepSeek-V3.2 DSA 与 Qwen3.8-27B / Kimi K3 规格</text>
+</svg>

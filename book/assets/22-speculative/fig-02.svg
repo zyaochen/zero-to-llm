@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 610" width="1200" height="610" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif'>
+<rect x="0" y="0" width="1200" height="610" rx="16" fill="#FAFBFD" stroke="#DEE0E3"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold">读 1 次权重并验 9 个位置，吐 5 词耗时从 90.0 ms 压至 27.0 ms</text>
+<text x="40" y="92" font-size="14" fill="#646A73">单卡 H100 跑 Qwen3.8-27B（BF16 权重 54 GB，单步解码 18.0 ms）生成 5 个严格无损词元的墙钟时序对比</text>
+<text x="40" y="148" font-size="15" fill="#1F2329" font-weight="bold">标准自回归解码（M=1）：串行搬运 5 次 54 GB 权重（共读 270 GB），累计耗时 90.0 ms</text>
+<text x="183" y="188" font-size="14" fill="#1F2329" text-anchor="end">Qwen3.8-27B</text>
+<rect x="195" y="166" width="965" height="34" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="195" y="169" width="181" height="28" rx="4" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1"/>
+<text x="285" y="188" font-size="12" fill="#D46B08" text-anchor="middle">步 1 产 x₁ (18ms)</text>
+<rect x="376" y="169" width="181" height="28" rx="4" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1"/>
+<text x="466" y="188" font-size="12" fill="#D46B08" text-anchor="middle">步 2 产 x₂ (18ms)</text>
+<rect x="557" y="169" width="181" height="28" rx="4" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1"/>
+<text x="647" y="188" font-size="12" fill="#D46B08" text-anchor="middle">步 3 产 x₃ (18ms)</text>
+<rect x="738" y="169" width="181" height="28" rx="4" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1"/>
+<text x="828" y="188" font-size="12" fill="#D46B08" text-anchor="middle">步 4 产 x₄ (18ms)</text>
+<rect x="919" y="169" width="181" height="28" rx="4" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1"/>
+<text x="1009" y="188" font-size="12" fill="#D46B08" text-anchor="middle">步 5 产 x₅ (18ms)</text>
+<text x="40" y="232" font-size="15" fill="#1F2329" font-weight="bold">块投机解码（γ=8）：草稿器并行猜 8 词（8.2 ms）+ 目标模型 1 次并验 M=9 行（18.8 ms）= 27.0 ms</text>
+<text x="183" y="272" font-size="14" fill="#1F2329" text-anchor="end">轻量草稿器</text>
+<rect x="195" y="250" width="965" height="34" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="195" y="253" width="82" height="28" rx="4" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="236" y="272" font-size="12" fill="#245BDB" text-anchor="middle">猜 8 词</text>
+<text x="183" y="320" font-size="14" fill="#1F2329" text-anchor="end">Qwen3.8-27B</text>
+<rect x="195" y="298" width="965" height="34" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="277" y="301" width="189" height="28" rx="4" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<rect x="40" y="356" width="266" height="100" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="56" y="386" font-size="16" fill="#1F2329" font-weight="bold">槽位 1～4：连续验证通过</text>
+<text x="56" y="414" font-size="13" fill="#646A73">草稿词 x̃₁..x̃₄ 逐位通过 p/q 核验</text>
+<text x="56" y="436" font-size="13" fill="#646A73">4 个词元直接落袋计入正式输出</text>
+<rect x="324" y="356" width="266" height="100" rx="12" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1"/>
+<text x="340" y="386" font-size="16" fill="#1F2329" font-weight="bold">槽位 5：首次被拒原地修正</text>
+<text x="340" y="414" font-size="13" fill="#646A73">x̃₅ 未过关，但 p₅ 基于合法前缀算出</text>
+<text x="340" y="436" font-size="13" fill="#646A73">当场从残差正部补采合法第 5 词 x'₅</text>
+<rect x="609" y="356" width="266" height="100" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="625" y="386" font-size="16" fill="#1F2329" font-weight="bold">槽位 6～9：后段截断作废</text>
+<text x="625" y="414" font-size="13" fill="#646A73">因 x̃₅ 已变，后续条件分布自然失效</text>
+<text x="625" y="436" font-size="13" fill="#646A73">直接丢弃槽位 6～9，本轮共稳进 5 词</text>
+<rect x="894" y="356" width="266" height="122" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="910" y="386" font-size="16" fill="#1F2329" font-weight="bold">保底与封顶铁律</text>
+<text x="910" y="414" font-size="13" fill="#646A73">最坏首词即拒：重采 x'₁ 保底进 1 词</text>
+<text x="910" y="436" font-size="13" fill="#646A73">最佳 8 词全中：从 p₉ 白拿第 9 奖</text>
+<text x="910" y="458" font-size="13" fill="#646A73">励词</text>
+<rect x="40" y="498" width="1120" height="49" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="56" y="526" font-size="15" fill="#1F2329">算力换带宽本质：M=9 的算术强度仅 ~9 FLOPs/Byte，远不足 H100 脊点 295；多出的矩阵乘加全由空转 Tensor Core 免费顺手算完。</text>
+<text x="40" y="586" font-size="12" fill="#646A73">来源：基于 H100 SXM5（3.35 TB/s，脊点 295 FLOPs/B）与 Qwen3.8-27B 块长 γ=8 实测耗时折算</text>
+</svg>

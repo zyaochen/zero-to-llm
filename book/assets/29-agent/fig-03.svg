@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 590" width="1200" height="590" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif'>
+<rect x="0" y="0" width="1200" height="590" rx="16" fill="#FAFBFD" stroke="#DEE0E3"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold">三级刚性熔断配半途交接，根治同参死撞 25 轮事故</text>
+<text x="40" y="92" font-size="14" fill="#646A73">显式有限状态图取代黑盒 while 循环：步数预算硬顶、规范化动作指纹拦截与无工具结构化交接出口</text>
+<rect x="40" y="138" width="347" height="148" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="56" y="168" font-size="16" fill="#1F2329" font-weight="bold">状态 S1：思考与动作采样</text>
+<text x="56" y="196" font-size="13" fill="#646A73">读取只追加历史轨迹 H_{t-1}</text>
+<text x="56" y="218" font-size="13" fill="#646A73">生成交错思考 r_t 与候选动作 a_t</text>
+<text x="56" y="240" font-size="13" fill="#646A73">先核对 T_max=10 与 $0.35 预算硬顶</text>
+<rect x="427" y="138" width="347" height="148" rx="12" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1"/>
+<text x="443" y="168" font-size="16" fill="#1F2329" font-weight="bold">状态 S2：规范化指纹闸门</text>
+<text x="443" y="196" font-size="13" fill="#646A73">JSON 键排序去噪算 SHA-256 指纹</text>
+<text x="443" y="218" font-size="13" fill="#646A73">判重：同参连续 2 次或连错 3 步即拦截</text>
+<text x="443" y="240" font-size="13" fill="#646A73">首撞注入换路纠偏提示，再撞直接熔断</text>
+<rect x="813" y="138" width="347" height="148" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="829" y="168" font-size="16" fill="#1F2329" font-weight="bold">状态 S3：沙箱执行与观测</text>
+<text x="829" y="196" font-size="13" fill="#646A73">通过闸门后在只读沙箱执行诊断工具</text>
+<text x="829" y="218" font-size="13" fill="#646A73">采集退出码、耗时与摘要指针 o_t</text>
+<text x="829" y="240" font-size="13" fill="#646A73">查明根因则跳出循环，否则回流 S1</text>
+<polyline points="393,212 421,212" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="411,206 421,212 411,218" fill="#8F959E"/>
+<polyline points="779,212 807,212" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="797,206 807,212 797,218" fill="#8F959E"/>
+<polyline points="600,290 600,326" fill="none" stroke="#FF8800" stroke-width="2"/>
+<polygon points="594,316 600,326 606,316" fill="#FF8800"/>
+<polyline points="987,290 987,326" fill="none" stroke="#34C724" stroke-width="2"/>
+<polygon points="981,316 987,326 993,316" fill="#34C724"/>
+<rect x="40" y="332" width="542" height="122" rx="12" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1"/>
+<text x="56" y="362" font-size="16" fill="#1F2329" font-weight="bold">熔断降级出口：半途结构化交接（tool_choice="none"）</text>
+<text x="56" y="390" font-size="13" fill="#646A73">触发条件：步数触达 T_max=10 / 累计费用触顶 / 同参再撞墙</text>
+<text x="56" y="412" font-size="13" fill="#646A73">红线：绝不直接抛 HTTP 500 白屏浪费前序已查明的客观线索</text>
+<text x="56" y="434" font-size="13" fill="#646A73">交接单三要素：已核实 3 项事实 + 卡住的权限报错 + 人工接手命令</text>
+<rect x="618" y="332" width="542" height="122" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="634" y="362" font-size="16" fill="#1F2329" font-weight="bold">正常收敛出口：可追溯根因诊断报告</text>
+<text x="634" y="390" font-size="13" fill="#646A73">触发条件：模型获取充分探针证据后主动调用 finish_diagnosis</text>
+<text x="634" y="412" font-size="13" fill="#646A73">输出契约：绑定异常日志行号区间、监控波峰时段与变更记录</text>
+<text x="634" y="434" font-size="13" fill="#646A73">代码轨迹：正常单 4 步结案；403 卡阻单同参撞墙第 3 次即转交</text>
+<rect x="40" y="476" width="1120" height="49" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="56" y="504" font-size="15" fill="#1F2329">控制流铁律：把单步推理交给大模型，把循环终止权死死攥在宿主状态机手里；熔断时交付结构化半成品远胜白屏报错。</text>
+<text x="40" y="566" font-size="12" fill="#646A73">来源：ReAct (ICLR 2023)；Reflexion (NeurIPS 2023)；12-Factor Agents 显式控制流规范 (2025)</text>
+</svg>

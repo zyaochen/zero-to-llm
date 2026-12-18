@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" width="1200" height="640" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif'>
+<rect x="0" y="0" width="1200" height="640" rx="16" fill="#FAFBFD" stroke="#DEE0E3"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold">网关知识库 V0 到 V3 阶梯破案：Recall@5 达 89% 且成本降 64%</text>
+<text x="40" y="92" font-size="14" fill="#646A73">条形为 N=500 冻结评测集实测 Recall@5（红虚线为 85% 投产门禁），下方归档四笔工程账定案证据</text>
+<text x="308" y="172" font-size="14" fill="#1F2329" text-anchor="end">V0 基线：512 硬切 + 纯向量 Top-5</text>
+<rect x="320" y="152" width="593" height="28" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="320" y="152" width="320" height="28" rx="4" fill="#8F959E" stroke="#8F959E" stroke-width="1"/>
+<text x="648" y="172" font-size="13" fill="#646A73">54.0%  端到端 48.0% | TTFT 163ms</text>
+<text x="308" y="218" font-size="14" fill="#1F2329" text-anchor="end">V1 切块：路径头注入 + 父子双层块</text>
+<rect x="320" y="198" width="593" height="28" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="320" y="198" width="406" height="28" rx="4" fill="#3370FF" stroke="#3370FF" stroke-width="1"/>
+<text x="734" y="218" font-size="13" fill="#646A73">68.4%  +14.4pt 清零断表丢主语</text>
+<text x="308" y="264" font-size="14" fill="#1F2329" text-anchor="end">V2 合流：BM25 + HNSW 双路 RRF@5</text>
+<rect x="320" y="244" width="593" height="28" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="320" y="244" width="470" height="28" rx="4" fill="#3370FF" stroke="#3370FF" stroke-width="1"/>
+<text x="798" y="264" font-size="13" fill="#646A73">79.2%  粗池@50 达 95.6%</text>
+<text x="308" y="310" font-size="14" fill="#1F2329" text-anchor="end">V3 定案：交叉精排 + 阈值 τ=0.15</text>
+<rect x="320" y="290" width="593" height="28" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="320" y="290" width="528" height="28" rx="4" fill="#34C724" stroke="#34C724" stroke-width="1"/>
+<text x="856" y="310" font-size="13" fill="#646A73">89.0%  端到端 82.4% | 192ms</text>
+<line x1="824" y1="144" x2="824" y2="326" stroke="#F98E8B" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="824" y="138" font-size="12" fill="#D83931" text-anchor="middle">投产硬门禁 85%</text>
+<rect x="40" y="360" width="357" height="144" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="56" y="390" font-size="16" fill="#1F2329" font-weight="bold">内存与显存账（零新增 GPU）</text>
+<text x="56" y="418" font-size="13" fill="#646A73">HNSW(M=32)+SQ8 向量占 1.68 GB</text>
+<text x="56" y="440" font-size="13" fill="#646A73">ES 倒排热缓存常驻 2.40 GB 内存</text>
+<text x="56" y="462" font-size="13" fill="#646A73">0.56B 精排模型显存仅占 1.12 GB</text>
+<text x="56" y="484" font-size="13" fill="#646A73">共生于 4×H100 推理卡边角空间</text>
+<rect x="421" y="360" width="357" height="144" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="437" y="390" font-size="16" fill="#1F2329" font-weight="bold">时延与算力成本账（千次问答）</text>
+<text x="437" y="418" font-size="13" fill="#646A73">召回 12ms + 精排 35ms + 预填 145ms</text>
+<text x="437" y="440" font-size="13" fill="#646A73">内网总 TTFT P95 = 192 ms（≤300ms）</text>
+<text x="437" y="462" font-size="13" fill="#646A73">千次问答算力成本降至 $0.39</text>
+<text x="437" y="484" font-size="13" fill="#646A73">较直塞 Top-50（$1.08）净省 64%</text>
+<rect x="803" y="360" width="357" height="144" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="819" y="390" font-size="16" fill="#1F2329" font-weight="bold">防退化门禁与归档证据包</text>
+<text x="819" y="418" font-size="13" fill="#646A73">标注锚定字符区间 (doc, start, end)</text>
+<text x="819" y="440" font-size="13" fill="#646A73">锁死 model_id 与分词器版本防混查</text>
+<text x="819" y="462" font-size="13" fill="#646A73">空集拦截率 86.7% 守住拒答前哨</text>
+<text x="819" y="484" font-size="13" fill="#646A73">公网网关抖动标未实测（线上埋点）</text>
+<rect x="40" y="524" width="1120" height="49" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="56" y="552" font-size="15" fill="#1F2329">收口定论：RAG 答不好时先查 Recall@5 再怪大模型；把检索做成可度量、可拆账、有门禁的三级漏斗，是最高性价比的工程杠杆。</text>
+<text x="40" y="616" font-size="12" fill="#646A73">来源：第 1～5 章企业支付网关百万切片排障库 V0-＞V3 演进实测总账（Qwen3-32B + BGE-M3 + BGE-Reranker-v2-m3）</text>
+</svg>

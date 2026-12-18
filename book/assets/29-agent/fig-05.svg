@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 590" width="1200" height="590" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif'>
+<rect x="0" y="0" width="1200" height="590" rx="16" fill="#FAFBFD" stroke="#DEE0E3"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold">只读沙箱隔离主从轨迹，单次成功解决成本直降九成</text>
+<text x="40" y="92" font-size="14" fill="#646A73">上方为 Oncall-Agent v2 主从并行沙箱 P95=11.5s 时间线；下方为纵深权限防线与含兜底全口径经济账</text>
+<text x="203" y="165" font-size="14" fill="#1F2329" text-anchor="end">主编排器（Kimi K3）</text>
+<rect x="215" y="142" width="945" height="36" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="215" y="145" width="173" height="30" rx="4" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="302" y="165" font-size="12" fill="#245BDB" text-anchor="middle">跨服务假设拆解</text>
+<rect x="892" y="145" width="228" height="30" rx="4" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="1006" y="165" font-size="12" fill="#2EA121" text-anchor="middle">汇总百字结论出报告</text>
+<text x="203" y="215" font-size="14" fill="#1F2329" text-anchor="end">网络子 Agent 沙箱</text>
+<rect x="215" y="192" width="945" height="36" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="388" y="195" width="472" height="30" rx="4" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1"/>
+<text x="624" y="215" font-size="12" fill="#D46B08" text-anchor="middle">Qwen3.8 查网关日志 12K → 仅回传 150 词结论</text>
+<text x="203" y="265" font-size="14" fill="#1F2329" text-anchor="end">存储子 Agent 沙箱</text>
+<rect x="215" y="242" width="945" height="36" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="388" y="245" width="504" height="30" rx="4" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1"/>
+<text x="640" y="265" font-size="12" fill="#D46B08" text-anchor="middle">Qwen3.8 查连接池指标 → 仅回传 140 词结论</text>
+<line x1="215" y1="138" x2="215" y2="282" stroke="#DEE0E3" stroke-width="1" stroke-dasharray="6 4"/>
+<text x="215" y="300" font-size="12" fill="#646A73" text-anchor="middle">0 s</text>
+<line x1="372" y1="138" x2="372" y2="282" stroke="#DEE0E3" stroke-width="1" stroke-dasharray="6 4"/>
+<text x="372" y="300" font-size="12" fill="#646A73" text-anchor="middle">2 s</text>
+<line x1="530" y1="138" x2="530" y2="282" stroke="#DEE0E3" stroke-width="1" stroke-dasharray="6 4"/>
+<text x="530" y="300" font-size="12" fill="#646A73" text-anchor="middle">4 s</text>
+<line x1="688" y1="138" x2="688" y2="282" stroke="#DEE0E3" stroke-width="1" stroke-dasharray="6 4"/>
+<text x="688" y="300" font-size="12" fill="#646A73" text-anchor="middle">6 s</text>
+<line x1="845" y1="138" x2="845" y2="282" stroke="#DEE0E3" stroke-width="1" stroke-dasharray="6 4"/>
+<text x="845" y="300" font-size="12" fill="#646A73" text-anchor="middle">8 s</text>
+<line x1="1002" y1="138" x2="1002" y2="282" stroke="#DEE0E3" stroke-width="1" stroke-dasharray="6 4"/>
+<text x="1002" y="300" font-size="12" fill="#646A73" text-anchor="middle">10 s</text>
+<line x1="1160" y1="138" x2="1160" y2="282" stroke="#DEE0E3" stroke-width="1" stroke-dasharray="6 4"/>
+<text x="1160" y="300" font-size="12" fill="#646A73" text-anchor="middle">12 s</text>
+<rect x="40" y="332" width="544" height="122" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="56" y="362" font-size="16" fill="#1F2329" font-weight="bold">最小权限沙箱与主从隔离防特权升级</text>
+<text x="56" y="390" font-size="13" fill="#646A73">容器四锁：无外网出口 + 只读挂载 + 5s 超时 + 零宿主凭据</text>
+<text x="56" y="412" font-size="13" fill="#646A73">窗口防污染：子 Agent 独立上下文消化万词日志，仅回传百字结论</text>
+<text x="56" y="434" font-size="13" fill="#646A73">防困惑副手：子任务令牌按工单所属服务名取最小只读权限交集</text>
+<rect x="616" y="332" width="544" height="122" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="632" y="362" font-size="16" fill="#1F2329" font-weight="bold">真实经济账：单次成功解决成本 C_resolve</text>
+<text x="632" y="390" font-size="13" fill="#646A73">全口径公式：(E[C_trace] + (1 - P_resolve) × C_human) / P_resolve</text>
+<text x="632" y="412" font-size="13" fill="#646A73">v0 灾难账：解决率 52%、单轨 $1.85、白屏转人工 → 实耗 $20.17/单</text>
+<text x="632" y="434" font-size="13" fill="#646A73">v2 生产账：解决率 84.5%、单轨 $0.14、带交接单 → 实耗 $1.82/单</text>
+<rect x="40" y="476" width="1120" height="49" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="56" y="504" font-size="15" fill="#1F2329">算账铁律：只报单轮 API 均价纯属自欺欺人；把失败重试与二线人工接手工时一并入账后，才看得出 v2 每解决一张告警更省。</text>
+<text x="40" y="566" font-size="12" fill="#646A73">来源：OWASP LLM06 (2025)；gVisor / Firecracker 安全指南；OpenTelemetry GenAI 语义规范</text>
+</svg>

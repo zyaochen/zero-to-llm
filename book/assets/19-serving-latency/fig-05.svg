@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 590" width="1200" height="590" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif'>
+<rect x="0" y="0" width="1200" height="590" rx="16" fill="#FAFBFD" stroke="#DEE0E3"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold">令牌预算分块混批配异步重叠，终结 32K 插队引发的半秒吐字冻结</text>
+<text x="40" y="92" font-size="14" fill="#646A73">时间轴为示意（段长只表先后与占用关系，不代表实测耗时）；对比 32K 仓库审阅请求突入时 12 路在线流式 Decode 的吐字间隔</text>
+<text x="40" y="146" font-size="15" fill="#1F2329" font-weight="bold">反例（Prefill-First 整块插队 + 同步排批）：32K 独占 GPU，12 路老用户光标冻结</text>
+<text x="153" y="182" font-size="14" fill="#1F2329" text-anchor="end">CPU 同步排批</text>
+<rect x="165" y="162" width="995" height="30" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="165" y="165" width="5" height="24" rx="4" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<rect x="202" y="165" width="5" height="24" rx="4" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<rect x="240" y="165" width="5" height="24" rx="4" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<rect x="1018" y="165" width="5" height="24" rx="4" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<rect x="1057" y="165" width="5" height="24" rx="4" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="153" y="222" font-size="14" fill="#1F2329" text-anchor="end">GPU 执行流</text>
+<rect x="165" y="202" width="995" height="30" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="170" y="205" width="32" height="24" rx="4" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="186" y="222" font-size="12" fill="#2EA121" text-anchor="middle">12D</text>
+<rect x="208" y="205" width="32" height="24" rx="4" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="224" y="222" font-size="12" fill="#2EA121" text-anchor="middle">12D</text>
+<rect x="245" y="205" width="773" height="24" rx="4" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1"/>
+<text x="631" y="222" font-size="12" fill="#D46B08" text-anchor="middle">32K Prefill 整块独占 GPU（含 GDN 64 词块递推）</text>
+<rect x="1023" y="205" width="34" height="24" rx="4" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="1040" y="222" font-size="12" fill="#2EA121" text-anchor="middle">13D</text>
+<rect x="1062" y="205" width="27" height="24" rx="4" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="153" y="262" font-size="14" fill="#1F2329" text-anchor="end">流式吐字间隔</text>
+<rect x="165" y="242" width="995" height="30" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="165" y="245" width="75" height="24" rx="4" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="202" y="262" font-size="12" fill="#2EA121" text-anchor="middle">流式稳定</text>
+<rect x="240" y="245" width="817" height="24" rx="4" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1"/>
+<text x="648" y="262" font-size="12" fill="#D46B08" text-anchor="middle">max_ITL 飙升（前端流式卡死）</text>
+<rect x="1057" y="245" width="32" height="24" rx="4" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="40" y="302" font-size="15" fill="#1F2329" font-weight="bold">正例（Chunked Prefill 预算 2048 对齐 64 词检查点 + CPU 异步重叠）：分步平滑消化，max_ITL 稳定</text>
+<text x="153" y="338" font-size="14" fill="#1F2329" text-anchor="end">CPU 异步排批</text>
+<rect x="165" y="318" width="995" height="30" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="169" y="321" width="16" height="24" rx="4" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<rect x="204" y="321" width="16" height="24" rx="4" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<rect x="240" y="321" width="16" height="24" rx="4" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<rect x="275" y="321" width="16" height="24" rx="4" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<rect x="311" y="321" width="16" height="24" rx="4" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<rect x="346" y="321" width="16" height="24" rx="4" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<rect x="382" y="321" width="16" height="24" rx="4" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<rect x="417" y="321" width="16" height="24" rx="4" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<rect x="453" y="321" width="16" height="24" rx="4" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<rect x="488" y="321" width="16" height="24" rx="4" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<rect x="524" y="321" width="16" height="24" rx="4" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<rect x="559" y="321" width="16" height="24" rx="4" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<rect x="595" y="321" width="16" height="24" rx="4" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<rect x="631" y="321" width="16" height="24" rx="4" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<rect x="666" y="321" width="16" height="24" rx="4" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<rect x="702" y="321" width="16" height="24" rx="4" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<rect x="737" y="321" width="16" height="24" rx="4" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="153" y="378" font-size="14" fill="#1F2329" text-anchor="end">GPU 混合批次</text>
+<rect x="165" y="358" width="995" height="30" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="165" y="361" width="36" height="24" rx="4" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="183" y="378" font-size="12" fill="#2EA121" text-anchor="middle">混批</text>
+<rect x="201" y="361" width="36" height="24" rx="4" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="218" y="378" font-size="12" fill="#2EA121" text-anchor="middle">混批</text>
+<rect x="236" y="361" width="36" height="24" rx="4" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="254" y="378" font-size="12" fill="#2EA121" text-anchor="middle">混批</text>
+<rect x="272" y="361" width="36" height="24" rx="4" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="289" y="378" font-size="12" fill="#2EA121" text-anchor="middle">混批</text>
+<rect x="307" y="361" width="36" height="24" rx="4" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="325" y="378" font-size="12" fill="#2EA121" text-anchor="middle">混批</text>
+<rect x="343" y="361" width="36" height="24" rx="4" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="360" y="378" font-size="12" fill="#2EA121" text-anchor="middle">混批</text>
+<rect x="378" y="361" width="36" height="24" rx="4" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="396" y="378" font-size="12" fill="#2EA121" text-anchor="middle">混批</text>
+<rect x="414" y="361" width="36" height="24" rx="4" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="432" y="378" font-size="12" fill="#2EA121" text-anchor="middle">混批</text>
+<rect x="449" y="361" width="36" height="24" rx="4" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="467" y="378" font-size="12" fill="#2EA121" text-anchor="middle">混批</text>
+<rect x="485" y="361" width="36" height="24" rx="4" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="503" y="378" font-size="12" fill="#2EA121" text-anchor="middle">混批</text>
+<rect x="520" y="361" width="36" height="24" rx="4" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="538" y="378" font-size="12" fill="#2EA121" text-anchor="middle">混批</text>
+<rect x="556" y="361" width="36" height="24" rx="4" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="574" y="378" font-size="12" fill="#2EA121" text-anchor="middle">混批</text>
+<rect x="591" y="361" width="36" height="24" rx="4" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="609" y="378" font-size="12" fill="#2EA121" text-anchor="middle">混批</text>
+<rect x="627" y="361" width="36" height="24" rx="4" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="645" y="378" font-size="12" fill="#2EA121" text-anchor="middle">混批</text>
+<rect x="662" y="361" width="36" height="24" rx="4" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="680" y="378" font-size="12" fill="#2EA121" text-anchor="middle">混批</text>
+<rect x="698" y="361" width="36" height="24" rx="4" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="716" y="378" font-size="12" fill="#2EA121" text-anchor="middle">混批</text>
+<rect x="734" y="361" width="36" height="24" rx="4" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="751" y="378" font-size="12" fill="#2EA121" text-anchor="middle">混批</text>
+<rect x="769" y="361" width="32" height="24" rx="4" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="785" y="378" font-size="12" fill="#2EA121" text-anchor="middle">13D</text>
+<rect x="801" y="361" width="32" height="24" rx="4" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="817" y="378" font-size="12" fill="#2EA121" text-anchor="middle">13D</text>
+<rect x="833" y="361" width="220" height="24" rx="4" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="943" y="378" font-size="12" fill="#2EA121" text-anchor="middle">收尾</text>
+<text x="153" y="418" font-size="14" fill="#1F2329" text-anchor="end">流式吐字间隔</text>
+<rect x="165" y="398" width="995" height="30" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="165" y="401" width="604" height="24" rx="4" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="467" y="418" font-size="12" fill="#2EA121" text-anchor="middle">对齐混批搭车读权重，全程 ITL 稳定（零停顿）</text>
+<rect x="769" y="401" width="284" height="24" rx="4" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="911" y="418" font-size="12" fill="#245BDB" text-anchor="middle">顺滑收官</text>
+<rect x="40" y="448" width="1120" height="82" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="56" y="479" font-size="18" fill="#1F2329" font-weight="bold">vLLM V1 &amp; SGLang 黄金排班式</text>
+<text x="56" y="509" font-size="15" fill="#646A73">双剑合璧：按 B_tok=2048（64 词 GDN 块与 16 词页的公倍数）切块让预填与解码同批共享权重读取，再用 CPU 提前排 t+1 批抹平 2.4 ms 调度气泡。</text>
+<text x="40" y="566" font-size="12" fill="#646A73">来源：SARATHI-Serve、vLLM V1 Token-Budget Scheduler 与 SGLang Zero-Overhead Overlap 调度机制示意</text>
+</svg>

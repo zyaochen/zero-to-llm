@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 590" width="1200" height="590" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif'>
+<rect x="0" y="0" width="1200" height="590" rx="16" fill="#FAFBFD" stroke="#DEE0E3"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold">MLA 将键值压入 576 维潜空间，解码靠矩阵吸收免展开直读缓存</text>
+<text x="40" y="92" font-size="14" fill="#646A73">上方为 DeepSeek-V3 写入缓存的联合降维与解耦旋转路径，下方对比预填充展开态与解码吸收态</text>
+<rect x="40" y="132" width="352" height="122" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1"/>
+<text x="56" y="162" font-size="16" fill="#1F2329" font-weight="bold">第 t 词输入隐藏态 h_t</text>
+<text x="56" y="190" font-size="13" fill="#646A73">DeepSeek-V3 隐藏维 d_model = 7168</text>
+<text x="56" y="212" font-size="13" fill="#646A73">查询侧保持 H_q = 128 个独立头</text>
+<text x="56" y="234" font-size="13" fill="#646A73">若按 MHA 存键值需 32,768 元素/层</text>
+<rect x="424" y="132" width="352" height="122" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="440" y="162" font-size="16" fill="#1F2329" font-weight="bold">联合低秩下投影 + 解耦旋转</text>
+<text x="440" y="190" font-size="13" fill="#646A73">内容潜维 c_t^KV = h_t W^DKV (512 维)</text>
+<text x="440" y="212" font-size="13" fill="#646A73">不含位置旋转，保住线性结合律通路</text>
+<text x="440" y="234" font-size="13" fill="#646A73">位置键 k_t^R = RoPE(h_t W^KR) (共享 64 维)</text>
+<rect x="808" y="132" width="352" height="122" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="824" y="162" font-size="16" fill="#1F2329" font-weight="bold">常驻 HBM 压缩缓存（仅 576 维）</text>
+<text x="824" y="190" font-size="13" fill="#646A73">每层每词仅存 [c_t^KV(512), k_t^R(64)]</text>
+<text x="824" y="212" font-size="13" fill="#646A73">61 层 BF16 仅 68.6 KiB/tok（FP8 34.3 KiB）</text>
+<text x="824" y="234" font-size="13" fill="#646A73">较同配 128 头 MHA 省 98.2% 存储与带宽</text>
+<polyline points="396,193 420,193" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="410,187 420,193 410,199" fill="#8F959E"/>
+<polyline points="780,193 804,193" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="794,187 804,193 794,199" fill="#8F959E"/>
+<polyline points="984,258 984,282" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="978,272 984,282 990,272" fill="#8F959E"/>
+<rect x="40" y="288" width="546" height="122" rx="12" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1"/>
+<text x="56" y="317" font-size="16" fill="#1F2329" font-weight="bold">路径 A：Prefill 算力友好态（显式升维展开）</text>
+<text x="56" y="345" font-size="13" fill="#646A73">提示词长 L_q=L_k=S，算术强度高，处于算力受限区</text>
+<text x="56" y="367" font-size="13" fill="#646A73">用 W_i^UK, W_i^UV 将 c^KV 还原为 128 头 × 128 维键值</text>
+<text x="56" y="389" font-size="13" fill="#646A73">在短边 d_k=128 上跑标准 FlashAttention 大矩阵乘更省 FLOPs</text>
+<rect x="614" y="288" width="546" height="144" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="630" y="317" font-size="16" fill="#1F2329" font-weight="bold">路径 B：Decode 访存友好态（矩阵吸收免展开）</text>
+<text x="630" y="345" font-size="13" fill="#646A73">单步生成 L_q=1 极度受限于 HBM 带宽，严禁还原 128 头大张量</text>
+<text x="630" y="367" font-size="13" fill="#646A73">结合律吸收：q̃_{t,i}^C = q_{t,i}^C (W_i^UK)^T (512 维)；W_i^UV 并入</text>
+<text x="630" y="389" font-size="13" fill="#646A73">W_O</text>
+<text x="630" y="411" font-size="13" fill="#646A73">128 个吸收查询头直接共享点积同一份 c_τ^KV，化身单头 MQA 访存</text>
+<rect x="40" y="453" width="1120" height="73" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="56" y="482" font-size="15" fill="#1F2329">解耦旋转铁律：若把随位置差 t-τ 变化的 RoPE 矩阵夹在 q^C 与 W^UK c^KV 中间，W^UK 就无法跨过旋转阵吸入查询侧；拆出 64 维共享旋转键才救活了矩</text>
+<text x="56" y="506" font-size="15" fill="#1F2329">阵吸收。</text>
+<text x="40" y="566" font-size="12" fill="#646A73">来源：DeepSeek-V2 (arXiv:2405.04434) 与 DeepSeek-V3 (arXiv:2412.19437) 架构及 FlashMLA 双路径实现</text>
+</svg>

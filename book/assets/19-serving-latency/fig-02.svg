@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="1200" height="560" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif'>
+<rect x="0" y="0" width="1200" height="560" rx="16" fill="#FAFBFD" stroke="#DEE0E3"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold">端到端耗时必须拆成排队、预填充与逐词解码三笔正交账</text>
+<text x="40" y="92" font-size="14" fill="#646A73">上为流式 SSE 请求生命周期示意（段长只表先后，不代表实测耗时）；下为输入矩阵行数 M 决定的 Prefill 算力墙与 Decode 带宽墙对比</text>
+<text x="153" y="161" font-size="14" fill="#1F2329" text-anchor="end">客户端体感</text>
+<rect x="165" y="138" width="995" height="36" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="165" y="141" width="124" height="30" rx="4" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1"/>
+<text x="227" y="161" font-size="12" fill="#D46B08" text-anchor="middle">排队等待</text>
+<rect x="289" y="141" width="124" height="30" rx="4" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="352" y="161" font-size="12" fill="#245BDB" text-anchor="middle">首词生成</text>
+<rect x="414" y="141" width="373" height="30" rx="4" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="600" y="161" font-size="12" fill="#2EA121" text-anchor="middle">流式顺滑阅读</text>
+<rect x="787" y="141" width="124" height="30" rx="4" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1"/>
+<text x="849" y="161" font-size="12" fill="#D46B08" text-anchor="middle">ITL 突刺冻结!</text>
+<rect x="911" y="141" width="124" height="30" rx="4" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="973" y="161" font-size="12" fill="#2EA121" text-anchor="middle">收尾</text>
+<text x="153" y="211" font-size="14" fill="#1F2329" text-anchor="end">调度与 GPU</text>
+<rect x="165" y="188" width="995" height="36" rx="4" fill="#F2F3F5" stroke="#F2F3F5" stroke-width="1"/>
+<rect x="165" y="191" width="124" height="30" rx="4" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1"/>
+<rect x="289" y="191" width="124" height="30" rx="4" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<rect x="414" y="191" width="373" height="30" rx="4" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="600" y="211" font-size="12" fill="#2EA121" text-anchor="middle">自回归 Decode 逐词迭代</text>
+<rect x="787" y="191" width="124" height="30" rx="4" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1"/>
+<text x="849" y="211" font-size="12" fill="#D46B08" text-anchor="middle">被长单插队阻塞</text>
+<rect x="911" y="191" width="124" height="30" rx="4" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="973" y="211" font-size="12" fill="#2EA121" text-anchor="middle">＜eos＞</text>
+<rect x="40" y="250" width="546" height="144" rx="12" fill="#FFFFFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="56" y="280" font-size="16" fill="#1F2329" font-weight="bold">阶段 A：Prefill 预填充（胖矩阵 GEMM → 算力受限）</text>
+<text x="56" y="308" font-size="13" fill="#646A73">输入行数 M = L_in（如 2,048 或 32,768 词整段并行送入）</text>
+<text x="56" y="330" font-size="13" fill="#646A73">搬一次 54 GB 权重乘完数千行激活，算术强度 ＞ 1,400 FLOPs/B</text>
+<text x="56" y="352" font-size="13" fill="#646A73">远超 H100 脊点 295：DCGM SM_TENSOR_ACTIVE 高企（真忙）</text>
+<text x="56" y="374" font-size="13" fill="#646A73">注意：Qwen3.8 GDN 与 Kimi K3 KDA 预填含 64 词块间状态递推</text>
+<rect x="614" y="250" width="546" height="144" rx="12" fill="#FFFFFF" stroke="#8EE085" stroke-width="1"/>
+<text x="630" y="280" font-size="16" fill="#1F2329" font-weight="bold">阶段 B：Decode 单步解码（瘦矩阵 M=B → 带宽受限）</text>
+<text x="630" y="308" font-size="13" fill="#646A73">因果律锁死每条序列每步仅喂 1 词；B=1 时退化为单行 GEMV</text>
+<text x="630" y="330" font-size="13" fill="#646A73">花 16.1 ms 搬完 54 GB 权重仅算 54 GFLOPs，强度仅 1 FLOPs/B</text>
+<text x="630" y="352" font-size="13" fill="#646A73">99.7% 算力干等总线：GPU-Util 虽显 100%，实为 DRAM_ACTIVE 打满</text>
+<text x="630" y="374" font-size="13" fill="#646A73">调优方向截然相反：凑大批度 B 摊权重 + 压缓存字节砍 HBM 搬运</text>
+<rect x="40" y="416" width="1120" height="82" rx="12" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1"/>
+<text x="56" y="447" font-size="18" fill="#1F2329" font-weight="bold">慢点三角定位法则</text>
+<text x="56" y="477" font-size="15" fill="#646A73">排障铁律：T_queue 飙升查并发池硬顶与过载；T_prefill 慢查算力峰值与前缀命中；TPOT 均值高查带宽，偶发 ITL 尖峰查长单插队与抢占。</text>
+<text x="40" y="536" font-size="12" fill="#646A73">来源：Williams et al. Roofline (2009)、NVIDIA H100 Datasheet 与 Qwen3.8-27B (BF16 54GB) 实算</text>
+</svg>

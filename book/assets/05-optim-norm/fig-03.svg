@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 550" width="1200" height="550" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif'>
+<rect x="0" y="0" width="1200" height="550" rx="16" fill="#FAFBFD" stroke="#DEE0E3"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold">全局范数保向裁剪联动 AdamW 与 MuonClip，根治跨层尖刺</text>
+<text x="40" y="92" font-size="14" fill="#646A73">先按整网 L2 范数等比压幅保方向，再经偏差修正、解耦衰减或矩阵正交化迈出稳健步伐</text>
+<rect x="40" y="132" width="546" height="122" rx="12" fill="#FFFFFF" stroke="#FFBA6B" stroke-width="1"/>
+<text x="56" y="162" font-size="16" fill="#1F2329" font-weight="bold">错误截断：逐元素硬夹 clip_grad_value_([-1, 1])</text>
+<text x="56" y="190" font-size="13" fill="#646A73">手算输入：两层梯度 g = [0.6, 8.0]，原始分量比 1 : 13.33</text>
+<text x="56" y="212" font-size="13" fill="#646A73">硬夹输出：g_bad = [0.6, 1.0]，分量比例畸变为 1 : 1.67</text>
+<text x="56" y="234" font-size="13" fill="#646A73">后果：高维下降方向偏转约 27°，跨层协同更新轨迹失真</text>
+<rect x="614" y="132" width="546" height="122" rx="12" fill="#FFFFFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="630" y="162" font-size="16" fill="#1F2329" font-weight="bold">标准防线：全局范数裁剪 clip_grad_norm_(τ = 1.0)</text>
+<text x="630" y="190" font-size="13" fill="#646A73">整网范数：||g||_2 = √(0.36 + 64) ≈ 8.0225，缩放系数 c = 0.1247</text>
+<text x="630" y="212" font-size="13" fill="#646A73">保向输出：g_clip = [0.0748, 0.9972]，严格保持 1 : 13.33 比例</text>
+<text x="630" y="234" font-size="13" fill="#646A73">硬时序：微批累积与跨卡归约后、optimizer.step() 前仅调一次</text>
+<polyline points="887,258 887,284" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="881,274 887,284 893,274" fill="#8F959E"/>
+<rect x="40" y="290" width="357" height="122" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="56" y="319" font-size="16" fill="#1F2329" font-weight="bold">1. 线性 Warmup 护航起步</text>
+<text x="56" y="347" font-size="13" fill="#646A73">前 500～2000 步 η_t 线性爬坡</text>
+<text x="56" y="369" font-size="13" fill="#646A73">覆盖 1/(1-β_2) 统计建立窗口</text>
+<text x="56" y="391" font-size="13" fill="#646A73">防样本不足时极小 √v_t 炸开步幅</text>
+<polyline points="401,354 417,354" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="407,348 417,354 407,360" fill="#8F959E"/>
+<rect x="421" y="290" width="357" height="122" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="437" y="319" font-size="16" fill="#1F2329" font-weight="bold">2. AdamW 自适应解耦更新</text>
+<text x="437" y="347" font-size="13" fill="#646A73">偏差修正消除 t=1 千倍方差低估</text>
+<text x="437" y="369" font-size="13" fill="#646A73">纯梯度进双矩，衰减 -ηλθ 独立剥离</text>
+<text x="437" y="391" font-size="13" fill="#646A73">RMSNorm γ 与偏置划入 wd=0 免衰减组</text>
+<polyline points="783,354 799,354" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="789,348 799,354 789,360" fill="#8F959E"/>
+<rect x="803" y="290" width="357" height="122" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="819" y="319" font-size="16" fill="#1F2329" font-weight="bold">3. Kimi K2 前沿 MuonClip</text>
+<text x="819" y="347" font-size="13" fill="#646A73">二维矩阵用 Newton-Schulz 正交更新</text>
+<text x="819" y="369" font-size="13" fill="#646A73">监控每头最大内积 S_max 是否越过阈值 τ</text>
+<text x="819" y="391" font-size="13" fill="#646A73">超限时原地缩放 Q, K 权重，1T 零尖峰</text>
+<rect x="40" y="435" width="1120" height="49" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="56" y="464" font-size="15" fill="#1F2329">协同关键：梯度裁剪管单步外部冲击，Warmup 管早期分母高方差，AdamW / MuonClip 管跨层尺度均衡与权重有界。</text>
+<text x="40" y="526" font-size="12" fill="#646A73">来源：Pascanu et al. (2013)；Loshchilov &amp; Hutter (2019)；Kimi Team (2025) MuonClip arXiv:2507.20534</text>
+</svg>

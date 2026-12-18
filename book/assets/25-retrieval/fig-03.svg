@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" width="1200" height="620" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif'>
+<rect x="0" y="0" width="1200" height="620" rx="16" fill="#FAFBFD" stroke="#DEE0E3"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold">父子双层索引加面包屑路径头，把网关库 Recall@5 拉升至 68.4%</text>
+<text x="40" y="92" font-size="14" fill="#646A73">同一份《PaymentGateway v3.2 排障手册》4.2 节原稿，对比 V0 硬切无头残片与 V1 语境增强父子块</text>
+<rect x="40" y="134" width="1120" height="100" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1"/>
+<text x="56" y="164" font-size="16" fill="#1F2329" font-weight="bold">原稿现场：《PaymentGateway v3.2 排障手册》 ＞ 4.2 节 清算通道超时与退避参数</text>
+<text x="56" y="192" font-size="13" fill="#646A73">节首声明：本节配置仅适用于跨境支付网关 PaymentGateway v3.2；高并发结算期默认启用连接池指数退避。</text>
+<text x="56" y="214" font-size="13" fill="#646A73">参数表格：| 错误码 | 触发根因 | 建议配置 |  --＞  | ERR-5042 | 下游清算通道读超时 | max_retry=3, backoff=200ms |</text>
+<polyline points="219,240 219,266" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="213,256 219,266 225,256" fill="#8F959E"/>
+<rect x="40" y="272" width="357" height="166" rx="12" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1"/>
+<text x="56" y="301" font-size="16" fill="#1F2329" font-weight="bold">V0 病灶：512 字机械硬切</text>
+<text x="56" y="329" font-size="13" fill="#646A73">Chunk #14 切在表头行，无具体错误码</text>
+<text x="56" y="351" font-size="13" fill="#646A73">Chunk #15 仅剩“| ERR-5042 | 读超时 | 200ms |</text>
+<text x="56" y="373" font-size="13" fill="#646A73">”</text>
+<text x="56" y="395" font-size="13" fill="#646A73">正文代词“该网关”丢失顶层服务名与版本号</text>
+<text x="56" y="417" font-size="13" fill="#646A73">搜“PaymentGateway 5042”词面与向量双失联</text>
+<rect x="56" y="451" width="163" height="25" rx="12.5" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1"/>
+<text x="138" y="467" font-size="13" fill="#D46B08" text-anchor="middle">V0 Recall@5 = 54.0%</text>
+<polyline points="600,240 600,266" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="594,256 600,266 606,256" fill="#8F959E"/>
+<rect x="421" y="272" width="357" height="144" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="437" y="301" font-size="16" fill="#1F2329" font-weight="bold">改造一：结构递归 + 父子解耦</text>
+<text x="437" y="329" font-size="13" fill="#646A73">顺标题树与表格闭合边界切 800 词完整父块</text>
+<text x="437" y="351" font-size="13" fill="#646A73">超长宽表跨页切分时自动在块首重贴表头行</text>
+<text x="437" y="373" font-size="13" fill="#646A73">细拆 200 词子块建检索索引，保留 12% 重叠</text>
+<text x="437" y="395" font-size="13" fill="#646A73">命中子块后按 parent_id 去重回表取完整父块</text>
+<rect x="437" y="429" width="163" height="25" rx="12.5" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="519" y="445" font-size="13" fill="#245BDB" text-anchor="middle">兼顾聚焦匹配与完整阅读</text>
+<polyline points="981,240 981,266" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="975,256 981,266 987,256" fill="#8F959E"/>
+<rect x="803" y="272" width="357" height="166" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="819" y="301" font-size="16" fill="#1F2329" font-weight="bold">改造二：焊入面包屑路径头（V1）</text>
+<text x="819" y="329" font-size="13" fill="#646A73">入库前统一提取文档名与章节链生成定位前缀</text>
+<text x="819" y="351" font-size="13" fill="#646A73">前置头：[PaymentGateway v3.2 ＞ 4.2 超时错误</text>
+<text x="819" y="373" font-size="13" fill="#646A73">码]</text>
+<text x="819" y="395" font-size="13" fill="#646A73">拼接增强块 h_i ⊕ c_i 后同步灌入向量与倒排表</text>
+<text x="819" y="417" font-size="13" fill="#646A73">83 道断表丢主语错题一次性救回 63 道</text>
+<rect x="819" y="451" width="239" height="25" rx="12.5" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="938" y="467" font-size="13" fill="#2EA121" text-anchor="middle">V1 Recall@5 = 68.4% (+14.4pt)</text>
+<rect x="40" y="503" width="1120" height="49" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="56" y="532" font-size="15" fill="#1F2329">V1 破案小结：不换模型不加 GPU，仅靠保护表格边界、解耦父子粒度并焊入面包屑路径头，离线重刷 18 分钟即净涨 14.4 个点召回率。</text>
+<text x="40" y="596" font-size="12" fill="#646A73">来源：Anthropic Contextual Retrieval (2024) 与第 2 章网关知识库 V0-＞V1 分块重构假设读数（教学案例，非实测）</text>
+</svg>

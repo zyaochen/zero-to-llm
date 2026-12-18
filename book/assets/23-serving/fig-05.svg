@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 570" width="1200" height="570" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif'>
+<rect x="0" y="0" width="1200" height="570" rx="16" fill="#FAFBFD" stroke="#DEE0E3"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold">架构极致压缩扫清跨机传输障碍，Mooncake 式 PD 分离压穿单价底线</text>
+<text x="40" y="92" font-size="14" fill="#646A73">上图拆解 3P5D 算力与带宽物理分离流水线；下表实算四代架构 16K 请求跨机 RDMA 传输生死线</text>
+<rect x="40" y="130" width="349" height="100" rx="12" fill="#FFFFFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="56" y="160" font-size="16" fill="#1F2329" font-weight="bold">Prefill 算力池（如 3 卡中 TP）</text>
+<text x="56" y="188" font-size="13" fill="#646A73">专职吞吐未命中缓存的增量预填词元</text>
+<text x="56" y="210" font-size="13" fill="#646A73">矩阵行数大属算力受限，打满 Tensor Core</text>
+<rect x="425" y="130" width="349" height="100" rx="12" fill="#FFFFFF" stroke="#FFBA6B" stroke-width="1"/>
+<text x="441" y="160" font-size="16" fill="#1F2329" font-weight="bold">GPUDirect RDMA 零拷贝通道</text>
+<text x="441" y="188" font-size="13" fill="#646A73">每算完一层异步流水线推送 KV 与末尾态</text>
+<text x="441" y="210" font-size="13" fill="#646A73">400G RoCEv2 单向实效 45GB/s 免落主机内存</text>
+<rect x="811" y="130" width="349" height="100" rx="12" fill="#FFFFFF" stroke="#8EE085" stroke-width="1"/>
+<text x="827" y="160" font-size="16" fill="#1F2329" font-weight="bold">Decode 带宽池（如 5 卡大并发/EP）</text>
+<text x="827" y="188" font-size="13" fill="#646A73">零预填插队干扰，P99 TPOT 稳压 18.5ms</text>
+<text x="827" y="210" font-size="13" fill="#646A73">聚拢百路大 Batch 与广域 EP 摊薄权重读取</text>
+<polyline points="393,180 421,180" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="411,174 421,180 411,186" fill="#8F959E"/>
+<polyline points="779,180 807,180" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="797,174 807,180 797,186" fill="#8F959E"/>
+<rect x="40" y="254" width="1120" height="41" rx="0" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<text x="52" y="278" font-size="13" fill="#1F2329" font-weight="bold">模型架构演进代际</text>
+<text x="272" y="278" font-size="13" fill="#1F2329" font-weight="bold">每词增长缓存规格</text>
+<text x="452" y="278" font-size="13" fill="#1F2329" font-weight="bold">16K 跨机迁移总载荷</text>
+<text x="642" y="278" font-size="13" fill="#1F2329" font-weight="bold">RDMA 传输耗时</text>
+<text x="817" y="278" font-size="13" fill="#1F2329" font-weight="bold">PD 物理分离可行性判定</text>
+<rect x="40" y="294" width="1120" height="37" rx="0" fill="#FFF5EB" stroke="#DEE0E3" stroke-width="1"/>
+<text x="52" y="318" font-size="13" fill="#1F2329" font-weight="bold">旧 64 层纯 MHA (32B 级)</text>
+<text x="272" y="318" font-size="13" fill="#1F2329">2.0 MiB/词 (BF16)</text>
+<text x="452" y="318" font-size="13" fill="#1F2329">33.55 GB (16K 词)</text>
+<text x="642" y="318" font-size="13" fill="#1F2329">2,982.6 ms (100G)</text>
+<text x="817" y="318" font-size="13" fill="#1F2329">卡死近 3 秒远慢于重算，分离直接破产</text>
+<rect x="40" y="332" width="1120" height="37" rx="0" fill="#F5F6F7" stroke="#DEE0E3" stroke-width="1"/>
+<text x="52" y="355" font-size="13" fill="#1F2329" font-weight="bold">Qwen3.8-27B (3:1 混合)</text>
+<text x="272" y="355" font-size="13" fill="#1F2329">64 KiB/词 + 定长态</text>
+<text x="452" y="355" font-size="13" fill="#1F2329">1.05 GB + 151 MB</text>
+<text x="642" y="355" font-size="13" fill="#1F2329">26.7 ms (400G)</text>
+<text x="817" y="355" font-size="13" fill="#1F2329">48层GDN仅传末尾态，流水隐藏后＜4ms</text>
+<rect x="40" y="368" width="1120" height="37" rx="0" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1"/>
+<text x="52" y="392" font-size="13" fill="#1F2329" font-weight="bold">DeepSeek-V3 (61层 MLA)</text>
+<text x="272" y="392" font-size="13" fill="#1F2329">34.3 KiB/词 (FP8)</text>
+<text x="452" y="392" font-size="13" fill="#1F2329">0.56 GB (16K 词)</text>
+<text x="642" y="392" font-size="13" fill="#1F2329">12.5 ms (400G)</text>
+<text x="817" y="392" font-size="13" fill="#1F2329">潜向量免展开吸收，跨机大规模分离标配</text>
+<rect x="40" y="406" width="1120" height="37" rx="0" fill="#F0FBEF" stroke="#DEE0E3" stroke-width="1"/>
+<text x="52" y="429" font-size="13" fill="#1F2329" font-weight="bold">DeepSeek-V4 (CSA/HCA)</text>
+<text x="272" y="429" font-size="13" fill="#1F2329">百万窗为 V3.2 的 10%</text>
+<text x="452" y="429" font-size="13" fill="#1F2329">未核实，不估算</text>
+<text x="642" y="429" font-size="13" fill="#1F2329">—</text>
+<text x="817" y="429" font-size="13" fill="#1F2329">压缩越狠越易分离，具体以官方为准</text>
+<rect x="40" y="462" width="1120" height="48" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1"/>
+<text x="56" y="490" font-size="14" fill="#1F2329">单价铁律：计入全天潮汐因子 η_traffic=0.55 后，单台 8×H100(3P5D) 全口径成本压至 0.36 元/百万总词，击穿 Qwen3.8-Flash 目录价盈亏线。</text>
+<text x="40" y="546" font-size="12" fill="#646A73">来源：Mooncake (FAST 2025)；DistServe (OSDI 2024)；本篇第 4 章 RDMA 与潮汐成本精算器</text>
+</svg>
