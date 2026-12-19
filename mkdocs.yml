@@ -75,6 +75,14 @@ markdown_extensions:
 extra:
   katex: true
   repo_prefix: "book"
+  nav_stages:
+    数学: 数学
+    模型: 模型
+    训练: 训练
+    后训练: 后训练
+    系统: 系统
+    工程: 工程
+    交付: 交付
   social:
     - icon: fontawesome/brands/github
       link: https://github.com/zyaochen
