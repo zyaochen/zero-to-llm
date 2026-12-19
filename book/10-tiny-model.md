@@ -11,7 +11,7 @@
 ## 导读：先给结论
 
 - **现代大模型主干是形状固定为 (B, S, d_model) 的残差传送带，2026 前沿演进出 3:1 混合与跨层路由**。各子层只在分支入口归一化读取，算完增量原位加回。栈顶补齐 `final_norm` 防方差失控。案例模型靠 16 组”3 层 GDN + 1 层 Gated GQA”省去 75% 线性缓存。某万亿 MoE 则用 `Block AttnRes` 缓解 93 层信号稀释[[1]](https://arxiv.org/abs/2002.04745)[[2]](https://huggingface.co/Qwen/Qwen3.8-27B/blob/main/config.json)[[3]](https://arxiv.org/abs/2412.06464)[[4]](https://huggingface.co/moonshotai/Kimi-K3)[[5]](https://arxiv.org/abs/2603.15031)。
-- **注意力层在参数账本上只占小头，真正占去七成稠密主干的是 SwiGLU 前馈层**。双线性分支配平滑 SiLU 门控，并将中间维对齐 128/256 倍数喂满张量核心。案例模型的 64 层 SwiGLU 独占 17.11B 参数（占主干 70.27%）。某 MLA 模型与某万亿 MoE 则将其拆为共享加路由专家以解耦总参与激活参[[2]](https://huggingface.co/Qwen/Qwen3.8-27B/blob/main/config.json)[[4]](https://huggingface.co/moonshotai/Kimi-K3)[[6]](https://arxiv.org/abs/2002.05202)[[7]](https://arxiv.org/abs/2412.19437)。
+- **注意力层在参数账本上只占小头，真正占去七成稠密主干的是 SwiGLU 前馈层**。双线性分支配平滑 SiLU 门控，并将中间维对齐 128/256 倍数充分利用张量核心。案例模型的 64 层 SwiGLU 独占 17.11B 参数（占主干 70.27%）。某 MLA 模型与某万亿 MoE 则将其拆为共享加路由专家以解耦总参与激活参[[2]](https://huggingface.co/Qwen/Qwen3.8-27B/blob/main/config.json)[[4]](https://huggingface.co/moonshotai/Kimi-K3)[[6]](https://arxiv.org/abs/2002.05202)[[7]](https://arxiv.org/abs/2412.19437)。
 - **词表头尾共享与否取决于词表参数占比，深层残差写回矩阵必须按 1/√(2L) 缩放初始化**。端侧迷你模型共享首尾词表可省近二成显存。案例模型面对 248,320 大词表显式解耦（头尾共 2.54B）。这样既消除了输入编码与输出分类的梯度互搏，又配深度缩放压住了起步方差[[2]](https://huggingface.co/Qwen/Qwen3.8-27B/blob/main/config.json)[[8]](https://arxiv.org/abs/1608.05859)[[9]](https://arxiv.org/abs/2505.09388)。
 - **自回归训练成败系于最后三行右移切片，漏切一行即触发“损失照常归零、续写全错”的残差自泄漏**。前向第 `t` 位的 `logits[:, :-1, :]` 必须严格对齐下一位的 `input_ids[:, 1:]`。案例模型与某 MLA 模型内置的原生 MTP 头正是顺延再右移一格联合监督未来第二词[[2]](https://huggingface.co/Qwen/Qwen3.8-27B/blob/main/config.json)[[7]](https://arxiv.org/abs/2412.19437)[[10]](https://github.com/karpathy/nanoGPT)。
 - **百卡投训前必过十秒单批 50 步过拟合冒烟验车，三条物理判据可拦截九成结构故障**。第 0 步损失紧贴盲猜熵 $`\ln V`$ 。第 1 步反向遍历全网零 `NaN` 且零死梯度。第 50 步损失平滑跌破 0.05。四类典型异常曲线均可按读数特征快速定位根因[[10]](https://github.com/karpathy/nanoGPT)。
@@ -52,7 +52,7 @@ h_{\ell} = h_{\ell}^{\text{mid}} + \mathrm{FFN}_{\ell}\!\left(\mathrm{RMSNorm}_{
 
 ### 1.2 从同构到 3:1 混合主干演进
 
-既然残差插槽契约统一为进出同形，架构师便无需让全部子层固守同一种混合器。回顾 2025 年稠密基线 Qwen3-32B，全网 64 层堆叠同构分组查询注意力（GQA，`64Q / 8KV × 128`）[[9]](https://arxiv.org/abs/2505.09388)[[13]](https://arxiv.org/abs/2305.13245)。这种设计虽然规整，但每层都要维护线性增长的键值表。全网缓存高达 256 KiB/tok，在 256K 窗口下单并发缓存就占去 64 GiB。
+既然残差插槽规则统一为进出同形，架构师便无需让全部子层固守同一种混合器。回顾 2025 年稠密基线 Qwen3-32B，全网 64 层堆叠同构分组查询注意力（GQA，`64Q / 8KV × 128`）[[9]](https://arxiv.org/abs/2505.09388)[[13]](https://arxiv.org/abs/2305.13245)。这种设计虽然规整，但每层都要维护线性增长的键值表。全网缓存高达 256 KiB/tok，在 256K 窗口下单并发缓存就占去 64 GiB。
 
 2026 年的单卡混合稠密旗舰案例模型（64 层，隐藏维 5120，原生 262K 上下文）切入 **16 组 3:1 异构宏循环**[[2]](https://huggingface.co/Qwen/Qwen3.8-27B/blob/main/config.json)[[3]](https://arxiv.org/abs/2412.06464)。配置文件显式声明全局层间隔为 4。每组 4 层宏块内，前 3 层挂载门控线性注意力 **`Gated DeltaNet`**（GDN）。它先过核宽为 4 的因果短卷积提取局部词组，再对单位化查询键执行定长状态秩-1 擦写递推。循环状态固定为单精度，随长度增长的 KV 缓存严格为零[[2]](https://huggingface.co/Qwen/Qwen3.8-27B/blob/main/config.json)[[3]](https://arxiv.org/abs/2412.06464)。
 
@@ -80,7 +80,7 @@ h_{\ell} = h_{\ell}^{\text{mid}} + \mathrm{FFN}_{\ell}\!\left(\mathrm{RMSNorm}_{
 
 在 [ZTL-08｜模型｜把注意力写成矩阵](./08-attention.md) 与 [ZTL-09｜模型｜让模型知道顺序](./09-position.md) 中，多头切分、键值广播、线性递推与局部旋转占据了大半代码行数，容易让人以为序列混合器才是权重头号大户。
 
-可一旦逐块清点线性层尺寸就会发现，序列混合器已在 GQA、GDN 与 MLA 的瘦身下大幅缩减；真正坐镇每层下半场、占去稠密主干逾七成权重的主力模块，恰恰是结构仅有三行代码的门控前馈网络 SwiGLU[[2]](https://huggingface.co/Qwen/Qwen3.8-27B/blob/main/config.json)[[6]](https://arxiv.org/abs/2002.05202)。
+可一旦逐块清点线性层尺寸就会发现，序列混合器已在 GQA、GDN 与 MLA 的优化下大幅缩减；真正坐镇每层下半场、占去稠密主干逾七成权重的主力模块，恰恰是结构仅有三行代码的门控前馈网络 SwiGLU[[2]](https://huggingface.co/Qwen/Qwen3.8-27B/blob/main/config.json)[[6]](https://arxiv.org/abs/2002.05202)。
 
 ### 2.1 三矩阵双路门控与硬件对齐
 
@@ -182,7 +182,7 @@ MiniQwen3.8 解耦总参: 5,393,312 (共享词表总参: 4,344,736，立省 19.4
 
 ### 3.1 右移监督与深度缩放
 
-先定位这种假收敛的根源。自回归语言模型的基本契约，是在位置 `t` 仅凭历史前缀预测**下一个未知词元**。长度为 `S` 的序列穿过因果主干得到 `logits` 时，下标对应存在一格错位。第 `t` 槽位的打分 `logits[:, t, :]` 刚刚读入当前词，它的监督真值并非当前词自身，而是右邻槽位的 `input_ids[:, t + 1]`。
+先定位这种假收敛的根源。自回归语言模型的基本约定，是在位置 `t` 仅凭历史前缀预测**下一个未知词元**。长度为 `S` 的序列穿过因果主干得到 `logits` 时，下标对应存在一格错位。第 `t` 槽位的打分 `logits[:, t, :]` 刚刚读入当前词，它的监督真值是右邻槽位的 `input_ids[:, t + 1]`，而非当前词自身。
 
 因此长度为 `S` 的序列里，有效监督对只有 `S - 1` 个。末尾打分 `logits[:, -1, :]` 预测序列外的未知词，必须**截尾**（`[:, :-1, :]`）。句首词元 `input_ids[:, 0]` 前面无上文预测它，必须**去头**（`[:, 1:]`）[[10]](https://github.com/karpathy/nanoGPT)[[17]](https://pytorch.org/docs/stable/generated/torch.nn.CrossEntropyLoss.html)：
 
@@ -212,7 +212,7 @@ MiniQwen3.8 解耦总参: 5,393,312 (共享词表总参: 4,344,736，立省 19.4
 
 ### 3.3 原生 PyTorch 总装实战：95 行自包含复刻 3:1 混合 MiniQwen38
 
-汇集全部契约，仅凭原生 `torch.nn` 即可写出零第三方依赖的 `MiniQwen38`[[3]](https://arxiv.org/abs/2412.06464)[[10]](https://github.com/karpathy/nanoGPT)[[13]](https://arxiv.org/abs/2305.13245)[[14]](https://arxiv.org/abs/2104.09864)[[15]](https://arxiv.org/abs/2510.26692)。层 0, 1, 2 运行带核宽 4 因果短卷积、L2 查询键归一化与 FP32 秩-1 状态擦写的 `GatedDeltaNet`。层 3 运行带 `qk_norm`、25% 局部旋转、分组广播与输出门控的 `GatedGQA`。全层配齐 `SwiGLUFFN`、深度缩放与末尾右移交叉熵。
+汇集全部规则，仅凭原生 `torch.nn` 即可写出零第三方依赖的 `MiniQwen38`[[3]](https://arxiv.org/abs/2412.06464)[[10]](https://github.com/karpathy/nanoGPT)[[13]](https://arxiv.org/abs/2305.13245)[[14]](https://arxiv.org/abs/2104.09864)[[15]](https://arxiv.org/abs/2510.26692)。层 0, 1, 2 运行带核宽 4 因果短卷积、L2 查询键归一化与 FP32 秩-1 状态擦写的 `GatedDeltaNet`。层 3 运行带 `qk_norm`、25% 局部旋转、分组广播与输出门控的 `GatedGQA`。全层配齐 `SwiGLUFFN`、深度缩放与末尾右移交叉熵。
 
 编码时还需留意两处 PyTorch 机制。其一，预计算的旋转正余弦表无需梯度但须随模型迁移设备。调用 `register_buffer(..., persistent=False)` 注册后，既能随 `.to(device)` 搬移，又不会冗余写入存档文件。其二，开启 `tie_embeddings=True` 时，`model.parameters()` 会按底层内存地址自动去重，首尾两端梯度自动累加至同一缓冲区。
 
@@ -360,7 +360,7 @@ class MiniQwen38(nn.Module):
 
 再看 `HybridBlock` 与 `MiniQwen38` 的装配闭合。判据 `(layer_idx + 1) % 4 == 0` 让前 3 层自动实例化无旋转编码的线性层，仅在第 4 层挂载消费 `self.cos / self.sin` 缓冲区的全局门控层。全部残差出口矩阵均打上 `_res_proj = True` 标记，由 `_init_weights` 统一按深度倒数开方缩小初值标准差，末尾再经 `shift_logits` 与 `shift_labels` 错位拉平送入单精度交叉熵。
 
-> **常见误区**：在 `GatedDeltaNet` 短卷积设 `padding=3` 后忘记截取 `[..., :S]`，或在 `GatedGQA` 中把 `repeat_interleave(rep, 1)` 误写成 `repeat(1, rep, 1, 1)`。双侧填充会在右侧多出 3 个槽位并使当前步偷看未来词；`repeat` 则会把键值头交错排成 `[0, 1, 0, 1]`，打乱分组共享契约[[3]](https://arxiv.org/abs/2412.06464)[[13]](https://arxiv.org/abs/2305.13245)。因果卷积填充后务必截前 `S` 步，键值广播一律使用 `repeat_interleave`。
+> **常见误区**：在 `GatedDeltaNet` 短卷积设 `padding=3` 后忘记截取 `[..., :S]`，或在 `GatedGQA` 中把 `repeat_interleave(rep, 1)` 误写成 `repeat(1, rep, 1, 1)`。双侧填充会在右侧多出 3 个槽位并使当前步偷看未来词；`repeat` 则会把键值头交错排成 `[0, 1, 0, 1]`，打乱分组共享规则[[3]](https://arxiv.org/abs/2412.06464)[[13]](https://arxiv.org/abs/2305.13245)。因果卷积填充后务必截前 `S` 步，键值广播一律使用 `repeat_interleave`。
 
 右移错位切片封堵了残差自泄漏捷径，深度缩放与词表解耦稳住了起步方差与梯度方向。但在把代码交给海量语料连跑几十个小时之前，怎样只花 10 秒做一次严谨的“点火验车”，把潜在的死梯度断路或换轴错位尽早揪出来？下一章看单批冒烟测试。
 
@@ -370,13 +370,13 @@ class MiniQwen38(nn.Module):
 
 遵循 Karpathy 在 `nanoGPT` 中倡导的工程准则，任何新架构上集群前，必须先在本地 CPU 或消费卡上花 10 秒跑通**单批次 50 步过拟合冒烟测试**（Smoke Test），确认计算图无误再签发集群准入证[[10]](https://github.com/karpathy/nanoGPT)。
 
-### 4.1 三条冒烟门禁
+### 4.1 三条冒烟检查项
 
-冒烟测试的设置只有几项。我们固定抽取 1 个微型随机批次（设 `B = 2, S = 17`，右移后共 32 个预测词元，词表 4096），并关闭一切随机丢弃。优化器挂载解耦 AdamW：二维权重设衰减 0.01，一维 RMSNorm 缩放向量设免衰减 0.0，原地连续更新 50 步[[10]](https://github.com/karpathy/nanoGPT)[[19]](https://pytorch.org/docs/stable/generated/torch.optim.AdamW.html)。健康模型必须连过三道硬门禁：
+冒烟测试的设置只有几项。我们固定抽取 1 个微型随机批次（设 `B = 2, S = 17`，右移后共 32 个预测词元，词表 4096），并关闭一切随机丢弃。优化器挂载解耦 AdamW：二维权重设衰减 0.01，一维 RMSNorm 缩放向量设免衰减 0.0，原地连续更新 50 步[[10]](https://github.com/karpathy/nanoGPT)[[19]](https://pytorch.org/docs/stable/generated/torch.optim.AdamW.html)。健康模型必须连过三道硬检查：
 
-- **门禁一**（第 0 步盲猜熵校验）。第 0 步尚未更新参数时，受深度缩放与栈顶 `final_norm` 约束，初始 `logits` 围绕零点对称波动[[18]](https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf)。模型对全词表近似给出均匀盲猜概率，理论初始损失严格等于 $`\ln V`$ [[17]](https://pytorch.org/docs/stable/generated/torch.nn.CrossEntropyLoss.html)。`MiniQwen38` 必紧贴 8.3178 nats，真机案例模型必紧贴 12.4225 nats。实测偏差超 0.5 即存在初始化异常或漏加归一化。
-- **门禁二**（参数注册与第 1 步活梯度扫描）。开训前先确认所有子层都注册进了模块树。首次执行 `loss.backward()` 后，立即遍历 `model.named_parameters()`。每一个可训张量都必须满足梯度非空、零 `NaN` 且最大绝对值严格大于零。哪怕单个分支矩阵报零梯度，也说明计算图在该支路发生了静默断路。
-- **门禁三**（50 步平滑破 0.05 与续写互证）。固定单批迭代 50 步内，损失须从 8.32 平滑跌破 0.05 nats（困惑度低于 1.05）。跑完 50 步后喂入句首词元做贪心续写，模型必须逐字还原原句后续词元。
+- **检查一**（第 0 步盲猜熵校验）。第 0 步尚未更新参数时，受深度缩放与栈顶 `final_norm` 约束，初始 `logits` 围绕零点对称波动[[18]](https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf)。模型对全词表近似给出均匀盲猜概率，理论初始损失严格等于 $`\ln V`$ [[17]](https://pytorch.org/docs/stable/generated/torch.nn.CrossEntropyLoss.html)。`MiniQwen38` 必紧贴 8.3178 nats，真机案例模型必紧贴 12.4225 nats。实测偏差超 0.5 即存在初始化异常或漏加归一化。
+- **检查二**（参数注册与第 1 步活梯度扫描）。开训前先确认所有子层都注册进了模块树。首次执行 `loss.backward()` 后，立即遍历 `model.named_parameters()`。每一个可训张量都必须满足梯度非空、零 `NaN` 且最大绝对值严格大于零。哪怕单个分支矩阵报零梯度，也说明计算图在该支路发生了静默断路。
+- **检查三**（50 步平滑破 0.05 与续写互证）。固定单批迭代 50 步内，损失须从 8.32 平滑跌破 0.05 nats（困惑度低于 1.05）。跑完 50 步后喂入句首词元做贪心续写，模型必须逐字还原原句后续词元。
 
 ![单批冒烟能拦下三类故障，漏写 final_norm 却能溜过去](assets/10-tiny-model/fig-05.svg)
 
@@ -386,9 +386,9 @@ class MiniQwen38(nn.Module):
 
 ### 4.2 四类病态曲线指纹
 
-下方脚本封装了可直接检验第 3 章 `MiniQwen38` 的三门禁验车函数 `verify_mini_qwen38`，并把健康主干与四类人为故障逐一送检，输出为本机实跑结果[[10]](https://github.com/karpathy/nanoGPT)[[17]](https://pytorch.org/docs/stable/generated/torch.nn.CrossEntropyLoss.html)[[19]](https://pytorch.org/docs/stable/generated/torch.optim.AdamW.html)。
+下方脚本封装了可直接检验第 3 章 `MiniQwen38` 的三项验车函数 `verify_mini_qwen38`，并把健康主干与四类人为故障逐一送检，输出为本机实跑结果[[10]](https://github.com/karpathy/nanoGPT)[[17]](https://pytorch.org/docs/stable/generated/torch.nn.CrossEntropyLoss.html)[[19]](https://pytorch.org/docs/stable/generated/torch.optim.AdamW.html)。
 
-*MiniQwen38 单批次 50 步冒烟验车台：三门禁硬断言与四类人为故障对照（片段，接在第 3 章代码之后运行）*
+*MiniQwen38 单批次 50 步冒烟验车台：三项硬断言与四类人为故障对照（片段，接在第 3 章代码之后运行）*
 
 ```python
 import math
@@ -480,9 +480,9 @@ for tag, build, kw in cases:
 
 病态 3 说明了入口那道属性扫描为什么必须有。子层装进普通 `list` 后，`model.parameters()` 里只剩 3 个张量（健康模型是 44 个）。中间 4 层既不进优化器，也不出现在 `named_parameters()` 里，单靠首步死梯度扫描根本看不见它们。
 
-末尾的贪心续写守住真实生成闭环。健康主干第 50 步损失降到 0.0（四位小数），续写还原率 100%。病态 1 漏写右移切片，损失同样归零，续写准确率却是 0%，只有续写这一步能拆穿它。病态 4 把学习率开到 0.2，50 步后损失仍停在 2.1745，被门禁三拦下。
+末尾的贪心续写守住真实生成链路。健康主干第 50 步损失降到 0.0（四位小数），续写还原率 100%。病态 1 漏写右移切片，损失同样归零，续写准确率却是 0%，只有续写这一步能拆穿它。病态 4 把学习率开到 0.2，50 步后损失仍停在 2.1745，被第三项检查拦下。
 
-病态 2 是本机实跑暴露的盲区：漏写栈顶 `final_norm` 的 4 层小模型，首步损失 8.3162 照样紧贴 $`\ln V`$，三道门禁全部放行。小初始化下残差流幅值还没放大，单批冒烟抓不住它，只能靠代码审查或核对 `final_norm` 是否在模块树里。
+病态 2 是本机实跑暴露的盲区：漏写栈顶 `final_norm` 的 4 层小模型，首步损失 8.3162 照样紧贴 $`\ln V`$，三道检查全部放行。小初始化下残差流幅值还没放大，单批冒烟抓不住它，只能靠代码审查或核对 `final_norm` 是否在模块树里。
 
 在此基础上，建议再补一道三行代码的**因果前缀不变性单测**。在 `model.eval()` 模式下构造两条输入序列：前半段词元完全相同，后半段词元随机替换。分别算出两次前向的 `logits` 后，前半段槽位的输出最大绝对误差必须严格低于 `1e-6`。
 
@@ -493,7 +493,7 @@ for tag, build, kw in cases:
 | **① 首步爆炸或直接 NaN** | $`\mathcal{L}_0 \gt 8.82`$ 或首步报 `NaN`；本机实跑中漏写 `final_norm` 未触发此项 | 漏写栈顶 `final_norm`；漏做 $`1/\sqrt{2L}`$ 缩放；因果掩码漏写 `diagonal=1` 遮死首词；GDN 漏做 `q, k` 单位化 | 补齐封口归一与残差缩放；核实严格上三角掩码；断言 $`\|\mathcal{L}_0 - \ln V\| \lt 0.5`$ |
 | **② 损失归零的假收敛** | 损失照常归零，贪心续写准确率远低于 100%（本机实跑为 0%） | 交叉熵漏切 `logits[:, :-1]` 与 `ids[:, 1:]` 自泄漏；掩码极性写反或短卷积右填充越界偷看未来词 | 修正首尾错位切片与卷积 `[..., :S]`；追加篡改未来后缀断言前序 `logits` 零变化 |
 | **③ 静默死梯度断图** | 损失照常下降；普通 `list` 时注册参数只剩 3 个张量 | 误用普通 `list` 替代 `nn.ModuleList`；递推循环误包 `no_grad` 或 `.detach()`；门控初值锁死全零 | 容器统一用 `nn.ModuleList`；开训前扫描属性拦截普通 `list`，首步反向后断言全体可训参数梯度非零有限 |
-| **④ 卡在高位平台或剧烈震荡** | 50 步后损失仍远高于 0.05（学习率 0.2 时停在 2.1745） | 多头合并漏调 `transpose(1, 2)` 直接 `view` 搅乱位置轴；学习率差两个量级；漏调 `opt.zero_grad()` | 严守换轴后 `.contiguous().view(...)` 对称契约；单批冒烟设 `lr=3e-3~5e-3` 并加范数裁剪 |
+| **④ 卡在高位平台或剧烈震荡** | 50 步后损失仍远高于 0.05（学习率 0.2 时停在 2.1745） | 多头合并漏调 `transpose(1, 2)` 直接 `view` 搅乱位置轴；学习率差两个量级；漏调 `opt.zero_grad()` | 严守换轴后 `.contiguous().view(...)` 对称约定；单批冒烟设 `lr=3e-3~5e-3` 并加范数裁剪 |
 
 > **常见误区**：多头加权 `attn @ v`（形状 `(B, nh, S, dh)`）后，漏写 `.transpose(1, 2)` 就直接调 `.reshape(B, S, D)`。因为元素总数相等，代码零报错，甚至连单批 50 步过拟合冒烟也能靠记忆力全部通过；但强行变形会把不同时间步揉进同一行并混入未来特征，只有前文的因果前缀不变性单测能报出前半段 `logits` 偏差。拆分与合并的 `transpose(1, 2)` 必须成对出现，合并应写为 `.transpose(1, 2).contiguous().view(B, S, D)`。
 
@@ -505,11 +505,11 @@ for tag, build, kw in cases:
 
 ### 5.1 L2 模型结构层全栈总账与投卡前核对清单
 
-下图将 L2 四篇的核心算子、张量形状契约，以及案例模型、某 MLA 模型与某万亿 MoE 三大前沿架构在各插槽的真实落点汇入同一张总图。
+下图将 L2 四篇的核心算子、张量形状约定，以及案例模型、某 MLA 模型与某万亿 MoE 三大前沿架构在各插槽的真实落点汇入同一张总图。
 
 ![L2 模型结构四篇全栈合龙：从原始字节流到百亿混合主干与右移梯度闭环](assets/10-tiny-model/fig-06.svg)
 
-> 📌 **上线前核对清单：将模型代码推向预训练集群前的 8 项必检硬门禁**
+> 📌 **上线前核对清单：将模型代码推向预训练集群前的 8 项必检校验项**
 >
 > - **恒宽残差主干与栈顶封口**。确认主干全程保持 `(B, S, d_model)`，子层走 `Pre-RMSNorm` 旁路读取与原位加回。确认 `lm_head` 前已补齐 `final_norm`（百层深网评估 `Block AttnRes`）[[5]](https://arxiv.org/abs/2603.15031)。
 > - **混合序列层因果严密性**。确认全局层掩码设 `diagonal=1` 并用 `repeat_interleave` 广播键值。确认线性 GDN 短卷积截断 `[..., :S]`、查询键做 L2 归一化且状态驻留 FP32[[2]](https://huggingface.co/Qwen/Qwen3.8-27B/blob/main/config.json)。
@@ -544,19 +544,15 @@ for tag, build, kw in cases:
 
 **参考解析**：正确换轴后第 0 步拼出头 0 与头 1 的第 0 步，即 `[10, 10, 10, -10, -10, -10]`。直接 `reshape` 按内存顺序读取前 6 个数，全部取自头 0 的第 0 步与**第 1 步**，拼出全 10 向量。位置 0 直接读入未来位置 1 的特征，破坏了因果隔离。
 
-### 5.3 诚实清单：未核实与有时效的说法
+### 5.3 适用边界
 
-1. Kimi K3 长文提速 1M 相比 128K 达 6.3 倍。为什么不确定：官方演示数据仅供参考，未纳入规范推导。怎样核实：在纯推理延迟视角与 KV 缓存成本核算中找出不匹配的地方。
-2. DeepSeek-V4.1-Flash 全局 KV 压至 890 B/tok。为什么不确定：官方尚未开源完整配置，CSA2 闪电索引器与 Engram 机制的实际节省尚需独立验证。怎样核实：等待官方 config.json 公布或通过模型卡推理时延数据反推。
-3. 案例模型原生 MTP 头单步平均接受率 4.80 词。为什么不确定：官方报告中未明确提及详细的批大小与上下文长度条件。怎样核实：在统一的测试集上独立复现投机解码流程。
+1. **Kimi K3 长文提速比依赖具体服务配置**。1M 相比 128K 达 6.3 倍的提速数据来自官方演示，未纳入本文理论推导，实际延迟需在目标推理引擎与并发条件下独立复测。
+2. **DeepSeek-V4.1-Flash 的全局 KV 压减数据需以开源配置为准**。CSA2 闪电索引器与 Engram 机制的压缩效果尚待官方完整配置公开后独立复核。
+3. **案例模型原生 MTP 头接受率受批次与上下文长度影响**。4.80 词的平均单步接受率引自公开报告，未附带统一的批大小与序列长度测试条件，部署前需在目标测试集上复现投机解码收益。
 
-### 5.4 修订记录与下一步
+### 5.4 接下来的问题在哪
 
-| 日期 | 改了什么 |
-|---|---|
-| 2026-11-20 | 按全系列规范重新修订。降低前沿模型密度，缩短标题至≤22 汉字，删除戏剧化词汇，补充规范的诚实清单与修订记录，代码块输出移至独立代码块。 |
-
-走到这里，我们终于走通了整个 **L2 模型结构层**的收官闭环。你已亲手总装出复刻 3:1 混合基因的 `MiniQwen38`，并用十秒单批冒烟验车验证了计算图正确性。
+走到这里，我们终于完成了整个 **L2 模型结构层**的收官实战。你已亲手总装出复刻 3:1 混合基因的 `MiniQwen38`，并用十秒单批冒烟验车验证了计算图正确性。
 
 但请看清工程边界：1 个固定微批过拟合成功只证明模型计算图通畅。要想训出真正懂知识、会写代码的基座大模型，面对 TB 级原始网页，怎样搭建清洗去重与文档拼接流水线？怎样配好学习率调度并跑通第一轮真实预训练？下一篇 [ZTL-11｜训练｜从语料到一轮小预训练](./11-pretrain.md) 正式开启 **L3 预训练系统层**。
 

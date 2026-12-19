@@ -4,9 +4,9 @@
 >
 > **使用方式与先修要求**：本篇位居 L5 推理与服务系统层第五站。阅读前建议先熟悉两栏缓存账与键值压缩（第 06、08 篇）、思考预算治理（第 18 篇）、分页调度与量化账单（第 19、21 篇）及无损投机解码（[ZTL-22｜系统｜让草稿减少解码开销](./22-speculative.md)）。全篇跟踪一套日均百亿词调用的企业编程助手集群：以 Qwen3.8-27B（案例 P 池）为主轴并对照 `DeepSeek-V3/V4`（案例 D 池）与 Kimi K3。业务流量前提（均入 16K / 均出 500、高峰 10.5 req/s、前缀命中率 `12.5% -> 78.4%`、潮汐系数 0.55）为建模设定参数，洪峰背压 Goodput、跨机 RDMA 耗时、3P5D 容量与百万词成本均由配套确定性仿真与 Roofline 求解器实算给出。
 >
-> **动手实践**：第 2 章内嵌 Kubernetes 三探针契约，以及流式断连回收配 `HTTP 429` 背压的离散事件仿真器；第 4 章交付跨机 `xPyD` 配比、多代架构 RDMA 搬运耗时及百万词元成本求解脚本。
+> **动手实践**：第 2 章内嵌 Kubernetes 三探针配置规范，以及流式断连回收配 `HTTP 429` 背压的离散事件仿真器；第 4 章交付跨机 `xPyD` 配比、多代架构 RDMA 搬运耗时及百万词元成本求解脚本。
 
-**主线位置**：上一篇 [ZTL-22｜系统｜让草稿减少解码开销](./22-speculative.md) 用轻量草稿突破了单机解码带宽限制并给出批度熔断门禁。本篇将视野拉升至多副本生产集群，解决尾延迟定容、百秒冷启护航、混合架构跨轮缓存与预填解码分离成本核算；下一篇 [ZTL-24｜系统｜长上下文与混合专家怎样改变账单](./24-long-context-moe.md) 将拆解万亿混合专家（MoE）与百万长窗卸载。
+**主线位置**：上一篇 [ZTL-22｜系统｜让草稿减少解码开销](./22-speculative.md) 用轻量草稿突破了单机解码带宽限制并给出批度熔断阈值。本篇将视野拉升至多副本生产集群，解决尾延迟定容、百秒冷启护航、混合架构跨轮缓存与预填解码分离成本核算；下一篇 [ZTL-24｜系统｜长上下文与混合专家怎样改变账单](./24-long-context-moe.md) 将拆解万亿混合专家（MoE）与百万长窗卸载。
 
 ## 导读：先给结论
 
@@ -22,7 +22,7 @@
 
 ## 第 1 章：生产容量标尺与 P99 SLO 约束
 
-研发平台准备将内部编程助手推向生产，承接日均百亿词元的多轮代码重构与排障流量（均入 16,000 词仓库上下文、均出 500 词思考与代码补丁），主力节点采用 8×H100 SXM5 80GiB 运行 Qwen3.8-27B[[6]](https://huggingface.co/Qwen/Qwen3.8-27B/blob/main/config.json)[[12]](https://resources.nvidia.com/en-us-tensor-core/nvidia-tensor-core-gpu-datasheet)。上线前若用离线闭环脚本灌入 256 路并发把 GPU 压到 98% 满载，测出的高裸吞吐会制造严重错觉——切入同速率开环真实流量几分钟内，排队积压便会把首字等待拉爆至数秒、有效完单率腰斩[[1]](https://arxiv.org/abs/2401.09670)。
+研发平台准备将内部编程助手推向生产，承接日均百亿词元的多轮代码重构与排障流量（均入 16,000 词仓库上下文、均出 500 词思考与代码补丁），主力节点采用 8×H100 SXM5 80GiB 运行 Qwen3.8-27B[[6]](https://huggingface.co/Qwen/Qwen3.8-27B/blob/main/config.json)[[12]](https://resources.nvidia.com/en-us-tensor-core/nvidia-tensor-core-gpu-datasheet)。上线前若用离线闭环压测脚本灌入 256 路并发把 GPU 压到 98% 满载，测出的高裸吞吐会制造严重错觉——切入同速率开环真实流量几分钟内，排队积压便会把首字等待推高至数秒、有效完单率腰斩[[1]](https://arxiv.org/abs/2401.09670)。
 
 ### 1.1 双维度 P99 SLO 与有效吞吐（Goodput）方程
 
@@ -41,9 +41,9 @@
 
 ### 1.2 排队放大与定容基线
 
-先由**利特尔法则**（Little's Law）$`L = \lambda \cdot W`$ 核算驻留并发数[[15]](https://arxiv.org/abs/2309.06180)：设单副本到达率 5.0 req/s、首词 0.35 s、输出 500 词每词 0.020 s，在途时长 10.35 s，引擎时刻挂着约 52 路活跃序列。纯 GQA 基线 Qwen3-32B（256 KiB/tok）跑 16.5K 窗口 52 路仅 KV 就要占 219.6 GiB[[16]](https://arxiv.org/abs/2505.09388)；换成 Qwen3.8-27B（48 层 GDN 定长态 144 MiB，16 层全局 GQA 仅 64 KiB/tok），单路 16.5K 仅占 1.03 GiB KV 加 0.14 GiB 状态，单张 80 GiB H100 装下 BF16 权重（54 GB）或 FP8 权重（27 GB）后可独立承载数十路长窗并发，小团队用单张 32 GiB RTX 5090 装 FP8 也能跑通低并发闭环[[6]](https://huggingface.co/Qwen/Qwen3.8-27B/blob/main/config.json)[[12]](https://resources.nvidia.com/en-us-tensor-core/nvidia-tensor-core-gpu-datasheet)。
+先由**利特尔法则**（Little's Law）$`L = \lambda \cdot W`$ 核算驻留并发数[[15]](https://arxiv.org/abs/2309.06180)：设单副本到达率 5.0 req/s、首词 0.35 s、输出 500 词每词 0.020 s，在途时长 10.35 s，引擎时刻挂着约 52 路活跃序列。纯 GQA 基线 Qwen3-32B（256 KiB/tok）跑 16.5K 窗口 52 路仅 KV 就要占 219.6 GiB[[16]](https://arxiv.org/abs/2505.09388)；换成 Qwen3.8-27B（48 层 GDN 定长态 144 MiB，16 层全局 GQA 仅 64 KiB/tok），单路 16.5K 仅占 1.03 GiB KV 加 0.14 GiB 状态，单张 80 GiB H100 装下 BF16 权重（54 GB）或 FP8 权重（27 GB）后可独立承载数十路长窗并发，小团队用单张 32 GiB RTX 5090 装 FP8 也能跑通低并发完整流程[[6]](https://huggingface.co/Qwen/Qwen3.8-27B/blob/main/config.json)[[12]](https://resources.nvidia.com/en-us-tensor-core/nvidia-tensor-core-gpu-datasheet)。
 
-显存装得下不代表算力队列能打满。设利用率为 $`\rho \in (0, 1)`$ 、服务均值为 $`\bar{s}`$ 、到达与服务变异系数平方为 $`c_a^2`$ 与 $`c_s^2`$ ，由 M/G/1 排队论 Kingman 近似式可得期望排队等待：
+显存装得下，算力队列仍不能长期满载。设利用率为 $`\rho \in (0, 1)`$ 、服务均值为 $`\bar{s}`$ 、到达与服务变异系数平方为 $`c_a^2`$ 与 $`c_s^2`$ ，由 M/G/1 排队论 Kingman 近似式可得期望排队等待：
 
 ```math
 W_q \approx \frac{c_a^2 + c_s^2}{2} \cdot \frac{\rho}{1 - \rho} \cdot \bar{s} \propto \frac{\rho}{1 - \rho}
@@ -55,12 +55,12 @@ W_q \approx \frac{c_a^2 + c_s^2}{2} \cdot \frac{\rho}{1 - \rho} \cdot \bar{s} \p
 
 | 定容与评估维度 | 离线裸吞吐跑分（Offline Peak Throughput） | 在线有效吞吐定容（SLO-Constrained Goodput） |
 |---|---|---|
-| 流量发压模型 | 闭环固定并发（前单返才发后单），掩盖无界排队积压 | 开环泊松或生产轨迹回放（按 QPS 阶梯扫描拐点） |
+| 流量发压模型 | 闭环压测固定并发（前单返才发后单），掩盖无界排队积压 | 开环泊松或生产轨迹回放（按 QPS 阶梯扫描拐点） |
 | 延迟与质量裁决 | 零门槛：首字等 10 秒、半途截断的词元照单全收 | 双红线一票否决（`P99 TTFT ≤ 500 ms` 且 `TPOT ≤ 25～30 ms`） |
 | 安全负载水位 | 盲目追求 $`\rho \to 98\%`$ 饱和压榨，放大项飙至 49 倍 | 锁定 $`\rho \le 80\%`$ 拐点左侧，留余量吸收突发尖峰 |
 | 典型硬件定容基线 | 按峰值 `tok/s` 除总词量拍脑袋算卡，切流即雪崩 | 单卡 5090/H100 或多机池均按拐点 Goodput 配 N+1 |
 
-> **工程陷阱：用闭环并发工具（固定 32 线程循环发请求）测算线上最大 QPS**。闭环工具在后端变慢时自动降速，队列永远不超过 32 条；真实用户属于开环到达，后端稍慢便无限堆积，切同速率流量几分钟即延迟飙升。必须采用开环速率压测（如 `--request-rate`）扫出 80% 拐点[[1]](https://arxiv.org/abs/2401.09670)[[17]](https://github.com/vllm-project/production-stack)。
+> **工程陷阱：用闭环压测并发工具（固定 32 线程循环发请求）测算线上最大 QPS**。闭环压测工具在后端变慢时自动降速，队列永远不超过 32 条；真实用户属于开环到达，后端稍慢便无限堆积，切同速率流量几分钟即延迟飙升。必须采用开环速率压测（如 `--request-rate`）扫出 80% 拐点[[1]](https://arxiv.org/abs/2401.09670)[[17]](https://github.com/vllm-project/production-stack)。
 
 ## 第 2 章：冷启与准入控制
 
@@ -74,7 +74,7 @@ W_q \approx \frac{c_a^2 + c_s^2}{2} \cdot \frac{\rho}{1 - \rho} \cdot \bar{s} \p
 - **建池与编译融合算子（约 40 秒）**：建立跨卡 NCCL 环、划分分页 KV 池与定长线性状态池，编译定制 Triton / CUTLASS 内核[[6]](https://huggingface.co/Qwen/Qwen3.8-27B/blob/main/config.json)[[19]](https://vllm.ai/blog/2026-07-27-k3)。
 - **录制多档 `CUDA Graph` 计算图（约 55 秒）**：解码期矩阵很小，Python 逐层发射微内核的主机开销常超 GPU 计算，须预先按多档批大小录制静态图[[3]](https://blog.vllm.ai/2025/01/27/v1-alpha-release.html)[[19]](https://vllm.ai/blog/2026-07-27-k3)。
 
-生产编排必须把三类探针职责拆清[[4]](https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/)[[17]](https://github.com/vllm-project/production-stack)：由 `startupProbe` 独占兜底冷启动（容忍总窗不少于冷启时长的 1.5 倍，如 `5s × 45 = 225s`，绿灯前冻结其余探针）；`readinessProbe` 确认真实预热通过后才返 200 接入网关；`livenessProbe` 配 60 秒宽窗口仅抓掉卡或 NCCL 死锁；缩容时借 `preStop` 先摘流，等在途响应吐完末词再退出。
+生产编排必须把三类探针职责拆清[[4]](https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/)[[17]](https://github.com/vllm-project/production-stack)：由 `startupProbe` 独占承接冷启动（容忍总窗不少于冷启时长的 1.5 倍，如 `5s × 45 = 225s`，绿灯前冻结其余探针）；`readinessProbe` 确认真实预热通过后才返 200 接入网关；`livenessProbe` 配 60 秒宽窗口仅抓掉卡或 NCCL 死锁；缩容时借 `preStop` 先摘流，等在途响应吐完末词再退出。
 
 ### 2.2 流式断连即时回收与 HTTP 429 快失败背压防雪崩
 
@@ -82,7 +82,7 @@ W_q \approx \frac{c_a^2 + c_s^2}{2} \cdot \frac{\rho}{1 - \rho} \cdot \bar{s} \p
 
 ![三探针解耦救活百秒冷启动，队列硬上限配 429 阻断超时雪崩](assets/23-serving/fig-03.svg)
 
-*生产级 Qwen3.8-27B 容器启动参数与 Kubernetes 三探针解耦配置契约*
+*生产级 Qwen3.8-27B 容器启动参数与 Kubernetes 三探针解耦配置*
 
 ```yaml
 command: ["python3", "-m", "sglang.launch_server"]
@@ -107,7 +107,7 @@ livenessProbe:                     # 60s 宽窗口仅抓掉卡与真死锁，绝
   failureThreshold: 4
 ```
 
-核对这份 YAML 契约，最关键的设计在于把探测路径拆成了两档。`startupProbe` 故意指向重度接口 `/health_generate`，强迫容器在挂载流量前跑完一次真实的单步生成，把 Triton 算子编译与静态图激活全部留在冷启动保护窗（225 s）内消化。待进入日常服务期后，`livenessProbe` 则切回零推理开销的轻量级 `/health` 并留出 60 s 容忍度，防止某次超长分块预填抖动引发误杀重启。接着再用一段离散事件脚本验证运行期背压与断连回收：
+核对这份 YAML 配置，最关键的设计在于把探测路径拆成了两档。`startupProbe` 故意指向重度接口 `/health_generate`，强迫容器在挂载流量前跑完一次真实的单步生成，把 Triton 算子编译与静态图激活全部留在冷启动保护窗（225 s）内消化。待进入日常服务期后，`livenessProbe` 则切回零推理开销的轻量级 `/health` 并留出 60 s 容忍度，防止某次超长分块预填抖动引发误杀重启。接着再用一段离散事件脚本验证运行期背压与断连回收：
 
 *仿真 24 QPS 突发洪峰下无界排队傻跑 vs 队列上限快返 429 配断连即回收的 Goodput 差距*
 
@@ -161,7 +161,7 @@ MaxQ=6 +断连即回收: (18.37, 0.0, 3.87, 16.6)
 
 ## 第 3 章：前缀缓存与亲和路由
 
-高可用护栏配齐后，多副本集群常面临另一处隐性浪费：每轮 16K 输入里有 13K 是固定仓库树，但 8 个副本的前缀缓存命中率却跌至 12.5%。根源有两处：网关层无状态轮询把同一会话的连续调用打散到了 8 张隔离副本，协议层拼接请求时又剥离了上一轮 `<think>` 块，切断了混合线性层的状态链[[5]](https://arxiv.org/abs/2312.07104)[[6]](https://huggingface.co/Qwen/Qwen3.8-27B/blob/main/config.json)。
+高可用保护措施配齐后，多副本集群常面临另一处隐性浪费：每轮 16K 输入里有 13K 是固定仓库树，但 8 个副本的前缀缓存命中率却跌至 12.5%。根源有两处：网关层无状态轮询把同一会话的连续调用打散到了 8 张隔离副本，协议层拼接请求时又剥离了上一轮 `<think>` 块，切断了混合线性层的状态链[[5]](https://arxiv.org/abs/2312.07104)[[6]](https://huggingface.co/Qwen/Qwen3.8-27B/blob/main/config.json)。
 
 ### 3.1 基数树复用（RadixAttention）与网关缓存亲和路由
 
@@ -225,7 +225,7 @@ T_{\mathrm{xfer}} = \frac{L_{\mathrm{xfer}} \cdot b_{\mathrm{KV}} + B_{\mathrm{s
 \mathrm{Cost}_{1\mathrm{M}} = \frac{C_{\mathrm{GPU\text{-}hr}} \times (N_P + N_D)}{\mathrm{Goodput}_{\mathrm{tok/s}} \times 3600 \times \eta_{\mathrm{traffic}}} \times 10^6
 ```
 
-以 Qwen3.8-Flash 目录价（未命中输入 1 元、输出 3 元、缓存命中输入 0.2 元 每百万词）为标尺[[10]](https://github.com/QwenLM/Qwen3.8-Flash-Next/blob/main/tech_report.pdf)[[11]](https://arxiv.org/abs/2412.19437)：每轮 16,500 总词中 12,500 词命中（0.0025 元）、3,500 词新增（0.0035 元）、500 词输出（0.0015 元），合计 0.0075 元/次，折合外部 API 盈亏基准线 0.455 元/百万总词。下面用 H100 Roofline 与 PD 分离容量求解器端到端反推单卡能力与 `V0` / `V3` 实摊成本（H100 卡时 $2.40/h、汇率 7.20、`eta = 0.55`）：
+以 Qwen3.8-Flash 目录价（未命中输入 1 元、输出 3 元、缓存命中输入 0.2 元 每百万词）为标尺[[10]](https://github.com/QwenLM/Qwen3.8-Flash-Next/blob/main/tech_report.pdf)[[11]](https://arxiv.org/abs/2412.19437)：每轮 16,500 总词中 12,500 词命中（0.0025 元）、3,500 词新增（0.0035 元）、500 词输出（0.0015 元），合计 0.0075 元/次，折合外部 API 盈亏基准线 0.455 元/百万总词。下面用 H100 Roofline 与 PD 分离容量求解器端到端反推单卡能力与 `V0`、`V3` 实摊成本（H100 卡时 $2.40/h、汇率 7.20、`eta = 0.55`）：
 
 | 服务架构与经济维度 | 同节点混部（Colocated + Chunked Prefill） | 预填-解码物理分离（Mooncake / xPyD） |
 |---|---|---|
@@ -338,11 +338,11 @@ V3 改造后 (3P5D共8卡,10.9r/s): (0.054, 0.39)
 | 四笔账核验维度 | V0 初始裸奔态（轮询混部） | V3 生产终态（亲和 + 3P5D） | 线上固化配置与监控留证字段 |
 |---|---|---|---|
 | 效果与可用性账 | 冷启 60s 误杀重启；24 QPS 洪峰 Goodput 跌剩 0.35 req/s | 225s 冷启零误杀；`MaxQ=6` 洪峰护住 18.37 req/s（零违约） | 三探针 YAML + `MaxQ=6` 快返 429 告警 |
-| 时延与吞吐账 | 单卡 0.48 req/s（8 卡节点 3.84 req/s） | 单台 8 卡 10.9 req/s（P 池 `t_p=219 ms`，D 池 `TPOT=24.8 ms`） | 开环压测归档与 `e2e_ttft` / `tpot` 分位线 |
+| 时延与吞吐账 | 单卡 0.48 req/s（8 卡节点 3.84 req/s） | 单台 8 卡 10.9 req/s（P 池 `t_p=219 ms`，D 池 `TPOT=24.8 ms`） | 开环压测归档与 `e2e_ttft`、`tpot` 分位线 |
 | 显存与缓存账 | 命中率 12.5%；断连废单占满 GDN 槽 | 命中率 78.4%；轮末检查点零重算续接，断连追回 16.6 s 卡时 | `preserve_thinking=true` + 断连 `abort` 计数 |
 | 百万词成本账 | 需 24 卡（11.6 req/s），实摊 1.09 元/M总词（亏损） | 8 卡独立承载，实摊 0.39 元/M总词（低于 0.455 元 盈亏线） | 退租 16 卡降本 64.2% |
 
-> **上线核对清单：把大模型推理引擎切入生产网关前的 8 项硬门禁**
+> **上线核对清单：把大模型推理引擎切入生产网关前的 8 项上线检查项**
 >
 > - **开环双红线 Goodput 定容**。压测采用开环泊松或轨迹回放，卡数按同时满足 P99 TTFT 与 P99 TPOT 的 80% 拐点 Goodput 反推并留 N+1 冗余[[1]](https://arxiv.org/abs/2401.09670)。
 > - **三探针职责分离免重启**。配置独占 `startupProbe`（容忍窗不少于 1.5× 冷启动时长），`readinessProbe` 经真实预热置绿，`preStop` 平滑摘流排空[[4]](https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/)。
@@ -379,19 +379,11 @@ V3 改造后 (3P5D共8卡,10.9r/s): (0.054, 0.39)
 
 本篇建立在中短窗口与常规模型规模之上。迈向超大规模场景时，整张服务账单的底层逻辑会深刻改变：一边是细粒度混合专家（MoE）大模型，从 `DeepSeek-V3 (671B)`、`Kimi K2 (1T)` 迈向 `Kimi K3 (2.8T)`[[7]](https://arxiv.org/abs/2607.24653)[[22]](https://arxiv.org/abs/2507.20534)，装权重按万亿总参买显存、前向算力却按百亿激活参计费，高并发解码下跨卡 `All-to-All` 极易成为机房瓶颈；另一边是直达 1,000,000 词元的超长上下文与三级存储卸载[[20]](https://arxiv.org/abs/2606.19348)[[23]](https://docs.sglang.io/docs/advanced_features/hicache)。2026 年 12 月开源的 **MFlashKV** 更进一步绕开 CPU 与文件系统，让 GPU warp 或昇腾 AIV 通过两阶段流式 API 直接读写 4 KiB 对齐的 NVMe SSD 裸块（每 GB KV 存储成本降约 99.4%）；同时 MiniMax-M4 报告在推理服务层引入 **EPD + AFD（EP16）** 分离与 **TDP 功耗墙能耗调优**（持续 prefill 下通过减少片外访存降低延迟约 6%，并采用 ABBA 交替基准消除热漂移）[[24]](https://arxiv.org/abs/2612.11484)。双参数账本、广域专家并行与百万长窗卸载怎样重塑推理经济学？下一篇 [ZTL-24｜系统｜长上下文与混合专家怎样改变账单](./24-long-context-moe.md) 展开分析。
 
-### 5.4 诚实清单与修订记录
+### 5.4 适用边界
 
 1. **DeepSeek-V4 缓存池结构**：官方报告给出 CSA/HCA 架构与百万上下文 KV 为 V3.2 的 10%，但未公布引擎层缓存池划分，第 3 章分池管理为推断；第 4 章 PD 分离定性讨论建立在前代 MLA 与 FP8 基础上。
 2. **Qwen3.8-Flash 阶梯定价**：输入 1 元、输出 3 元、缓存命中 0.2 元价格核查于 2026 年 11 月，长期决策以实时报价为准。
 3. **混合架构大模型通信成本**：第 5.3 节关于 MoE 跨机 All-to-All 瓶颈的论述需按具体集群拓扑与路由策略评估。
-
-**修订记录**
-
-| 日期 | 改了什么 |
-|---|---|
-| 2026-11-19 | 删除未核实规格、规范参考文献、分离代码输出块、新增诚实清单。 |
-| 2026-12-12 | 在 5.3 节补充 MiniMax-M4 / MFlashKV（arXiv:2612.11484）的加速器直驱 NVMe SSD KV、AFD 与 TDP 功耗墙能耗调优指针。 |
-| 2026-12-19 | 将全文与第 5 章总表数据统一对齐至第 2、4 章 Roofline 与离散事件求解器实算输出（`1.09 -> 0.39 元/百万总词`，3P5D 8 卡 10.9 req/s），清理模板化过渡块。 |
 
 ## 参考文献
 

@@ -14,11 +14,11 @@
 
 ## 能做什么
 
-- **按顺序读完整课程**：七层由浅入深，L1 数学 → L2 模型结构 → L3 预训练 → L4 后训练 → L5 推理服务 → L6 应用与 Agent → L7 交付。
+- **按顺序读完整课程**：七层由浅入深，依次覆盖 L1 数学、L2 模型结构、L3 预训练、L4 后训练、L5 推理服务、L6 应用与 Agent，最终到达 L7 交付。
 - **复算正文里的数字**：正文里的表格和结论都来自代码的真实输出，跑一遍就能对上。
 - **拿来当速算器**：显存两栏账、算术强度、KV 缓存、排队放大、配对检验这些脚本都只依赖标准库、NumPy 或 PyTorch CPU 版。
 
-## 怎么跑代码
+## 运行代码
 
 需要 Python 3.10 及以上（输出是在 3.11 上生成的）。
 
@@ -38,7 +38,7 @@ python3 01-matmul/ex01.py            # 单独跑一段
 
 | 路径 | 内容 |
 |---|---|
-| `book/README.md` | ZTL-00 总览：四笔账、六步闭环、七层地图、度量衡 |
+| `book/README.md` | ZTL-00 总览：四笔账、六步工程流程、七层地图、度量衡 |
 | `book/NN-*.md` | ZTL-01～30 正文 |
 | `book/assets/NN-*/fig-KK.svg` | 各篇矢量 SVG 配图，按正文出现顺序编号 |
 | `colab/NN-*.ipynb` | 各篇对应的 CPU Colab notebook |
@@ -59,7 +59,7 @@ python3 01-matmul/ex01.py            # 单独跑一段
 | `03-entropy-kl/` | ZTL-03 熵、交叉熵、困惑度与 KL | 损失函数在度量什么 |
 | `04-backprop/` | ZTL-04 链式法则与 softmax-交叉熵的梯度 | 雅可比链式法则、p−y 梯度与残差 |
 | `05-optim-norm/` | ZTL-05 优化、归一化与数值稳定 | AdamW、RMSNorm 与低精度数值稳定 |
-| `06-compute-memory-scaling/` | ZTL-06 一张纸算清算力、显存与缩放 | 2P、6PD、显存四件套与缩放定律 |
+| `06-compute-memory-scaling/` | ZTL-06 一张纸算清算力、显存与缩放 | 2P、6PD、显存四项构成与缩放定律 |
 | `07-tokenizer/` | ZTL-07 亲手实现分词 | Byte-level BPE 原理、实现与词表权衡 |
 | `08-attention/` | ZTL-08 把注意力写成矩阵 | 因果掩码、MHA、GQA 与 MLA |
 | `09-position/` | ZTL-09 让模型知道顺序 | RoPE 几何原理、KV 缓存下标与长上下文外推 |
@@ -79,7 +79,7 @@ python3 01-matmul/ex01.py            # 单独跑一段
 | `23-serving/` | ZTL-23 把模型部署成服务 | SLO 下的 Goodput、前缀缓存与 PD 分离 |
 | `24-long-context-moe/` | ZTL-24 长上下文与混合专家怎样改变账单 | 总参管存储、激活参管算力、长窗管 KV |
 | `25-retrieval/` | ZTL-25 先把相关材料找出来 | 分块、BM25 加向量混合检索与 Recall@k |
-| `26-grounding/` | ZTL-26 让回答有可追溯的依据 | 证据锚点、拒答门禁与幻觉检测 |
+| `26-grounding/` | ZTL-26 让回答有可追溯的依据 | 证据锚点、拒答校验规则与幻觉检测 |
 | `27-prompt-routing-tools/` | ZTL-27 提示、路由与工具边界 | 结构化输出、大小模型路由与工具安全闸门 |
 | `28-eval/` | ZTL-28 先写评测再改系统 | 冻结集、分层指标、配对检验与防污染 |
 | `29-agent/` | ZTL-29 Agent 的循环、记忆、权限与成本 | Workflow 与 Agent 分界、上下文压缩与熔断 |

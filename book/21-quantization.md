@@ -56,7 +56,7 @@ b_{\text{eff}} = 4 + \frac{16 + 4}{128} = 4.15625\text{ bits}
 
 ### 1.2 案例模型的分模块显存拆账
 
-就算按 4.15625 bits 计算，27B 全乘下来也只有 14.03 GB，离拆账算出的 15.43 GB 仍有差距。差额来自 Qwen3.8-27B 的敏感模块豁免契约[[2]](https://huggingface.co/Qwen/Qwen3.8-27B/blob/main/config.json)：官方配置中 `vocab_size = 248,320` 且 `tie_word_embeddings = false`，输入嵌入与输出头独立不共享（隐藏维 5120），仅头尾两张大词表就占去 2.543B 参数。
+就算按 4.15625 bits 计算，27B 全乘下来也只有 14.03 GB，离拆账算出的 15.43 GB 仍有差距。差额来自 Qwen3.8-27B 的敏感模块豁免规则[[2]](https://huggingface.co/Qwen/Qwen3.8-27B/blob/main/config.json)：官方配置中 `vocab_size = 248,320` 且 `tie_word_embeddings = false`，输入嵌入与输出头独立不共享（隐藏维 5120），仅头尾两张大词表就占去 2.543B 参数。
 
 词表直连离散入口与概率出口，强压成 4-bit 极易诱发生僻符乱码；48 层 GDN 的细小门控、卷积核与 RMSNorm（约 0.12B）也必须保留 BF16[[2]](https://huggingface.co/Qwen/Qwen3.8-27B/blob/main/config.json)。生产级 `AWQ` 包将头尾词表保留 8-bit（2.543 GB），门控与归一化保留 16-bit（0.240 GB），仅剩余 24.337B 主干压入 `g = 128` INT4（12.644 GB），三项合计达 15.43 GB（即 14.37 GiB），比粗算值多占近 2 GB。
 
@@ -156,7 +156,7 @@ Qwen3.8-27B | 拍脑袋:13.50GB | 真实拆账:15.43GB (14.37GiB) | 4090净KV池
 
 为解决全张量单刻度在 E4M3 上界 448 处的跨通道下溢，DeepSeek-V3（671B 总参）与案例模型的 FP8 版本确立了**细粒度分块原生 FP8** 规范[[2]](https://huggingface.co/Qwen/Qwen3.8-27B/blob/main/config.json)[[4]](https://arxiv.org/abs/2412.19437)：激活按 1×128 微片在线动态求刻度、权重按 128×128 子块存 FP32 刻度，且每乘完 128 通道搬回 CUDA Core 做标准 FP32 累加，克服 Hopper FP8 内部累加器尾数偏短（约 14 bits）的漂移。迈入 Blackwell（B200 / RTX 5090）代际，硬件原生支持 `NVFP4 / MXFP4` 4 位微块矩阵乘，FP4 算力较 FP8 再度翻倍；跨机服务巨型 MoE 时，vLLM 与 SGLang 进一步组合 `NVFP4 GEMM` 与 `NVFP4 MoE Dispatch`，把跨卡 All-to-All 分发激活压成 4-bit，通信流量同步削减四分之三[[17]](https://github.com/NVIDIA/Model-Optimizer)[[19]](https://docs.vllm.ai/en/latest/getting_started/quickstart.html)。
 
-| 量化计算路线 | 权重 / 激活位宽 | 底层计算单元与峰值 | 小并发 Decode 提速 | 32K 长文 Prefill 提速 |
+| 量化计算路线 | 权重与激活位宽 | 底层计算单元与峰值 | 小并发 Decode 提速 | 32K 长文 Prefill 提速 |
 |---|---|---|---|---|
 | BF16 满血基线 | 16b / 16b | H100 BF16 TC（989 TFLOPS） | 1.0×（重度卡带宽） | 1.0×（顶满 989T 屋顶） |
 | W4A16（AWQ + Marlin） | 4.16b / 16b | 寄存器反量化 + BF16 TC | 2.6× ～ 3.1×（端侧最优） | 0.92× ～ 0.98×（微慢） |
@@ -289,23 +289,23 @@ S_t = \left(I - \beta_t k_t k_t^\top\right)\mathrm{Diag}(\alpha_t)\,S_{t-1} + \b
 
 ![混合线性状态严禁低比特有损压缩，上线须废除唯 PPL 放行](assets/21-quantization/fig-05.svg)
 
-### 4.3 PPL 的失明与长链评测三道门禁
+### 4.3 PPL 的失明与长链评测三项校验
 
 `WikiText-2 PPL` 在长窗失真时几乎不动，源于两层机制：
 
 - **高频短距语法词稀释了远距孤立事实**。PPL 对全语料交叉熵取均值再求指数（见 [ZTL-03｜数学｜熵、交叉熵、困惑度与 KL](./03-entropy-kl.md)），超八成词元是短距语法模式；哪怕抹掉十万词前某行核心端口号的注意力峰，摊进分母后 PPL 波动不足 0.02，但在多针检索基准 `RULER` 上却是 0 分[[9]](https://arxiv.org/abs/2404.06654)。
 - **千步 `<think>` 自回归链会把微小偏移放大为脱轨**。教师强制测 PPL 时每步喂入标准上文，误差从不跨步累积；真实解 `MATH` 或修 SWE-bench 时模型连续自回归生成数千词，中间某步一旦因低比特抖动选错符号，错词写入上文便误导整条推理链[[2]](https://huggingface.co/Qwen/Qwen3.8-27B/blob/main/config.json)[[10]](https://arxiv.org/abs/2310.06770)。
 
-下表列出四项状态与上线评测门禁，需特别留意结构化工具调用：`<tool_call>` 与引号、花括号等控制词元处于窄概率边际，往往比闲聊更早暴露尾部 Logits 扭曲：
+下表列出四项状态与上线评测校验规则，需特别留意结构化工具调用：`<tool_call>` 与引号、花括号等控制词元处于窄概率边际，往往比闲聊更早暴露尾部 Logits 扭曲：
 
-| 状态与评测把关项 | 错误激进做法（事故现场） | 生产标准正解 | 上线硬门禁放行标准 |
+| 状态与评测把关项 | 错误激进做法（事故现场） | 生产标准正解 | 上线放行标准 |
 |---|---|---|---|
-| 全局注意力 KV 池 | 未校准裸开 `scale=1.0` 或盲开裸 `NVFP4 KV` | 主力用校准/动态 `FP8 E4M3`；仅 QAT 专训模型（V4.1）开 MXFP4 | `RULER 128K` 多针检索掉点 $`\le 1.0\%`$ [[9]](https://arxiv.org/abs/2404.06654) |
+| 全局注意力 KV 池 | 未校准裸开 `scale=1.0` 或盲开裸 `NVFP4 KV` | 主力用校准或动态 `FP8 E4M3`；仅 QAT 专训模型（V4.1）开 MXFP4 | `RULER 128K` 多针检索掉点 $`\le 1.0\%`$ [[9]](https://arxiv.org/abs/2404.06654) |
 | 线性循环态（GDN/KDA） | 跟随权重或 KV 强压成 INT4 / FP8 | 严禁低比特压缩；案例模型锁 `float32`，Kimi K3 保 BF16 | `100K+` 跨段落状态追踪与多轮思考零崩溃 |
 | 长链数理与仓库排障 | 只跑百句 `WikiText-2 PPL` 即放行 | 开启真实思考档位实测 MATH-500 与 SWE-bench | 云端 FP8 掉点 < 0.5%；端侧 AWQ ≤ 1.5%[[10]](https://arxiv.org/abs/2310.06770) |
 | 结构化工具调用 | 忽略低比特对特殊控制词元尾部的扭曲 | 回放百轮多工具 `<tool_call>` JSON 生成与语法校验 | Schema 合法解析率差距 ≤ 0.2% |
 
-> **工程陷阱：只用几百字短提示做冒烟测试就宣布 KV 量化验收通过**。键值截断与 RoPE 相位漂移随序列拉长才集中暴露，短问答正常但喂入十万字代码仓会静默漏掉关键数字。必须将 ≥100K 大海捞针与 `RULER` 列为修改 `--kv-cache-dtype` 时的必过门禁[[9]](https://arxiv.org/abs/2404.06654)[[19]](https://docs.vllm.ai/en/latest/getting_started/quickstart.html)。
+> **工程陷阱：只用几百字短提示做冒烟测试就宣布 KV 量化验收通过**。键值截断与 RoPE 相位漂移随序列拉长才集中暴露，短问答正常但喂入十万字代码仓会静默漏掉关键数字。必须将 ≥100K 大海捞针与 `RULER` 列为修改 `--kv-cache-dtype` 时的必过检查项[[9]](https://arxiv.org/abs/2404.06654)[[19]](https://docs.vllm.ai/en/latest/getting_started/quickstart.html)。
 
 ## 第 5 章：大模型量化选型总账、核对清单与自测
 
@@ -361,7 +361,7 @@ H100 80G 32K | 全BF16:11路并发 | 全栈FP8(保GDN FP32):42路并发 (扩容 
 
 | 四笔账核对轴 | RTX 4090 (24 GiB)<br>案例模型 AWQ | RTX 5090 (32 GiB)<br>案例模型 原生 FP8 | H100 (80 GiB)<br>案例模型 全栈 FP8 | Blackwell 集群<br>DeepSeek-V4 NVFP4 |
 |---|---|---|---|---|
-| 显存账（容量/并发） | 权重 14.37 GiB，单路可开 116K 窗 | 权重 25.15 GiB，稳装单卡带 `32K+` 窗 | 32K 并发从 11 路扩至 42 路（3.8×） | MoE 权重压至 1/4，V4.1 采用 QAT MXFP4 主 KV |
+| 显存账（容量与并发） | 权重 14.37 GiB，单路可开 116K 窗 | 权重 25.15 GiB，稳装单卡带 `32K+` 窗 | 32K 并发从 11 路扩至 42 路（3.8×） | MoE 权重压至 1/4，V4.1 采用 QAT MXFP4 主 KV |
 | 时延账（TTFT/TPOT） | 单流 ~58 tok/s，长 Prefill 无加速 | 单流 `60+ tok/s`，Prefill 同步翻倍 | 1,979 TFLOPS 双端提速，TTFT 降近四成 | FP4 TC 算力再翻倍，EP 通信减 75% |
 | 效果账（长链基准） | SWE/MATH 掉点约 1.1%（达标） | 掉点 < 0.4%（GDN 保 FP32） | 掉点 < 0.5%（1×128 细粒度护航） | QAT 专训保真，局部 SWA 留守 FP8 |
 | 成本账（百万词单价） | 免拆多卡，个人研发工作站自给 | 单张消费旗舰跑通近满血体验 | 单卡有效吞吐翻 2.2×，单位成本减半 | 万亿稀疏长窗单位推理成本显著下降 |
@@ -375,7 +375,7 @@ H100 80G 32K | 全BF16:11路并发 | 全栈FP8(保GDN FP32):42路并发 (扩容 
 > - **校准集覆盖真实分布**。导出 `GPTQ` 或 `AWQ` 时，按线上双语、代码与 `<think>` 比例抽样 256～512 条长样本[[1]](https://arxiv.org/abs/2306.00978)[[13]](https://arxiv.org/abs/2210.17323)。
 > - **线性循环态严守高精度**。部署 Qwen3.8-27B（GDN）或 Kimi K3（KDA）时锁定 `float32 / bfloat16`，禁压循环状态[[2]](https://huggingface.co/Qwen/Qwen3.8-27B/blob/main/config.json)[[16]](https://arxiv.org/abs/2607.24653)。
 > - **禁止未专训模型裸开 FP4 KV**。线上 KV 量化以校准 FP8 为底线，仅对 QAT 专训模型（如 V4.1）开启 `MXFP4 KV`[[8]](https://arxiv.org/abs/2606.19348)[[19]](https://docs.vllm.ai/en/latest/getting_started/quickstart.html)。
-> - **用长链真门禁替代单一 PPL**。切流前跑通 `≥100K RULER`、`SWE-bench / MATH` 与 JSON 工具调用回归[[9]](https://arxiv.org/abs/2404.06654)[[10]](https://arxiv.org/abs/2310.06770)。
+> - **用长链基准校验替代单一 PPL**。切流前跑通 `≥100K RULER`、`SWE-bench / MATH` 与 JSON 工具调用回归[[9]](https://arxiv.org/abs/2404.06654)[[10]](https://arxiv.org/abs/2310.06770)。
 
 ### 5.2 自测题与参考解析
 
@@ -403,18 +403,9 @@ H100 80G 32K | 全BF16:11路并发 | 全栈FP8(保GDN FP32):42路并发 (扩容 
 
 量化始终是以可控近似换取容量、带宽与低位算力的有损权衡。进入金融风控、核心代码合成或强化学习采样现场时，还会遇到两道刚性限制：合规要求输出词元分布与原版模型在数学上 100.00% 无损等价，且自回归解码每吐一词必重读全网权重的串行瓶颈仍在。不改主模型任何数值精度，如何借低并发空转算力先猜一串词、再读一次权重批量核验，把单流解码再提速 3 倍？下一篇 [ZTL-22｜系统｜让草稿减少解码开销](./22-speculative.md) 拆解无损投机解码。
 
-### 5.4 诚实清单与修订记录
-
-**诚实清单：未核实与有时效的说法**
+### 5.4 适用边界
 
 1. 混合架构条件下 GDN 与 KDA 是否可用 TensorFloat32 的权衡分析：目前基于开源实现与工程报告，官方 QAT 训练可能改变精度底线，需按目标模型卡校准。
-
-**修订记录**
-
-| 日期 | 改了什么 |
-|---|---|
-| 2026-11-19 | 按全系列规范修订：精简标题、统一模型简称、代码块改用真实输出、新增诚实清单。 |
-| 2026-12-19 | 修正第 1 章笔误（“走得更深”），精简模板化过渡块。 |
 
 ## 参考文献
 

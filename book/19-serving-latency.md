@@ -14,7 +14,7 @@
 
 ## 导读：先给结论
 
-- **诊慢须先把总耗时拆成排队等待、首字预填与流式步时三笔正交账**。首词延迟等于排队加预填耗时，决定白屏体感；每词耗时 TPOT 与瞬时间隔 ITL 决定流式顺滑度。预填行数大属算力受限，小批解码行数小属带宽受限，单看 `GPU-Util = 100%` 会把等显存误判成算力满载[[1]](https://www2.eecs.berkeley.edu/Pubs/TechRpts/2008/EECS-2008-134.pdf)[[2]](https://docs.nvidia.com/deeplearning/performance/dl-performance-matrix-multiplication/index.html)。
+- **诊慢须先把总耗时拆成排队等待、首字预填与流式步时三笔正交账**。首词延迟等于排队加预填耗时，决定白屏等待感受；每词耗时 TPOT 与瞬时间隔 ITL 决定流式顺滑度。预填行数大属算力受限，小批解码行数小属带宽受限，单看 `GPU-Util = 100%` 会把等显存误判成算力满载[[1]](https://www2.eecs.berkeley.edu/Pubs/TechRpts/2008/EECS-2008-134.pdf)[[2]](https://docs.nvidia.com/deeplearning/performance/dl-performance-matrix-multiplication/index.html)。
 - **拉大批度能成倍提升线性层吞吐，却救不了独立请求的缓存带宽**。并发远小于隐藏维时，线性层算术强度近似等于批大小，跨过 H100 脊点 295 前吞吐近线性上升；但私有 KV 强度固定在低位，48 层 GDN 状态每步也须按路独立读写，共同构成第二道带宽墙[[3]](https://resources.nvidia.com/en-us-tensor-core/nvidia-tensor-core-gpu-datasheet)[[4]](https://arxiv.org/abs/2305.13245)[[5]](https://huggingface.co/Qwen/Qwen3.8-27B/blob/main/config.json)。
 - **从分页块表升级到统一双向混合池，既消除碎片又管住状态槽上限**。`PagedAttention` 把内部浪费控在尾块并靠写时复制共享前缀；面对 Qwen3.8-27B 与 Kimi K3，SGLang 与 vLLM 用连续大池两端相向分配消除预划孤岛，再靠块对齐状态检查点续算公共前缀[[6]](https://arxiv.org/abs/2309.06180)[[7]](https://docs.vllm.ai/en/latest/design/v1/index.html)[[8]](https://github.com/sgl-project/sglang/tree/main/python/sglang/srt)[[9]](https://arxiv.org/abs/2607.24653)。
 - **统一令牌预算分块混批配异步重叠调度，解决长单插队阻塞吐字的问题**。旧连续批遇 32K 整块插队会独占 GPU 近半秒；设预算 2048 先保底活跃解码，将长预填对齐 64 词块切碎搭车读权重，再叠 CPU 提前排批藏起毫秒气泡，离散事件仿真将老用户最大停顿压回 20.5 ms[[10]](https://www.usenix.org/system/files/osdi22-yu.pdf)[[11]](https://arxiv.org/abs/2403.02310)[[12]](https://arxiv.org/abs/2312.07104)。
@@ -38,7 +38,7 @@
 T_{\text{e2e}} = T_{\text{queue}} + T_{\text{prefill}} + (N_{\text{out}} - 1)\cdot\mathrm{TPOT}, \qquad \mathrm{TTFT} = T_{\text{queue}} + T_{\text{prefill}}
 ```
 
-式中各项指标各司其职：**排队等待时间** $`T_{\text{queue}}`$ 是请求进入网关后等待空闲缓存块、状态槽或令牌预算的空等毫秒数；**预填充耗时** $`T_{\text{prefill}}`$ 是 GPU 扫完提示词、写入初始缓存并算出第 1 个生成词的时长；两者相加构成**首词延迟**（TTFT），决定白屏等待时间。首词生成后，相邻两词抵达客户端的瞬时间隔叫**词间延迟**（ITL），全序列各解码步均值则是**每输出词时间**（TPOT）[[7]](https://docs.vllm.ai/en/latest/design/v1/index.html)[[11]](https://arxiv.org/abs/2403.02310)。人类流畅默读约每秒 10～15 词，稳住 `TPOT ≤ 35 ms` 即可保证顺滑阅读体感。但必须警惕均值陷阱：即便 200 词回复的平均 TPOT 仅 26 ms，只要第 80 步被插队阻塞 500 ms，光标照样卡死。因此生产压测不看裸吞吐，只认同时达标双重 SLO 的**有效吞吐**（Goodput）。
+式中各项指标各司其职：**排队等待时间** $`T_{\text{queue}}`$ 是请求进入网关后等待空闲缓存块、状态槽或令牌预算的空等毫秒数；**预填充耗时** $`T_{\text{prefill}}`$ 是 GPU 扫完提示词、写入初始缓存并算出第 1 个生成词的时长；两者相加构成**首词延迟**（TTFT），决定白屏等待时间。首词生成后，相邻两词抵达客户端的瞬时间隔叫**词间延迟**（ITL），全序列各解码步均值则是**每输出词时间**（TPOT）[[7]](https://docs.vllm.ai/en/latest/design/v1/index.html)[[11]](https://arxiv.org/abs/2403.02310)。人类流畅默读约每秒 10～15 词，稳住 `TPOT ≤ 35 ms` 即可保证顺滑阅读体验。但必须警惕均值陷阱：即便 200 词回复的平均 TPOT 仅 26 ms，只要第 80 步被插队阻塞 500 ms，光标照样卡死。因此生产压测不看裸吞吐，只认同时达标双重 SLO 的**有效吞吐**（Goodput）。
 
 ![端到端耗时必须拆成排队、预填充与逐词解码三笔正交账](assets/19-serving-latency/fig-02.svg)
 
@@ -62,7 +62,7 @@ T_{\text{e2e}} = T_{\text{queue}} + T_{\text{prefill}} + (N_{\text{out}} - 1)\cd
 | 裸总吞吐 `TPS` | 单实例每秒产出的全部输出词数（tokens/s） | 并发批大小 $`B`$ 摊薄只读权重读取的倍率 | 仅反映硬件吞吐水位，未剔除超时违约废单 |
 | 有效吞吐 Goodput | 同时达标 TTFT 与 TPOT 双重 SLO 的吞吐（tok/s） | 算力、带宽、双态内存池与分块调度的综合均衡点 | 容量压测与核算每百万词真实成本的唯一准绳 |
 
-> **工程陷阱：一见 `nvidia-smi` 里 `GPU-Util = 100%`，就判定算力打满并申请加卡**。GPU-Util 只统计采样期内至少有一个 SM 驻留未退出线程块的时间占比；哪怕 SM 全程空等 HBM 搬运权重、浮点吞吐不足峰值 1%，只要内核未退出就一律记作 100%。应改查 DCGM 探针的 `SM_TENSOR_ACTIVE` 与 `DRAM_ACTIVE`，再结合三段延迟定位瓶颈[[2]](https://docs.nvidia.com/deeplearning/performance/dl-performance-matrix-multiplication/index.html)[[3]](https://resources.nvidia.com/en-us-tensor-core/nvidia-tensor-core-gpu-datasheet)。
+> **工程陷阱：一见 `nvidia-smi` 里 `GPU-Util = 100%`，就判定算力饱和并申请加卡**。GPU-Util 只统计采样期内至少有一个 SM 驻留未退出线程块的时间占比；哪怕 SM 全程空等 HBM 搬运权重、浮点吞吐不足峰值 1%，只要内核未退出就一律记作 100%。应改查 DCGM 探针的 `SM_TENSOR_ACTIVE` 与 `DRAM_ACTIVE`，再结合三段延迟定位瓶颈[[2]](https://docs.nvidia.com/deeplearning/performance/dl-performance-matrix-multiplication/index.html)[[3]](https://resources.nvidia.com/en-us-tensor-core/nvidia-tensor-core-gpu-datasheet)。
 
 既然单流解码搬一趟权重固定要花 16.12 ms、张量核 99.7% 闲置，把并发批大小拉大显然能复用权重提升吞吐。但推高批大小时，另一道私有缓存带宽墙与容量墙会迎面出现，下一章立刻把这笔上限账算透。
 
@@ -132,7 +132,7 @@ B=512 | AI_lin=426.7 | t_lin=27.96ms | t_cache=128.21ms | TPOT=156.16ms | TPS=32
 
 从 `B = 1` 推至 `B = 32`，线性层步时稳定在 16.13 ms，单卡吞吐跃升 21.7 倍至 1,325 tok/s，TPOT 稳居 24.14 ms，线性层强度升至 31.6 FLOPs/B。推到 `B = 64` 时，私有缓存往返达 16.03 ms 追平权重耗时，总池需 41.0 GiB 也超出了单卡 25.6 GiB 净池（纯 GQA 的 Qwen3-32B 单卡扣权重仅余约 14.9 GiB，并发 7 路便已触顶）。继续外推，`B = 256` 时线性层强度 232.7 FLOPs/B 仍在脊点之下；`B = 512` 升至 426.7 FLOPs/B 转为算力受限，步时从 16.22 ms 抬到 27.96 ms。
 
-> **工程陷阱：离线压测只看峰值裸吞吐 TPS，盲目把线上最大并发设到两三百**。越过并发甜点后，私有缓存带宽会把单步 TPOT 拖慢到 80 ms 以上，跌破 35 ms 红线，裸吞吐冲破 3,000 tok/s 却让用户体感严重卡顿。应测绘吞吐对比 P99 TPOT 帕累托曲线，用 `P99 TPOT ≤ 35 ms` 反推最大并发，只认达标 Goodput[[10]](https://www.usenix.org/system/files/osdi22-yu.pdf)[[11]](https://arxiv.org/abs/2403.02310)。
+> **工程陷阱：离线压测只看峰值裸吞吐 TPS，盲目把线上最大并发设到两三百**。越过并发甜点后，私有缓存带宽会把单步 TPOT 拖慢到 80 ms 以上，跌破 35 ms 红线，裸吞吐冲破 3,000 tok/s 却让用户直观感到严重卡顿。应测绘吞吐对比 P99 TPOT 帕累托曲线，用 `P99 TPOT ≤ 35 ms` 反推最大并发，只认达标 Goodput[[10]](https://www.usenix.org/system/files/osdi22-yu.pdf)[[11]](https://arxiv.org/abs/2403.02310)。
 
 单卡 H100 上案例模型复用权重的并发甜点落在 32～48 路，但查看突发短查询监控却会出现另一处异常：全卡 KV 块占用刚过两成，新请求就被挡在队列外等待。下一章排查混合架构双态内存池里的隐形上限。
 
@@ -398,7 +398,7 @@ for name, cb, ov, uni, kv, ck in STAGE_CFGS:
 
 再看下半段三阶段池容量与抢占仿真：故障态下整块预填叠加静态死池导致 P99 ITL 飙至 503.2 ms、P99 TPOT 达 41.9 ms，每分钟抢占 9 次，达标 Goodput 仅 643 tok/s（$1.30/M）；单开 2048 分块与异步重叠（阶段一）虽将常态步 P99 ITL 压平至 20.6 ms，但更快的放行节奏反而在静态 BF16 死池上触发每分钟 16 次抢占重算，P99 TPOT 仍停在 31.0 ms、Goodput 卡在 1,220 tok/s（$0.68/M）；唯有四项联动切入投产态（对齐分块、异步重叠、统一双向池加 FP8 KV 与 24K 对齐检查点），抢占彻底清零，P99 TPOT 压至 22.3 ms，达标 Goodput 提升 3.44 倍至 2,210 tok/s，百万词成本降至 $0.38（节省 70.8%）。下表汇总四代调度范式的边界：
 
-| 迭代调度范式 | 核心组批与排班契约 | 解决的首要痛点 | 物理边界与演进出口 |
+| 迭代调度范式 | 核心组批与排班机制 | 解决的首要痛点 | 物理边界与演进出口 |
 |---|---|---|---|
 | 静态批处理 | 整批请求同进同出，短单填零陪跑至全批最长序列完结 | 零调度改造，直接复用训练态稠密张量 | 填充气泡消耗大半算力；仅限等长离线评测 |
 | 连续批（Prefill 优先） | 按步剔除完结序列；遇新单暂停解码先跑整段预填充 | 消除尾部陪跑气泡，短对话吞吐翻数倍 | 16K/32K 长单插队直接引发数百毫秒流式停顿 |
@@ -411,7 +411,7 @@ for name, cb, ov, uni, kv, ck in STAGE_CFGS:
 
 ## 第 5 章：推理慢点诊断与调度总账、核对清单与自测
 
-跑完单卡 H100 部署 Qwen3.8-27B 混跑 32K 仓库审阅的排障仿真后，笼统的“服务变慢”已被拆解为清晰的硬件方程、双态池容量公式与令牌排班表。本章归档慢点四步决策树、三阶段仿真定案总表、8 项上线必检硬门禁与 5 道定量自测题[[5]](https://huggingface.co/Qwen/Qwen3.8-27B/blob/main/config.json)[[7]](https://docs.vllm.ai/en/latest/design/v1/index.html)[[8]](https://github.com/sgl-project/sglang/tree/main/python/sglang/srt)。
+跑完单卡 H100 部署 Qwen3.8-27B 混跑 32K 仓库审阅的排障仿真后，笼统的“服务变慢”已被拆解为清晰的硬件方程、双态池容量公式与令牌排班表。本章归档慢点四步决策树、三阶段仿真定案总表、8 项上线必检检查项与 5 道定量自测题[[5]](https://huggingface.co/Qwen/Qwen3.8-27B/blob/main/config.json)[[7]](https://docs.vllm.ai/en/latest/design/v1/index.html)[[8]](https://github.com/sgl-project/sglang/tree/main/python/sglang/srt)。
 
 ### 5.1 慢点四步排障总账与引擎上线核对清单
 
@@ -425,7 +425,7 @@ for name, cb, ov, uni, kv, ck in STAGE_CFGS:
 | 阶段一：仅开 2048 分块 + 异步重叠（静态死池） | 16 / 分 | 20.6 ms | 31.0 ms | 1,220 tok/s | $0.68 / M |
 | 投产态：分块重叠 + 统一双向池 + FP8 KV + 对齐检查点 | 0 / 分 | 23.2 ms | 22.3 ms | 2,210 tok/s（3.44×） | $0.38 / M（省 70.8%） |
 
-> **上线前核对清单：推理引擎投产压测与线上慢点排障必查 8 项硬门禁**
+> **上线前核对清单：推理引擎投产压测与线上慢点排障必查 8 项检查项**
 >
 > - **三段时延分位数独立打点**。监控大盘须拆开排队 $`T_{\text{queue}}`$ 、首词 TTFT 与步时 `TPOT / ITL` 的 `P50 / P99` 直方图，严禁只看平均总秒数[[11]](https://arxiv.org/abs/2403.02310)。
 > - **以双重 SLO 有效吞吐定容**。压测报告须剔除超 TTFT 或 TPOT 红线的废单，统一按达标 Goodput 核算扩缩容与百万词成本[[10]](https://www.usenix.org/system/files/osdi22-yu.pdf)。
@@ -464,14 +464,9 @@ for name, cb, ov, uni, kv, ck in STAGE_CFGS:
 
 合上本篇，我们在跨请求调度层解决了显存碎片、双态池上限与插队停顿；把视角推进到单步前向内部的注意力算子内核，另一处访存大户正横亘在那里。扫描一条 64K 序列时，若按教科书公式把 $`N \times N`$ 分数矩阵写回慢速 HBM 再读回算 Softmax，单层中间矩阵就要搬运数百 GB[[19]](https://arxiv.org/abs/2205.14135)；小批长文解码（如并发 4 路、每路 128K 历史 KV）按“请求 × 头数”切分线程块，更会让 H100 上 132 个流处理器大半闲置[[14]](https://arxiv.org/abs/2407.00079)[[16]](https://arxiv.org/abs/2412.19437)。下一篇 [ZTL-20｜系统｜减少注意力的内存搬运](./20-flash-attention.md) 将逐层拆解现代 I/O 感知注意力内核。
 
-### 5.4 诚实清单与修订记录
+### 5.4 适用边界
 
-**未核实与时敏声称**：本篇三阶段排障数据由建模负载参数经第 4 章离散事件仿真算出，非全量生产遥测；线上部署前须按第 5.1 节核对清单执行独立压测。模型参数与硬件规格按 2026 年 11 月 16 日公开版本核对。
-
-**修订记录**
-
-- 2026-11-20：按全系列规范修订，统一规格核对时点至 2026-11-16，整理代码输出并补齐诚实清单。
-- 2026-12-19：导读、第 1 章与第 5 章总表全面对齐 `ex03.py` 端到端离散事件仿真输出。
+本篇三阶段排障数据由建模负载参数经第 4 章离散事件仿真算出，非全量生产遥测；线上部署前须按第 5.1 节核对清单执行独立压测。模型参数与硬件规格按 2026 年 11 月 16 日公开版本核对。
 
 ## 参考文献
 
